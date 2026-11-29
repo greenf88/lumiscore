@@ -1,11 +1,12 @@
+import {isPaidAdId,paidAdForLanding,PAID_CAMPAIGN,type PaidAdId} from './paid-campaign.ts';
 export const DISCOVERY_EVENTS = ['search_started', 'search_results', 'search_empty', 'search_failed', 'search_book_opened', 'guest_round_started', 'guest_round_completed', 'guest_book_saved', 'guest_save_failed', 'guest_suggestions_empty', 'guest_suggestions_failed'] as const;
-export const METRIC_EVENTS = ['recommendation_impression', 'recommendation_open', 'want_to_read_saved', 'taste_round_started', 'taste_round_completed', 'page_opened', 'editorial_list_opened', 'book_card_opened', 'book_detail_opened', 'rating_saved', 'taste_result_opened', 'sign_in_succeeded', 'referral_arrival', ...DISCOVERY_EVENTS] as const;
+export const METRIC_EVENTS = ['recommendation_impression', 'recommendation_open', 'want_to_read_saved', 'taste_round_started', 'taste_round_completed', 'page_opened', 'editorial_list_opened', 'book_card_opened', 'book_detail_opened', 'rating_saved', 'taste_result_opened', 'sign_in_succeeded', 'referral_arrival', 'paid_arrival', 'account_created', 'account_email_confirmed', ...DISCOVERY_EVENTS] as const;
 export const METRIC_SURFACES = ['home', 'recommendations', 'taste_result', 'book_detail', 'collection', 'editorial', 'browse', 'login', 'taste_test', 'other'] as const;
 export const RANKER_VERSION = '8f337dd';
 export const METRIC_CONTEXT_HEADER = 'x-lumiscore-product-context';
 export type MetricEvent = typeof METRIC_EVENTS[number];
-export type MetricContext = { locale: 'nl' | 'en'; surface: typeof METRIC_SURFACES[number]; source: 'facebook' | 'google' | 'bing' | 'other_search' | 'leesroutes' | 'direct_unknown'; medium: 'organic_social' | 'organic_search' | 'referral' | 'unknown'; campaign: 'dystopie_202610' | 'none'; traffic: 'synthetic' | 'production' };
-export type MetricProperties = { locale: 'nl' | 'en'; surface?: typeof METRIC_SURFACES[number]; work_id?: number; position?: number; ranker_version?: string; goal?: number; source?: MetricContext['source']; medium?: MetricContext['medium']; campaign?: MetricContext['campaign']; traffic?: MetricContext['traffic']; list_id?: 'dystopie-vanaf-1990' | 'other'; operation?: 'new' | 'updated'; device?: 'mobile' | 'desktop' };
+export type MetricContext = { locale: 'nl' | 'en'; surface: typeof METRIC_SURFACES[number]; source: 'facebook' | 'google' | 'bing' | 'other_search' | 'leesroutes' | 'direct_unknown' | 'meta'; medium: 'organic_social' | 'organic_search' | 'referral' | 'unknown' | 'paid_social'; campaign: 'dystopie_202610' | 'none' | typeof PAID_CAMPAIGN; ad_id?: PaidAdId; traffic: 'synthetic' | 'production' };
+export type MetricProperties = { locale: 'nl' | 'en'; surface?: typeof METRIC_SURFACES[number]; work_id?: number; position?: number; ranker_version?: string; goal?: number; source?: MetricContext['source']; medium?: MetricContext['medium']; campaign?: MetricContext['campaign']; ad_id?: PaidAdId; traffic?: MetricContext['traffic']; list_id?: 'dystopie-vanaf-1990' | 'other'; operation?: 'new' | 'updated'; device?: 'mobile' | 'desktop' };
 export type MetricEnvelope = { event_id: string; event: MetricEvent; properties: MetricProperties };
 export const isMetricReceipt = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(value);
 const exact = (object: Record<string, unknown>, keys: readonly string[]) => Object.keys(object).every(k => keys.includes(k));
@@ -22,12 +23,13 @@ export function measurementTarget(url: string | undefined | null, productionEnab
 export function parseMetricContext(value: unknown): MetricContext | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const p = value as Record<string, unknown>;
-  if (!exact(p, ['locale', 'surface', 'source', 'medium', 'campaign', 'traffic']) || !['nl', 'en'].includes(String(p.locale)) || !METRIC_SURFACES.includes(p.surface as MetricContext['surface']) || !['synthetic','production'].includes(String(p.traffic))) return null;
+  if (!exact(p, ['locale', 'surface', 'source', 'medium', 'campaign', 'traffic', 'ad_id']) || !['nl', 'en'].includes(String(p.locale)) || !METRIC_SURFACES.includes(p.surface as MetricContext['surface']) || !['synthetic','production'].includes(String(p.traffic))) return null;
   const attributed = p.source === 'facebook' && p.medium === 'organic_social' && p.campaign === 'dystopie_202610';
   const search = ['google', 'bing', 'other_search'].includes(String(p.source)) && p.medium === 'organic_search' && p.campaign === 'none';
   const referral = p.source === 'leesroutes' && p.medium === 'referral' && p.campaign === 'none';
   const unknown = p.source === 'direct_unknown' && p.medium === 'unknown' && p.campaign === 'none';
-  return attributed || search || referral || unknown ? p as MetricContext : null;
+  const paid = p.source === 'meta' && p.medium === 'paid_social' && p.campaign === PAID_CAMPAIGN && isPaidAdId(p.ad_id);
+  return paid || (!('ad_id' in p) && (attributed || search || referral || unknown)) ? p as MetricContext : null;
 }
 export function parseMetric(value: unknown): MetricEnvelope | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
@@ -36,10 +38,11 @@ export function parseMetric(value: unknown): MetricEnvelope | null {
   if (!v.properties || typeof v.properties !== 'object' || Array.isArray(v.properties)) return null;
   const p = v.properties as Record<string, unknown>, event = v.event as MetricEvent;
   if (!['nl', 'en'].includes(String(p.locale))) return null;
-  const contextKeys = ['source', 'medium', 'campaign', 'traffic'];
+  const contextKeys = ['source', 'medium', 'campaign', 'traffic', 'ad_id'];
   const hasContext = contextKeys.some(k => k in p);
-  if (hasContext && !parseMetricContext(Object.fromEntries(['locale', 'surface', ...contextKeys].map(k => [k, p[k]])))) return null;
+  if (hasContext && !parseMetricContext(Object.fromEntries(['locale', 'surface', ...contextKeys].filter(k => k in p).map(k => [k, p[k]])))) return null;
   if (event === 'referral_arrival' && (!hasContext || p.source !== 'leesroutes')) return null;
+  if (['paid_arrival','account_created','account_email_confirmed'].includes(event) && (!hasContext || p.source !== 'meta')) return null;
   const common = ['locale', 'surface', 'device', ...contextKeys];
   if (p.device !== undefined && !['mobile', 'desktop'].includes(String(p.device))) return null;
   const round = event.startsWith('taste_round_'), recommendation = event.startsWith('recommendation_');
@@ -56,7 +59,7 @@ export function parseMetric(value: unknown): MetricEnvelope | null {
   if (event === 'rating_saved' && !['new', 'updated'].includes(String(p.operation))) return null;
   return value as MetricEnvelope;
 }
-export const BROWSER_METRIC_EVENTS: readonly MetricEvent[] = ['recommendation_impression', 'recommendation_open', 'page_opened', 'editorial_list_opened', 'book_card_opened', 'book_detail_opened', 'taste_result_opened', 'referral_arrival', ...DISCOVERY_EVENTS];
+export const BROWSER_METRIC_EVENTS: readonly MetricEvent[] = ['recommendation_impression', 'recommendation_open', 'page_opened', 'editorial_list_opened', 'book_card_opened', 'book_detail_opened', 'taste_result_opened', 'referral_arrival', 'paid_arrival', ...DISCOVERY_EVENTS];
 export function metricSurfaceForPath(path: string): MetricContext['surface'] {
   const p = path.replace(/^\/(nl|en)(?=\/|$)/, '') || '/';
   if (p === '/') return 'home';
@@ -91,6 +94,8 @@ export function referralArrivalEligible(input: { enabled: boolean; reason: 'rest
 export function campaignContext(url: string, referrer: string, locale: 'nl' | 'en', prior: MetricContext | null = null, traffic:MetricContext['traffic']='synthetic'): MetricContext {
   const current = new URL(url), surface = metricSurfaceForPath(current.pathname);
   const base: MetricContext = { locale, surface, source: 'direct_unknown', medium: 'unknown', campaign: 'none', traffic };
+  const paidAd = paidAdForLanding(url);
+  if (paidAd) return {...base, source:'meta', medium:'paid_social', campaign:PAID_CAMPAIGN, ad_id:paidAd};
   if (isLeesroutesReferral(url, referrer)) return { ...base, source: 'leesroutes', medium: 'referral' };
   if (current.searchParams.get('utm_source') === 'facebook' && current.searchParams.get('utm_medium') === 'organic_social' && current.searchParams.get('utm_campaign') === 'dystopie_202610') return { ...base, source: 'facebook', medium: 'organic_social', campaign: 'dystopie_202610' };
   if ([...current.searchParams.keys()].some(k => k.startsWith('utm_'))) return base;

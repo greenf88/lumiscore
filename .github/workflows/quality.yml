@@ -30,6 +30,9 @@ jobs:
       - name: Verify isolated Auth failures and confirmation callbacks
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: node scripts/test-auth-availability.mjs
+      - name: Verify consented paid attribution and signup capability failure isolation
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node --experimental-strip-types scripts/test-paid-measurement-http.mjs
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm exec tsc --noEmit
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
