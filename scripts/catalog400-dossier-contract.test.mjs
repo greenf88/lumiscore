@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks } from './catalog400-dossier-contract.mjs';
+
+test('real Beach Read provider field mistake cannot leak a 13-digit value into isbn_10', () => {
+  assert.deepEqual(editionIsbns({ isbn_10: ['9780241989524'], isbn_13: [] }), { isbn13: '9780241989524', isbn10: null });
+  assert.deepEqual(editionIsbns({ isbn_10: ['0060391480'] }), { isbn13: '9780060391485', isbn10: '0060391480' });
+  assert.deepEqual(editionIsbns({ isbn_13: ['9780241989525'] }), { isbn13: null, isbn10: null });
+});
+
+test('real editorial concepts and upstream image probes cannot be counted as hosted accepted books', () => {
+  const drafts = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/editorial-dossiers.json', import.meta.url))).books;
+  for (const draft of drafts) {
+    const blockers = releaseBlockers(draft);
+    assert.ok(blockers.includes('actual_book_hosted_evidence'));
+    assert.ok(blockers.includes('actual_browser_cover_variants'));
+    assert.ok(blockers.includes('import_and_restore'));
+  }
+  assert.throws(() => assertReleaseCohort(drafts), /400 distinct/);
+});
+
+test('one variant over 300000 bytes fails even with a small Content-Length and other successful images', () => {
+  const draft = { candidateId: 'ol:OL14854130W', group: 'en', hostedEvidence: { actualCandidateId: 'ol:OL14854130W', commit: 'version', previewDeployment: 'preview', allOfferedCoverVariantsChecked: true, coverResponses: [
+    { actualCandidateId: 'ol:OL14854130W', presentation: 'card', decoded: true, visualEditionMatch: true, responseBodyBytes: 15_000 },
+    { actualCandidateId: 'ol:OL14854130W', presentation: 'detail', decoded: true, visualEditionMatch: true, responseBodyBytes: 300_001, contentLength: 100 },
+  ] } };
+  assert.ok(releaseBlockers(draft).includes('actual_browser_cover_variants'));
+  draft.hostedEvidence.coverResponses[1].responseBodyBytes = 300_000;
+  assert.ok(!releaseBlockers(draft).includes('actual_browser_cover_variants'));
+  draft.hostedEvidence.coverResponses[0].decoded = false;
+  assert.ok(releaseBlockers(draft).includes('actual_browser_cover_variants'));
+});
+
+test('missing BreadcrumbList or an excluded locale cannot pass the release gate', () => {
+  assert.ok(releaseBlockers({ group: 'nl', edition: { isbn13: '9780241989524', language: 'eng' } }).includes('edition_language'));
+  assert.ok(releaseBlockers({ hostedEvidence: { canonicalInValidHead: true, robotsCorrect: true, hreflangCorrect: true, sitemapCorrect: true, breadcrumbsCorrect: false, bookSchemaCorrect: true } }).includes('seo_and_breadcrumbs'));
+});
+
+test('real duplicate-candidate pattern cannot count two provider Works as two books', () => {
+  const identity = 'teruggevonden gesprekken met willem frederik hermans::hans van straten';
+  assert.throws(() => assertDistinctReviewedWorks([
+    { candidateId: 'ol:OL15267277W', group: 'nl', reviewedWorkIdentity: identity },
+    { candidateId: 'ol:OL1441094W', group: 'en', reviewedWorkIdentity: identity },
+  ]), /Same Work/);
+  assert.throws(() => assertDistinctReviewedWorks([{ candidateId: 'ol:OL1441094W' }]), /identity missing/);
+});

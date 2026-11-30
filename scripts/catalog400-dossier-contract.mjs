@@ -1,0 +1,57 @@
+import { validIsbn } from './catalog-selection-core.mjs';
+import { equivalentIsbn } from './catalog400-review-register.mjs';
+import model from '../lib/catalog/categories.json' with { type: 'json' };
+
+export function editionIsbns(record) {
+  // Provider fields can be wrong: Beach Read has a 13-digit ISBN in isbn_10.
+  const all = [...new Set([...(record.isbn_13 ?? []), ...(record.isbn_10 ?? [])].map(v => String(v).replace(/[\s-]/g, '').toUpperCase()).filter(validIsbn))];
+  return { isbn13: all.find(v => v.length === 13) ?? all.map(equivalentIsbn).find(Boolean) ?? null, isbn10: all.find(v => v.length === 10) ?? null };
+}
+
+export function releaseBlockers(book) {
+  const missing = [];
+  if (!book.candidateId || !['nl', 'en'].includes(book.group)) missing.push('identity');
+  if (!book.identityReviewedNew || book.knownProductionMatch) missing.push('new_work_review');
+  if (!book.reviewedWorkIdentity) missing.push('reviewed_work_identity');
+  if (!book.authorReviewed || !book.author) missing.push('author_roles');
+  if (!book.edition?.isbn13 || !validIsbn(book.edition.isbn13)) missing.push('edition_isbn');
+  if (book.edition?.language !== (book.group === 'nl' ? 'dut' : 'eng')) missing.push('edition_language');
+  if (!book.edition?.independentlyCorroborated) missing.push('edition_corroboration');
+  if (!book.description?.text?.trim() || book.description.language !== book.group || !book.description.sourceUrl || !book.description.reviewed) missing.push('reviewed_description');
+  if (!book.category || !model.categories.some(c => c.id === book.category) || !book.categoryReviewed) missing.push('category');
+  if (book.seriesReviewed !== true) missing.push('series_review');
+  const evidence = book.hostedEvidence;
+  if (!evidence || evidence.actualCandidateId !== book.candidateId || !evidence.commit || !evidence.previewDeployment) missing.push('actual_book_hosted_evidence');
+  if (!evidence?.searchTitle || !evidence.searchAuthor || !evidence.searchIsbn) missing.push('search');
+  if (!evidence?.descriptionInOriginalHtml || !evidence.descriptionAfterReload || !evidence.sourceVisible) missing.push('visible_description_source');
+  if (!evidence?.emptyScoreCorrect) missing.push('empty_score');
+  if (!evidence?.canonicalInValidHead || !evidence.robotsCorrect || !evidence.hreflangCorrect || !evidence.sitemapCorrect || !evidence.breadcrumbsCorrect || !evidence.bookSchemaCorrect) missing.push('seo_and_breadcrumbs');
+  const covers = evidence?.coverResponses;
+  if (!Array.isArray(covers) || !covers.length || !covers.some(c => c.presentation === 'card') || !covers.some(c => c.presentation === 'detail') || covers.some(c => c.actualCandidateId !== book.candidateId || !c.decoded || !c.visualEditionMatch || !Number.isInteger(c.responseBodyBytes) || c.responseBodyBytes < 1 || c.responseBodyBytes > 300_000) || !evidence.allOfferedCoverVariantsChecked) missing.push('actual_browser_cover_variants');
+  if (!evidence?.importReadback || !evidence.replayZero || !evidence.committedRestore || !evidence.existingDataPreserved) missing.push('import_and_restore');
+  return missing;
+}
+
+export function assertReleaseCohort(books) {
+  if (books.length !== 400 || new Set(books.map(b => b.candidateId)).size !== 400) throw Error('Exactly 400 distinct reviewed Works required');
+  if (books.filter(b => b.group === 'nl').length !== 200 || books.filter(b => b.group === 'en').length !== 200) throw Error('Exactly 200 NL and 200 other EN Works required');
+  assertDistinctReviewedWorks(books);
+  const isbn = new Set();
+  for (const book of books) {
+    const blockers = releaseBlockers(book);
+    if (blockers.length) throw Error(book.candidateId + ': ' + blockers.join(', '));
+    const value = equivalentIsbn(book.edition.isbn13);
+    if (isbn.has(value)) throw Error('Edition ISBN occurs in more than one proposed Work');
+    isbn.add(value);
+  }
+  return true;
+}
+
+export function assertDistinctReviewedWorks(books) {
+  const identities = new Set();
+  for (const book of books) {
+    if (!book.reviewedWorkIdentity) throw Error('Reviewed Work identity missing');
+    if (identities.has(book.reviewedWorkIdentity)) throw Error('Same Work appears through different editions or provider IDs');
+    identities.add(book.reviewedWorkIdentity);
+  }
+}

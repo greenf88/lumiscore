@@ -39,4 +39,5 @@ for (const item of selected) for (const size of ['S', 'M', 'L']) {
   console.log(JSON.stringify({ work: receipt.work, variant: size, status: receipt.status, bytes: receipt.responseBodyBytes, sourceWithinLimit: receipt.sourceWithinLimit, error: receipt.error ?? null }));
   await new Promise(resolve => setTimeout(resolve, 500));
 }
-fs.writeFileSync(root + 'cover-source-probe.json', JSON.stringify({ checkedAt: new Date().toISOString(), scope: 'six normal source presentation requests; not a structural browser cap or hosted acceptance', receipts }, null, 2));
+const cumulative = fs.readdirSync(folder).filter(name => /^OL\d+W-[SML]\.json$/.test(name)).map(name => JSON.parse(fs.readFileSync(folder + name, 'utf8')));
+fs.writeFileSync(root + 'cover-source-probe.json', JSON.stringify({ checkedAt: new Date().toISOString(), scope: 'Explicitly selected source presentation requests; not a structural browser cap or hosted acceptance', receipts: cumulative }, null, 2));
