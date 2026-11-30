@@ -9,6 +9,7 @@ import { ThemeToggle } from './LumiScoreHome';
 import { LanguageSwitcher, useLumiScoreLocale } from './LumiScoreLocale';
 import { LumiScoreWordmark } from './LumiScoreWordmark';
 import { readRecoveryLink, recoveryLanguageHref } from '@/lib/auth/recovery-link';
+import { submitRecoveryForm } from '@/lib/auth/recovery-form';
 
 type RecoveryMode = 'request' | 'update';
 
@@ -49,10 +50,12 @@ export function LumiScorePasswordRecovery({
   const noticeRef = useRef<HTMLDivElement>(null);
   const [linkProof, setLinkProof] = useState<string | null | undefined>(undefined);
   const processedLink = useRef(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!needsRecoveryLink) return;
     const processLink = () => {
+      setSubmissionError(null);
       const hasIncomingProof = !!window.location.hash ||
         [...new URLSearchParams(window.location.search).keys()].some(key => key !== 'error');
       const link = readRecoveryLink(window.location);
@@ -77,7 +80,7 @@ export function LumiScorePasswordRecovery({
   }, [needsRecoveryLink, hasRecoverySession]);
   const checking = needsRecoveryLink && linkProof === undefined;
   const invalidLink = needsRecoveryLink && linkProof === null;
-  const visibleError = invalidLink ? t('auth.recoveryInvalid') : error;
+  const visibleError = invalidLink ? t('auth.recoveryInvalid') : submissionError ?? error;
 
   useEffect(() => {
     if (visibleError || message) noticeRef.current?.focus();
@@ -139,6 +142,16 @@ export function LumiScorePasswordRecovery({
               }
             }
             submission.onSubmit(event);
+            if (event.defaultPrevented || mode !== 'update') return;
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            setSubmissionError(null);
+            void submitRecoveryForm(form, window.location.origin)
+              .then(destination => window.location.assign(destination))
+              .catch(() => {
+                setSubmissionError(t('auth.passwordUpdateFailed'));
+                submission.reset();
+              });
           }}
           onInput={event => {
             const confirmation = event.currentTarget.elements.namedItem('passwordConfirmation');

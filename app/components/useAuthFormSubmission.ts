@@ -23,5 +23,10 @@ export function useAuthFormSubmission() {
     setPending(true);
   }
 
-  return { pending, onSubmit };
+  function reset() {
+    latch.restore(true);
+    setPending(false);
+  }
+
+  return { pending, onSubmit, reset };
 }
