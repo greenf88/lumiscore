@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { submitRecoveryForm } from './recovery-form.ts';
 
-test('recovery POST uses same-origin fetch without leaking a referrer or manually setting Origin', async () => {
+test('recovery POST supplies only a bare-origin referrer for WebKit without manually setting Origin', async () => {
   const form = new FormData();
   form.set('locale', 'nl'); form.set('password', 'synthetic-only');
   form.set('passwordConfirmation', 'synthetic-only'); form.set('recoveryTokenHash', 'A'.repeat(64));
@@ -12,13 +12,28 @@ test('recovery POST uses same-origin fetch without leaking a referrer or manuall
     requests++;
     assert.equal(url, 'https://preview.example/auth/update-password');
     assert.equal(init.method, 'POST'); assert.equal(init.mode, 'same-origin');
-    assert.equal(init.credentials, 'same-origin'); assert.equal(init.referrer, '');
+    assert.equal(init.credentials, 'same-origin'); assert.equal(init.referrer, 'https://preview.example/');
     assert.equal(init.referrerPolicy, 'same-origin');
     assert.equal(init.redirect, 'follow'); assert.equal(init.headers, undefined);
     assert.equal((init.body as URLSearchParams).get('recoveryTokenHash'), 'A'.repeat(64));
     return { ok: true, url: 'https://preview.example/nl/login?message=password_updated' };
   });
   assert.equal(destination, '/nl/login?message=password_updated'); assert.equal(requests, 1);
+});
+
+test('recovery referrer cannot carry a mail URL, query, proof, credentials or foreign origin', async () => {
+  const origin = 'https://preview.example';
+  await submitRecoveryForm(new FormData(), origin, async (url, init) => {
+    const request = new Request(url, init);
+    assert.equal(request.referrer, origin + '/');
+    assert.equal(request.mode, 'same-origin');
+    assert.equal(new URL(request.referrer).search, '');
+    assert.equal(new URL(request.referrer).hash, '');
+    return { ok: true, url: origin + '/en/login?message=password_updated' };
+  });
+  for (const invalid of [origin + '/nl/update-password', origin + '?recovery_state=secret', origin + '#secret', 'https://user:secret@preview.example', 'file:///tmp/test']) {
+    await assert.rejects(submitRecoveryForm(new FormData(), invalid, async () => { throw Error('must not reach network'); }));
+  }
 });
 
 test('recovery transport preserves EN/NL validation destinations and never retries', async () => {

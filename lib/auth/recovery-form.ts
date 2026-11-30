@@ -1,10 +1,10 @@
 type RecoveryFetch = (url: string, init: RequestInit) => Promise<{ ok: boolean; url: string }>;
 
-/** A native navigation POST under no-referrer can send Origin: null. Fetch keeps
- * the browser's same-origin proof without exposing a referrer or changing CSRF.
- * An empty referrer suppresses Referer; same-origin policy preserves Origin even
- * in browsers that apply no-referrer to fetch's Origin per the Fetch standard.
- * Payload/proof are never persisted or retried. The server owns validation.
+/** Recovery pages keep no-referrer. For this same-origin POST only, supply the
+ * bare origin as referrer: WebKit versions deriving Origin from the outgoing
+ * referrer must not see an empty/opaque origin. No path, query or proof is sent
+ * in Referer, and same-origin mode blocks cross-origin redirects. The server's
+ * Origin check stays unchanged. Payload/proof are never persisted or retried.
  */
 export async function submitRecoveryForm(
   form: FormData,
@@ -22,7 +22,7 @@ export async function submitRecoveryForm(
   }
   const response = await send(new URL('/auth/update-password', base).href, {
     method: 'POST', body, mode: 'same-origin', credentials: 'same-origin',
-    redirect: 'follow', referrer: '', referrerPolicy: 'same-origin', signal: AbortSignal.timeout(30_000),
+    redirect: 'follow', referrer: base.origin + '/', referrerPolicy: 'same-origin', signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) throw new Error('recovery submission failed');
   const target = new URL(response.url);
