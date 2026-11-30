@@ -12,7 +12,8 @@ test('recovery POST uses same-origin fetch without leaking a referrer or manuall
     requests++;
     assert.equal(url, 'https://preview.example/auth/update-password');
     assert.equal(init.method, 'POST'); assert.equal(init.mode, 'same-origin');
-    assert.equal(init.credentials, 'same-origin'); assert.equal(init.referrerPolicy, 'no-referrer');
+    assert.equal(init.credentials, 'same-origin'); assert.equal(init.referrer, '');
+    assert.equal(init.referrerPolicy, 'same-origin');
     assert.equal(init.redirect, 'follow'); assert.equal(init.headers, undefined);
     assert.equal((init.body as URLSearchParams).get('recoveryTokenHash'), 'A'.repeat(64));
     return { ok: true, url: 'https://preview.example/nl/login?message=password_updated' };
