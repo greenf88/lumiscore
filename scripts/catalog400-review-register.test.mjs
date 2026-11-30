@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { publicCatalogIndex, reviewCandidate, candidateFacts, equivalentIsbn } from './catalog400-review-register.mjs';
+
+const work = { id: 1, title: 'Original title', author_name: 'A. Writer', author_open_library_id: 'OL1A', open_library_id: 'OL1W', aliases: ['An old alias'], editions: [{ title: 'Vertaald boek', isbn_13: '9789023484912', isbn_10: null }] };
+const index = () => publicCatalogIndex([work]);
+
+test('nested dump edition ISBN and translated titles cannot become a new Work', () => {
+  const result = reviewCandidate({ candidateId: 'ol:OL999W', title: 'Another spelling', sourceAuthorFacts: [{ key: '/authors/OL1A', name: 'A Writer' }], editionCandidates: [{ record: { title: 'Vertaald boek', isbn_13: ['978-90-234-8491-2'] } }] }, index());
+  assert.deepEqual(result.matchedWorkIds, [1]);
+  assert.deepEqual(result.matchReasons.isbn, [1]);
+  assert.deepEqual(result.matchReasons.titleAuthor, [1]);
+  assert.equal(result.approved, false);
+});
+
+test('source aliases and primary authority survive composite/incorrect candidate author labels', () => {
+  const result = reviewCandidate({ title: 'An old alias', author: 'Wrong combined label / A Writer', sourceAuthorFacts: [{ key: '/authors/OL1A', name: 'A Writer' }] }, index());
+  assert.deepEqual(result.matchedWorkIds, [1]);
+});
+
+test('same title with an unconfirmed different author is a conflict, never automatic approval', () => {
+  const result = reviewCandidate({ title: 'Original title', author: 'Different Writer' }, index());
+  assert.equal(result.decision, 'title_collision_requires_review');
+  assert.equal(result.approved, false);
+});
+
+test('open proposals remain separate and prevent silently importing the same identity', () => {
+  const result = reviewCandidate({ candidateId: 'ol:OL777W', title: 'New title' }, index(), [{ number: 38, workKeys: ['OL777W'], isbns: [] }]);
+  assert.deepEqual(result.openProposalNumbers, [38]);
+  assert.equal(result.decision, 'open_proposal_overlap');
+  assert.equal(result.assignedGroup, null);
+});
+
+test('unmatched is not proved new; malformed ISBN never establishes identity', () => {
+  const candidate = { title: 'Unverified book', editionCandidates: [{ record: { isbn_13: ['9789023484913'] } }] };
+  assert.deepEqual(candidateFacts(candidate).isbns, []);
+  const result = reviewCandidate(candidate, index());
+  assert.equal(result.decision, 'unmatched_requires_substantive_review');
+  assert.equal(result.approved, false);
+  assert.equal(result.hostedAccepted, false);
+});
+
+test('duplicate Work rows fail snapshot preparation instead of silently dropping data', () => {
+  assert.throws(() => publicCatalogIndex([work, work]), /Duplicate Work/);
+});
+
+test('ISBN-10 and 978 ISBN-13 identify the same edition in either direction', () => {
+  assert.equal(equivalentIsbn('9023484916'), '9789023484912');
+  assert.deepEqual(reviewCandidate({ editionCandidates: [{ isbn10: '9023484916' }] }, index()).matchReasons.isbn, [1]);
+  const oldIndex = publicCatalogIndex([{ ...work, editions: [{ isbn_10: '9023484916' }] }]);
+  assert.deepEqual(reviewCandidate({ editionCandidates: [{ isbn13: '9789023484912' }] }, oldIndex).matchReasons.isbn, [1]);
+  assert.deepEqual(reviewCandidate({ editionCandidates: [{ isbn10: '9023484916' }] }, publicCatalogIndex([]), [{ number: 99, isbns: ['9789023484912'] }]).openProposalNumbers, [99]);
+});
+
+test('979 identifiers stay distinct and invalid checksums never become valid by conversion', () => {
+  assert.equal(equivalentIsbn('9791090636071'), '9791090636071');
+  assert.equal(equivalentIsbn('9023484917'), null);
+});
