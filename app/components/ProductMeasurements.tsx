@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useLumiScoreLocale } from './LumiScoreLocale';
 import { browserMetricContext, browserMetricsEnabled, emitBrowserMetric, flushBrowserMetrics,subscribeAnalysis,analysisRevision,serverAnalysisRevision,analysisChangeReason } from '@/lib/product-metrics/browser';
 import { metricSurfaceForPath, referralArrivalEligible } from '@/lib/product-metrics/contract';
+import {paidAdForLanding} from '@/lib/product-metrics/paid-campaign';
 
 /** No visible UI, cookies, visitor identifiers or third-party tracker. */
 export function ProductMeasurements() {
@@ -19,6 +20,7 @@ export function ProductMeasurements() {
     if (!browserMetricsEnabled()) return;
     const eligible = referralArrivalEligible({ enabled: true, reason: analysisChangeReason(), atEntry: true, decided: false, url: location.href, referrer: document.referrer });
     entry.decided = true;
+    if (analysisChangeReason()==='restored' && paidAdForLanding(location.href)) emitBrowserMetric('paid_arrival',{locale,surface:metricSurfaceForPath(location.pathname)});
     if (eligible) emitBrowserMetric('referral_arrival', { locale, surface: metricSurfaceForPath(location.pathname) });
   }, [locale, pathname, revision]);
   useEffect(() => {

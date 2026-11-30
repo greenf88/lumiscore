@@ -9,6 +9,7 @@ import {
 import { normalizeDisplayName } from '@/lib/auth/display-name';
 import { isValidNewAccountPassword } from '@/lib/auth/credentials';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { installedSignupMeasurement, requestAnalysisGrant } from '@/lib/product-metrics/server';
 import { attemptSignup } from '@/lib/auth/registration';
 
 export async function POST(request: NextRequest) {
@@ -33,6 +34,7 @@ export async function POST(request: NextRequest) {
   }
   const callback = new URL('/auth/callback', request.url);
   callback.searchParams.set('next', onboardingNext);
+  const measurement=await installedSignupMeasurement(formData.get('productContext'),requestAnalysisGrant(request));
 
   const result = await attemptSignup(async () => {
     const supabase = await createServerSupabaseClient();
@@ -41,7 +43,7 @@ export async function POST(request: NextRequest) {
       password,
       options: {
         emailRedirectTo: callback.toString(),
-        data: { display_name: displayName.value },
+        data: { display_name: displayName.value, ...measurement },
       },
     });
   });

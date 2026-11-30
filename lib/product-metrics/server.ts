@@ -4,18 +4,26 @@ import {after} from 'next/server';
 import {parseMetricContext,type MetricContext} from './contract.ts';
 import type {NextRequest} from 'next/server';
 import {CHOICE_COOKIE,GRANT_COOKIE,GRANT_HEADER,grantedAnalysisToken} from './consent.ts';
+import {signupMeasurement} from './signup.ts';
 const target=()=>measurementTarget(readServerEnvironment('NEXT_PUBLIC_SUPABASE_URL'),readServerEnvironment('NEXT_PUBLIC_PRODUCT_ANALYSIS_ENABLED'));
 export const metricsEnabled=()=>target()!==null;
 export function requestAnalysisGrant(request:NextRequest):string|null{
  if(!metricsEnabled()||request.headers.get('dnt')==='1'||request.headers.get('sec-gpc')==='1')return null;
  return grantedAnalysisToken(request.cookies.get(CHOICE_COOKIE)?.value,request.cookies.get(GRANT_COOKIE)?.value);
 }
-export async function consentOperation(action:'accept'|'revoke'|'status',token:string|null,until?:number):Promise<{active:boolean;token?:string;expires:number;revoked?:boolean}|null>{
+export async function consentOperation(action:'accept'|'revoke'|'status',token:string|null,until?:number,timeout=1500):Promise<{active:boolean;token?:string;expires:number;revoked?:boolean;paid_signup_version?:number}|null>{
  const destination=target();if(!destination)return null;
  try{
-  const response=await fetch(`${destination.origin}/rest/v1/rpc/product_analysis_consent${destination.suffix}_v3`,{method:'POST',headers:{apikey:readServerEnvironment('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY')??'','Content-Type':'application/json'},body:JSON.stringify({p_action:action,p_token:token,p_until:until?new Date(until).toISOString():null}),signal:AbortSignal.timeout(1500),cache:'no-store'});
+  const response=await fetch(`${destination.origin}/rest/v1/rpc/product_analysis_consent${destination.suffix}_v3`,{method:'POST',headers:{apikey:readServerEnvironment('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY')??'','Content-Type':'application/json'},body:JSON.stringify({p_action:action,p_token:token,p_until:until?new Date(until).toISOString():null}),signal:AbortSignal.timeout(timeout),cache:'no-store'});
   if(!response.ok)return null;return await response.json();
  }catch{return null;}
+}
+/** Fail closed before installation/outage; never persist an analytics grant in ordinary Auth metadata. */
+export async function installedSignupMeasurement(raw:FormDataEntryValue|null,grant:string|null):Promise<Record<string,unknown>>{
+ const metadata=signupMeasurement(raw,grant,target()?.traffic);
+ if(!('lumiscore_measurement_v1' in metadata))return {};
+ const status=await consentOperation('status',grant,undefined,300);
+ return status?.active&&status.paid_signup_version===1?metadata:{};
 }
 /** Exact allowlisted target, public client credential. No service key or reader data. */
 export async function recordMetrics(events:MetricEnvelope[],grant:string):Promise<'counted'|'limited'|'consent_denied'|'unavailable'>{

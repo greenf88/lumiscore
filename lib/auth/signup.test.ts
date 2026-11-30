@@ -28,7 +28,8 @@ test('signup sends the normalized display name through Supabase Auth metadata', 
     'utf8',
   );
   assert.match(route, /normalizeDisplayName\(formData\.get\('displayName'\)\)/);
-  assert.match(route, /data: \{ display_name: displayName\.value \}/);
+  assert.match(route, /data: \{ display_name: displayName\.value, \.\.\.measurement \}/);
+  assert.match(route, /installedSignupMeasurement\(formData.get\('productContext'\),requestAnalysisGrant\(request\)\)/);
   assert.match(route, /isValidNewAccountPassword\(password\)/);
   assert.doesNotMatch(route, /service_role|SUPABASE_SECRET_KEY/);
   assert.match(route, /getReadingPreferencesOnboardingPath\(next\)/);
