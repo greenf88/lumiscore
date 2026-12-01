@@ -54,6 +54,14 @@ Laatste exacte onderzoekshead met Ready Preview en twee extra HTML-steekproeven:
 
 Sample002 bevat zes andere boeken/36acties, lokaal gecommitteerd, teruggelezen, herhaald met0wijzigingen en gecommitteerd hersteld. Geen hosted bewijs voor die zes.
 
+[Presentatieproef003](PRESENTATIEPROEF-003.md) voegt een voorbereide testbatch met twintig andere boeken toe (15 NL/5 EN). Lokaal: 113 gecommitteerde acties, 113 exacte teruglezingen, herhaalimport nul, gecommitteerd en herhaald herstel geslaagd. Latere wijzigingen en FK-afhankelijkheden blokkeren herstel. Geen hosted import voor deze twintig; zeven bestaande testauteurs blijven volledig bewaakt en ongewijzigd.
+
+[contributor-review.json](contributor-review.json) werkt alle 25 auteursrolblokkades afzonderlijk uit: 47 auteurscredits en 12 andere bijdragen. Illustratoren, vertalers, redacteuren en oorspronkelijke-ideecredits worden onderscheiden. Dit is een bindingsvoorstel voor de bestaande centrale voorziening, geen nieuwe runtime-auteurslijst en geen importgoedkeuring.
+
+Bronproef014: vier vervangende titels, acht werkelijke M/L-responses gedecodeerd en visueel gecontroleerd, maximaal 66.100 bytes. De druk-/imprintvraag bij Evicted blijft open.
+
+Onderzoekshead `c79898d85b48a6453056ee8f86d2d743444e7eb4` heeft inmiddels volledige groene CI46693473983 en een exacte Ready Preview: https://lumiscore-k102ctphf-rgkgroeneveld-9102.vercel.app, deployment `dpl_3SVTSRCgokRKHDVQ6JYm5qz6KW6d`. Twee aanvullende oorspronkelijke-HTML-steekproeven slagen. De daaropvolgende proef003-tooling vraagt eigen CI; actuele head en links staan in de PR-beschrijving. De applicatiecode blijft ongewijzigd.
+
 ## Herstel en uitvoeringsvolgorde
 
 Alle testwrites uitsluitend op `hlvujbrmfdlrfxdjwsmb`; productie `qvplwejffhjvxaypmjut` read-only. Vijf eigen proefboeken en bronpatch staan nog op test. De herstelbevestiging verliep zonder uitvoering; geen identieke retry zonder nieuwe beschikbaarheidsbevestiging.
