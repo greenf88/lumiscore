@@ -1,7 +1,7 @@
 // Reuse existing original editorial work; never invent missing content or dates.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { descriptionSource, editionIsbns, releaseBlockers, reviewedEditionField, reviewedSourceCoverId, reviewedFirstPublicationYear } from './catalog400-dossier-contract.mjs';
+import { descriptionSource, editionIsbns, releaseBlockers, reviewedEditionField, reviewedSourceCoverId, reviewedFirstPublicationYear, reviewedTitleAliases } from './catalog400-dossier-contract.mjs';
 import { singleEditionLanguage } from '../lib/catalog/import-integrity.ts';
 import { publicCatalogIndex, reviewCandidate } from './catalog400-review-register.mjs';
 import { applyBoundReview, bindHostedProof } from './catalog400-acceptance-binding.mjs';
@@ -37,6 +37,7 @@ for (const b of read('catalog/catalog-400-20261130/editorial-dossiers.json').boo
 const exclusionsPath = 'catalog/catalog-400-20261130/selection-exclusions.json';
 const selection = activeResearchDrafts([...byId.values()], fs.existsSync(exclusionsPath) ? read(exclusionsPath).exclusions : []);
 const books = selection.map(text => {
+  const aliases = reviewedTitleAliases(text.aliases);
   const c = candidates.get(text.candidateId);
   if (!c || c.decision !== 'unmatched_requires_substantive_review') throw Error('Editorial source needs current identity reconciliation');
   const fact = facts.get(c.candidateId);
@@ -58,7 +59,7 @@ const books = selection.map(text => {
     title: fact?.title ?? text.title ?? record.title,
     author: fact?.author ?? text.author ?? c.author,
     originalTitle: text.originalTitle ?? c.title,
-    aliases: text.aliases ?? [],
+    aliases,
     editionCandidates: [...c.source.editionCandidates, { record: { title: fact?.title ?? text.title ?? record.title, isbn_13: isbn.isbn13 ? [isbn.isbn13] : [] } }],
   }, catalogIndex);
   const librarySignals = libraryIdentity.get(c.candidateId)?.matches ?? [];
@@ -66,7 +67,7 @@ const books = selection.map(text => {
   const book = {
     candidateId: c.candidateId, group: text.group,
     title: fact?.title ?? text.title ?? record.title, originalTitle: text.originalTitle ?? c.title,
-    ...(text.aliases?.length ? { aliases: [...new Set(text.aliases)] } : {}),
+    ...(aliases.length ? { aliases } : {}),
     author: fact?.author ?? text.author ?? c.author,
     authorSourceAuthorities: c.facts.authorKeys,
     authorReviewed: !!fact && !text.authorRoleHold, identityReviewedNew: false, reviewedWorkIdentity: null,

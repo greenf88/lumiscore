@@ -3,6 +3,14 @@ import { equivalentIsbn } from './catalog400-review-register.mjs';
 import model from '../lib/catalog/categories.json' with { type: 'json' };
 import { safePublicSource } from '../lib/books/stored-presentation.ts';
 
+export function reviewedTitleAliases(value) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.some(title => typeof title !== 'string' || !title.trim())) {
+    throw Error('Title aliases must be reviewed non-empty strings');
+  }
+  return [...new Set(value.map(title => title.trim()))];
+}
+
 export function editionIsbns(record, preferredIsbn = null) {
   // Provider fields can be wrong: Beach Read has a 13-digit ISBN in isbn_10.
   const all = [...new Set([...(record.isbn_13 ?? []), ...(record.isbn_10 ?? [])].map(v => String(v).replace(/[\s-]/g, '').toUpperCase()).filter(validIsbn))];

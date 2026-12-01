@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-01T20:21:34.933Z",
+  "scope": "Local proposal only. Import SQL renderer rejected null alias before SQL emission; no database write.",
+  "cases": [
+    {
+      "candidateId": "ol:OL17415W",
+      "title": "Childhood's End",
+      "beforeAliases": [
+        null
+      ],
+      "afterAliases": [],
+      "narrativeAndEditionUnchanged": true
+    },
+    {
+      "candidateId": "ol:OL1846845W",
+      "title": "The Poisonwood Bible",
+      "beforeAliases": [
+        null
+      ],
+      "afterAliases": [],
+      "narrativeAndEditionUnchanged": true
+    },
+    {
+      "candidateId": "ol:OL23199W",
+      "title": "Cannery Row",
+      "beforeAliases": [
+        null
+      ],
+      "afterAliases": [],
+      "narrativeAndEditionUnchanged": true
+    },
+    {
+      "candidateId": "ol:OL69630W",
+      "title": "A Little Princess",
+      "beforeAliases": [
+        null
+      ],
+      "afterAliases": [],
+      "narrativeAndEditionUnchanged": true
+    }
+  ],
+  "guard": "reviewedTitleAliases in dossier builder and import-plan builder; malformed mixed/empty/scalar aliases fail closed",
+  "tests": "scripts/catalog400-alias-validation.test.mjs",
+  "productionWrites": 0
+}
