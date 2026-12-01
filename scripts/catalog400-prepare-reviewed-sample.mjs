@@ -8,7 +8,7 @@ import { safePublicSource } from '../lib/books/stored-presentation.ts';
 import { reviewedPrintFormat } from './nl-scale-print-format.mjs';
 import { reviewedAuthorSource } from './catalog400-author-identity.mjs';
 const sample=process.argv[2]??'002';
-const counts={ '002':6, '003':20, '004':40, '005':40 };
+const counts={ '002':6, '003':20, '004':40, '005':40, '006':37 };
 if(!Object.hasOwn(counts,sample))throw Error('Unreviewed sample');
 const count=counts[sample],batch='catalog400-presentation-sample-'+sample;
 const root='outputs/catalog-400-20261130/',folder=root+'test-sample-'+sample+'/';

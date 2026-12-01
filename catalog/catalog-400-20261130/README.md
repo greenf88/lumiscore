@@ -32,7 +32,11 @@ Sample004:40andereboeken/224acties lokaal geslaagd,224/224teruggelezen,herhaalim
 
 Sample005:40andereboeken/227acties lokaal geslaagd,21NL/19EN.227/227teruggelezen,herhaalimport0,gecommitteerd en herhaald herstel.37bestaande publiekeWorks behouden. Een echte opslagformaatfout is hersteld via de bestaande formaatfunctie; proef004 bleef byte-identiek. [Proef en uitvoeringsvolgorde](PRESENTATIEPROEF-005.md). **Nog geen hosted import.**
 
-Nieuwe headcontrole: [17dd4a3](HOSTED-HEAD-17DD4A3.json),[groeneCI](https://github.com/greenf88/lumiscore/actions/runs/46730192036),[ReadyPreview](https://lumiscore-apk0wsh8l-rgkgroeneveld-9102.vercel.app). Twee werkelijke boeken(NL/EN),6bron-HTMLcontroles met3UA’s en6titel-/auteur-/ISBN-zoekcontroles slagen. Geen herhaling van de eerder ongewijzigd bewezen20boeken. Deze12controles zijn een steekproef,geen400-acceptatie.
+Proef006: 37 andere boeken (26 NL/11 EN), 203 acties lokaal geslaagd. Exact teruggelezen, herhaalimport nul en gecommitteerd herstel; 15 bestaande auteurs en 27 publieke Works behouden. Samen 123 aanvullende boeken lokaal getest, naast de 25 met hosted presentatie. [Proef en uitvoeringsvolgorde](PRESENTATIEPROEF-006.md). **Geen hosted import voor deze 37.**
+
+Nieuwste bron-HTML-/zoeksteekproef: [head88ccd8e](HOSTED-HEAD-88CCD8E.json), [Ready Preview](https://lumiscore-ie4befwtq-rgkgroeneveld-9102.vercel.app). Twaalf controles op twee werkelijke testboeken slagen; Preview-noindex blijft apart van het applicatiebeleid. Dit is geen volledige acceptatie van 400 boeken. CI en definitieve head staan in de actuele PR-beschrijving.
+
+Eerdere headcontrole: [17dd4a3](HOSTED-HEAD-17DD4A3.json),[groeneCI](https://github.com/greenf88/lumiscore/actions/runs/46730192036),[ReadyPreview](https://lumiscore-apk0wsh8l-rgkgroeneveld-9102.vercel.app). Twee werkelijke boeken(NL/EN),6bron-HTMLcontroles met3UA’s en6titel-/auteur-/ISBN-zoekcontroles slagen. Geen herhaling van de eerder ongewijzigd bewezen20boeken. Deze12controles zijn een steekproef,geen400-acceptatie.
 
 ## Nieuwe redactionele controle
 
@@ -48,7 +52,9 @@ Nieuwe headcontrole: [17dd4a3](HOSTED-HEAD-17DD4A3.json),[groeneCI](https://gith
 
 Broncovers018–021:79 boeken,158 responsebodies daadwerkelijk gemeten,gedecodeerd en visueel bekeken.70 bruikbare bronbeelden;9 nieuwe blokkades. Fenrir levert een binnenpagina,geen voorkaft. Acht andere detailbeelden zijn te klein. Maximaal96.554bytes; geen claim dat alle appvarianten of exacte drukken hiermee geaccepteerd zijn. Zie COVERCONTROLE-018.json t/m COVERCONTROLE-021.json.
 
-132reeksdossiers vereisen gerichte binding,geen automatische nieuwe indexeerbare hubs.62bestaande collecties/328koppelingen zijn read-only geïnventariseerd. Publicatievolgorde,verhaalchronologie,universum en uitgeversreeks blijven onderscheiden.50verschillende dossiers hebben nog editie-/drukonzekerheid;29coverkwaliteitsvragen,2bronvragen en1bibliografisch identiteitssignaal blijven open. Blokkades kunnen overlappen.
+[COVERCONTROLE-056.json](COVERCONTROLE-056.json): zes alternatieve bronresponses van twee exacte edities geladen, gedecodeerd en visueel beoordeeld. The Untethered Soul gebruikt nu een leesbare grotere broncover (333×500, 16.433 bytes), met kleinere kaartvariant. Fenrir blijft afgekeurd: ook het alternatief is een binnenpagina. Geen hosted- of rechtenclaim.
+
+132reeksdossiers vereisen gerichte binding,geen automatische nieuwe indexeerbare hubs.62bestaande collecties/328koppelingen zijn read-only geïnventariseerd. Publicatievolgorde,verhaalchronologie,universum en uitgeversreeks blijven onderscheiden.50verschillende dossiers hebben nog editie-/drukonzekerheid;28 coverkwaliteitsvragen,2bronvragen en1bibliografisch identiteitssignaal blijven open. Blokkades kunnen overlappen.
 
 De lokale SEO-projecties testen alle400 exactgekozen edities met het bestaande lifecyclebeleid,correcte entiteits-ID’s en broodkruimels. Dit is geen400HTTP-/browseracceptatie en geen Google-indexering. Broncoversproeven012–016 blijven herbruikbaar waarISBN en bronbinding ongewijzigd zijn; geen nieuwe rechtenverklaring of proxy.
 
@@ -56,4 +62,4 @@ De lokale SEO-projecties testen alle400 exactgekozen edities met het bestaande l
 
 Uitsluitend TEST`hlvujbrmfdlrfxdjwsmb`; PROD`qvplwejffhjvxaypmjut`read-only. Sample003113eigenrijen en sample00129acties+2-rijigebronpatch staan nog optest. Officiële herstelbevestigingen verliepen zonder uitvoering. Bij nieuwe beschikbaarheidsbevestiging: actuele CAS/FK-vergelijking,exactgehashte restore met eerste volledige commitreceipt,teruglezing van uitgangsstaat. Voor001eerst de bronpatch herstellen,dan oorspronkelijke29. Stop bij later gewijzigde rijen of afhankelijkheden; geen gedeelde fixture-ouders,gebruikersdata of nummerreeksen wijzigen.
 
-375boeken vereisen nog volledige hosted presentatie. Eerst resterende editie-/auteurs-/reeks-/covervragen afronden; gebruik de bestaande import-/receiptvoorziening voor volgende begrensde batches. Geen releaseakkoord gevraagd voor onvolledige acceptatie. Bewijs en hervatcheckpoint: `outputs/catalog-400-20261130/CHECKPOINT-055.json`. `sources/` ongewijzigd.
+375boeken vereisen nog volledige hosted presentatie. Eerst resterende editie-/auteurs-/reeks-/covervragen afronden; gebruik de bestaande import-/receiptvoorziening voor volgende begrensde batches. Geen releaseakkoord gevraagd voor onvolledige acceptatie. Bewijs en hervatcheckpoint: `outputs/catalog-400-20261130/CHECKPOINT-056.json`. `sources/` ongewijzigd.

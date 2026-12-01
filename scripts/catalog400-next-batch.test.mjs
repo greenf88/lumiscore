@@ -77,3 +77,28 @@ test('fifth batch preserves forty distinct reviewed editions without weak covers
   // The newly identified interior scan cannot enter a ready import sample.
   assert.ok(!next.books.some(b=>b.candidateId==='ol:OL6283899W'));
 });
+
+test('sixth batch preserves shared TEST authors and prepares only37 independent reviewed books',()=>{
+  const next=read('test-sample-006-selection.json');
+  const previous=new Set(['002','003','004','005'].flatMap(n=>read('test-sample-'+n+'-selection.json').books.map(b=>b.candidateId)));
+  const pending=['actual_book_hosted_evidence','search','visible_description_source','empty_score','seo_and_breadcrumbs','actual_browser_cover_variants','import_and_restore'];
+  assert.equal(next.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(next.books.length,37);
+  assert.equal(new Set(next.books.map(b=>b.candidateId)).size,37);
+  assert.equal(new Set(next.books.map(b=>b.isbn13)).size,37);
+  assert.equal(next.books.filter(b=>b.locale==='nl').length,26);
+  assert.equal(next.books.filter(b=>b.locale==='en').length,11);
+  for(const entry of next.books){
+    const b=cohort.find(b=>b.candidateId===entry.candidateId);
+    assert.ok(b&&!previous.has(b.candidateId));assert.ok(b.remaining.every(e=>pending.includes(e)));
+    assert.equal(b.hostedPresentationObserved,false);assert.equal(entry.hostedAccepted,false);
+    assert.equal(entry.isbn13,b.isbn13);assert.equal(entry.locale,b.locale);
+    assert.ok(next.books.filter(x=>x.authorSourceId===entry.authorSourceId).length<=2);
+    assert.deepEqual(entry.sourceCoverProof.map(p=>p.variant),['M','L']);
+    assert.ok(entry.sourceCoverProof.every(p=>p.bytes>0&&p.bytes<=300000&&/^[a-f0-9]{64}$/.test(p.bodySha256)));
+  }
+  for(const held of next.preflightAdjustments)assert.ok(!next.books.some(b=>b.candidateId===held.candidateId));
+  const proof=read('LOKALE-PROEF-006.json');
+  assert.equal(proof.localProof.exactActionReadback,203);assert.equal(proof.localProof.replayChanges,0);
+  assert.ok(proof.localProof.committedRestore&&proof.localProof.repeatRestore&&proof.localProof.stopsOnLaterRowChange&&proof.localProof.stopsOnLaterDependency);
+  assert.equal(proof.localProof.hostedAccepted,false);assert.equal(proof.productionWrites,0);
+});
