@@ -23,6 +23,13 @@ export function reviewedEditionField(evidence, field, fallback) {
   return evidence && Object.hasOwn(evidence, field) ? evidence[field] : fallback;
 }
 
+export function reviewedFirstPublicationYear(evidence) {
+  // An edition date is never evidence for the original Work year.
+  const year = evidence?.firstPublicationYear;
+  return Number.isInteger(year) && year >= 1 && year <= 2026
+    && safePublicSource(evidence.firstPublicationSource) ? year : null;
+}
+
 export function descriptionSource(text) {
   // An exact-ISBN catalogue can corroborate an edition without containing the
   // narrative used to write its synopsis. Do not relabel it as that source.
@@ -45,16 +52,20 @@ export function releaseBlockers(book) {
   const missing = [];
   if (!book.candidateId || !['nl', 'en'].includes(book.group)) missing.push('identity');
   if (!book.identityReviewedNew || book.knownProductionMatch) missing.push('new_work_review');
+  if (book.unresolvedWorkIdentity) missing.push('unresolved_work_identity');
   if (book.unresolvedLibraryIdentitySignals?.length && book.libraryIdentityReviewDecision !== 'distinct_work') missing.push('library_identity_review');
   if (book.unresolvedTitleVariantSignals?.length && book.titleVariantReviewDecision !== 'distinct_work') missing.push('title_variant_review');
   if (!book.reviewedWorkIdentity) missing.push('reviewed_work_identity');
   if (!book.authorReviewed || !book.author) missing.push('author_roles');
+  if (!book.workTypeReviewed) missing.push('bibliographic_form_review');
   if (!book.edition?.isbn13 || !validIsbn(book.edition.isbn13)) missing.push('edition_isbn');
   if (book.edition?.language !== (book.group === 'nl' ? 'dut' : 'eng')) missing.push('edition_language');
   if (!book.edition?.independentlyCorroborated) missing.push('edition_corroboration');
   if (book.edition?.sourceConflictUnresolved) missing.push('unresolved_edition_source_conflict');
+  if (book.cover?.reviewHold) missing.push('unresolved_cover_quality');
   if (!book.description?.text?.trim() || book.description.language !== book.group || !book.description.sourceUrl || !book.description.reviewed) missing.push('reviewed_description');
   if (!safePublicSource(book.description?.sourceUrl)) missing.push('supported_public_source');
+  if (!book.description?.sourceAttributionReviewed) missing.push('source_attribution_review');
   if (!book.category || !model.categories.some(c => c.id === book.category) || !book.categoryReviewed) missing.push('category');
   if (book.seriesReviewed !== true) missing.push('series_review');
   const evidence = book.hostedEvidence;

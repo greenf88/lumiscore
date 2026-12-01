@@ -1,9 +1,10 @@
 // Reuse existing original editorial work; never invent missing content or dates.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { descriptionSource, editionIsbns, releaseBlockers, reviewedEditionField, reviewedSourceCoverId } from './catalog400-dossier-contract.mjs';
+import { descriptionSource, editionIsbns, releaseBlockers, reviewedEditionField, reviewedSourceCoverId, reviewedFirstPublicationYear } from './catalog400-dossier-contract.mjs';
 import { singleEditionLanguage } from '../lib/catalog/import-integrity.ts';
 import { publicCatalogIndex, reviewCandidate } from './catalog400-review-register.mjs';
+import { applyBoundReview, bindHostedProof } from './catalog400-acceptance-binding.mjs';
 const root = 'outputs/catalog-400-20261130/';
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -13,6 +14,10 @@ const kb = new Map(read(root + 'kb-review-context.json').candidates.map(c => [c.
 const lc = fs.existsSync(root + 'loc-review-context.json') ? new Map(read(root + 'loc-review-context.json').books.map(c => [c.candidateId, c])) : new Map();
 const libraryIdentity = new Map(read(root + 'library-identity-findings.json').findings.map(c => [c.candidateId, c]));
 const catalogIndex = publicCatalogIndex(read(root + 'production-public-catalog.json').works);
+const decisionsPath = 'catalog/catalog-400-20261130/review-decisions.json';
+const decisions = new Map((fs.existsSync(decisionsPath) ? read(decisionsPath).books : []).map(b => [b.candidateId, b]));
+const hostedPath = root + 'bound-hosted-evidence.json';
+const hosted = new Map((fs.existsSync(hostedPath) ? read(hostedPath).books : []).map(b => [b.candidateId, b]));
 const old = read(root + 'reusable-editorial-drafts.json').entries.filter(e => e.contentStatus === 'reviewed_original_draft' && e.text);
 const texts = [...old.map(e => ({ ...e, group: 'nl', draftSource: e.sourceFile, draftSourceSha256: hash(fs.readFileSync(e.sourceFile)), draftDate: '2026-11-02' })),
   ...read('catalog/catalog-400-20261130/editorial-nl-originals.json').books.map(e => ({ ...e, group: 'nl', draftSource: 'catalog/catalog-400-20261130/editorial-nl-originals.json', draftSourceSha256: hash(fs.readFileSync('catalog/catalog-400-20261130/editorial-nl-originals.json')), draftDate: e.draftDate ?? '2026-11-30' })),
@@ -57,12 +62,13 @@ const books = [...byId.values()].map(text => {
     author: fact?.author ?? text.author ?? c.author,
     authorSourceAuthorities: c.facts.authorKeys,
     authorReviewed: !!fact && !text.authorRoleHold, identityReviewedNew: false, reviewedWorkIdentity: null,
-    reviewNotes: [text.authorRoleHold, text.sourceNote, fact?.editionIdentityHold].filter(Boolean),
+    unresolvedWorkIdentity: text.identityHold ?? fact?.identityHold ?? null,
+    reviewNotes: [text.authorRoleHold, text.identityHold, text.sourceNote, fact?.editionIdentityHold].filter(Boolean),
     knownProductionMatch: correctedIdentity.matchedWorkIds.length > 0,
     identitySignals: { currentCatalogWorkIds: [...new Set([...c.matchedWorkIds, ...correctedIdentity.matchedWorkIds])], openProposalNumbers: c.openProposalNumbers, afterSourceCorrections: correctedIdentity },
     unresolvedLibraryIdentitySignals: libraryIdentity.get(c.candidateId)?.matches ?? [],
     unresolvedTitleVariantSignals: [...new Set([...(c.matchReasons.titleVariantAdvisories ?? []), ...correctedIdentity.matchReasons.titleVariantAdvisories])],
-    firstPublicationYear: null,
+    firstPublicationYear: reviewedFirstPublicationYear(fact),
     yearPolicy: 'Do not copy an OL Work first_publish_date or an edition date as the first Work year without independent review.',
     edition: { sourceId: record.key?.split('/').at(-1), ...isbn, title: fact?.title ?? text.title ?? record.title, language: text.group === 'nl' ? 'dut' : 'eng', publisher: fact?.publisher ?? text.edition?.publisher ?? record.publishers?.[0] ?? null, format: reviewedEditionField(fact, 'format', text.edition?.format ?? record.physical_format ?? null), editionPublished: reviewedEditionField(fact, 'editionPublished', text.edition?.publicationYear ? String(text.edition.publicationYear) : record.publish_date ?? null), independentlyCorroborated: !!fact && !!fact.format, sourceRecordSha256: chosen.source?.recordSha256 ?? null, sourceConflictUnresolved: sourceLanguageConflict || !!fact?.editionIdentityHold },
     bibliographicCorroboration: { independentEditionEvidence: fact ?? null, kbRecords: corroboratingRecords.map(e => e.book), kbLanguages: languages, lcRecords, lcLanguages, sourceLanguageConflict },
@@ -70,11 +76,14 @@ const books = [...byId.values()].map(text => {
     series: fact?.seriesEvidence ?? null, seriesReviewed: false,
     description: { language: text.group, text: text.text, sourceUrl: descriptionSource(text), reviewed: false, editorialDraftReviewed: true, draftDate: text.draftDate, reusedFrom: text.draftSource, reusedFileSha256: text.draftSourceSha256 },
     sources: [...new Set([descriptionSource(text), ...(text.additionalSources ?? []), ...(fact ? [fact.source, fact.corroboratingSource].filter(Boolean) : []), 'https://openlibrary.org/books/' + record.key.split('/').at(-1)])],
-    cover: { sourceUrl: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg?default=false` : null, choiceNote: fact?.coverChoiceNote ?? null, sourceIdentityNotYetBrowserAccepted: true },
+    cover: { sourceUrl: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg?default=false` : null, choiceNote: fact?.coverChoiceNote ?? null, reviewHold: fact?.coverReviewHold ?? null, sourceIdentityNotYetBrowserAccepted: true },
     hostedEvidence: null, approved: false,
   };
-  return { ...book, releaseBlockers: releaseBlockers(book) };
+  const reviewed = applyBoundReview(book, decisions.get(book.candidateId));
+  reviewed.hostedEvidence = bindHostedProof(reviewed, hosted.get(book.candidateId));
+  const blockers = releaseBlockers(reviewed);
+  return { ...reviewed, approved: blockers.length === 0, releaseBlockers: blockers };
 });
-const result = { at: new Date().toISOString(), status: 'editorial_work_in_progress_not_release_ready', counts: { nlOriginalDrafts: books.filter(b => b.group === 'nl').length, enOriginalDrafts: books.filter(b => b.group === 'en').length, approvedNL: 0, approvedEN: 0 }, books };
+const result = { at: new Date().toISOString(), status: 'editorial_work_in_progress_not_release_ready', counts: { nlOriginalDrafts: books.filter(b => b.group === 'nl').length, enOriginalDrafts: books.filter(b => b.group === 'en').length, approvedNL: books.filter(b => b.group === 'nl' && b.approved).length, approvedEN: books.filter(b => b.group === 'en' && b.approved).length }, books };
 fs.writeFileSync(root + 'dossiers-review.json', JSON.stringify(result, null, 2));
 console.log(JSON.stringify(result.counts));

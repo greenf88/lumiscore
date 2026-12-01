@@ -6,8 +6,12 @@ import { renderImport, renderRollback } from './catalog-release-sql.mjs';
 import taxonomy from '../lib/catalog/categories.json' with { type: 'json' };
 const root = 'outputs/catalog-400-20261130/';
 const read = p => JSON.parse(fs.readFileSync(root + p, 'utf8'));
-const plan = read('test-sample-001/plan.json'), before = read('first-six-test-preflight.json');
-if (plan.summary.target !== 'hlvujbrmfdlrfxdjwsmb' || plan.summary.books !== 5) throw Error('Wrong sample target');
+const sample = process.argv[2] ?? '001';
+if (!['001','002'].includes(sample)) throw Error('Unreviewed sample');
+const folder = 'test-sample-' + sample + '/';
+const count = sample === '001' ? 5 : 6;
+const plan = read(folder + 'plan.json'), before = read(sample === '001' ? 'first-six-test-preflight.json' : 'test-sample-002-preflight.json');
+if (plan.summary.target !== 'hlvujbrmfdlrfxdjwsmb' || plan.summary.books !== count) throw Error('Wrong sample target');
 const db = new PGlite();
 try {
   await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;
@@ -23,15 +27,15 @@ try {
   for (const name of ['20261030063949_nl_pilot_reviewed_presentation.sql', '20261030120602_catalog_integrity_presentation_guards.sql']) await db.exec(fs.readFileSync('supabase/migrations/' + name, 'utf8'));
   const first = (await db.exec(renderImport(plan, { indexed: true }))).find(r => r.rows?.[0]?.receipt)?.rows[0].receipt;
   assert.equal(first.rows.length, plan.actions.length);
-  fs.writeFileSync(root + 'test-sample-001/local-first-commit-receipt.json', JSON.stringify(first, null, 2));
+  fs.writeFileSync(root + folder + 'local-first-commit-receipt.json', JSON.stringify(first, null, 2));
   const replay = (await db.exec(renderImport(plan, { indexed: true }))).find(r => r.rows?.[0]?.receipt)?.rows[0].receipt;
   assert.equal(replay.rows.length, 0);
   const books = (await db.query(`select w.id,w.title,e.id edition_id,e.title edition_title,e.isbn_13,e.language,d.text,d.source_url,m.cover_url,c.category_id
     from works w join editions e on e.work_id=w.id join catalog_work_descriptions d on d.work_id=w.id join catalog_edition_metadata m on m.edition_id=e.id join work_catalog_categories c on c.work_id=w.id order by w.id`)).rows;
-  assert.equal(books.length, 5);
-  assert.equal(new Set(books.map(b => b.isbn_13)).size, 5);
+  assert.equal(books.length, count);
+  assert.equal(new Set(books.map(b => b.isbn_13)).size, count);
   assert.ok(books.every(b => b.text.length > 100 && b.source_url.startsWith('https://') && b.cover_url.startsWith('https://covers.openlibrary.org/')));
-  fs.writeFileSync(root + 'test-sample-001/local-readback.json', JSON.stringify(books, null, 2));
+  fs.writeFileSync(root + folder + 'local-readback.json', JSON.stringify(books, null, 2));
   await db.query("select set_config('lumiscore.catalog_release_receipt',$1,false)", [JSON.stringify(first)]);
   await db.exec(renderRollback(plan, { indexed: true }));
   await db.exec(renderRollback(plan, { indexed: true }));
@@ -39,7 +43,7 @@ try {
   assert.deepEqual((await db.query('select * from works order by id')).rows, before.corpora);
   assert.equal((await db.query('select count(*)::int n from editions')).rows[0].n, 0);
   assert.equal((await db.query('select count(*)::int n from catalog_categories')).rows[0].n, 20);
-  const proof = { at: new Date().toISOString(), environment: 'Local PGlite; exact five proposed bibliographic/description records, selected existing public test author corpora only; no private data', books: 5, committedActions: first.rows.length, replayChanges: 0, committedRestore: true, repeatRestore: true, existingPublicRowsPreserved: true, ordinaryIdentityGeneration: true, sequenceReset: false, hostedAccepted: false, productionWrites: 0 };
-  fs.writeFileSync(root + 'test-sample-001/local-proof.json', JSON.stringify(proof, null, 2));
+  const proof = { at: new Date().toISOString(), environment: 'Local PGlite; actual proposed bibliographic/description records, selected existing public test author corpora only; no private data', books: count, committedActions: first.rows.length, replayChanges: 0, committedRestore: true, repeatRestore: true, existingPublicRowsPreserved: true, ordinaryIdentityGeneration: true, sequenceReset: false, hostedAccepted: false, productionWrites: 0 };
+  fs.writeFileSync(root + folder + 'local-proof.json', JSON.stringify(proof, null, 2));
   console.log(JSON.stringify(proof));
 } finally { await db.close(); }

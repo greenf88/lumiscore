@@ -1,0 +1,55 @@
+// Offline preparation using the existing receipt importer. Never a DB client.
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { renderImport, renderRollback } from './catalog-release-sql.mjs';
+import { reviewFingerprint } from './catalog400-acceptance-binding.mjs';
+import { safePublicSource } from '../lib/books/stored-presentation.ts';
+const root='outputs/catalog-400-20261130/',folder=root+'test-sample-002/';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+if(fs.existsSync(folder+'FIRST-HOSTED-COMMIT-RECEIPT.json'))throw Error('Preserve committed package and first receipt');
+const selection=read('catalog/catalog-400-20261130/test-sample-002-selection.json');
+if(selection.target!=='hlvujbrmfdlrfxdjwsmb'||selection.batch!=='catalog400-presentation-sample-002'||selection.books.length!==6)throw Error('Exact six-book test scope required');
+const before=read(root+'test-sample-002-preflight.json');
+if(before.existing.length)throw Error('Test identity already exists; do not duplicate');
+const dossiers=new Map(read(root+'dossiers-review.json').books.map(b=>[b.candidateId,b]));
+const candidates=new Map(read(root+'candidate-register.json').candidates.map(b=>[b.candidateId,b]));
+const actions=[],bindings=[],authorCorpora=[],authorRefs=new Map();
+const action=(relation,ref,key,after)=>actions.push({relation,ref,key,before:null,after});
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+for(const entry of selection.books){
+ const b=dossiers.get(entry.candidateId),c=candidates.get(entry.candidateId);
+ if(!b||reviewFingerprint(b)!==entry.fingerprint||!b.identityReviewedNew||!b.description.reviewed||!b.seriesReviewed||!b.authorReviewed||!b.edition.independentlyCorroborated||b.edition.sourceConflictUnresolved)throw Error('Incomplete/stale editorial review: '+entry.candidateId);
+ if(!b.workTypeReviewed||entry.workType!==b.workType||!b.description.sourceAttributionReviewed||entry.sourceName!==b.description.sourceName||entry.sourceType!==b.description.sourceType||!safePublicSource(b.description.sourceUrl))throw Error('Review work type/source explicitly');
+ const author=c.source.sourceAuthorFacts.find(a=>norm(a.name)===norm(b.author));
+ if(!author)throw Error('Unresolved author responsibility');
+ const sourceId=author.key.split('/').at(-1);
+ const matches=before.authors.filter(a=>a.open_library_id===sourceId||norm(a.name)===norm(b.author));
+ if(matches.length>1||matches.some(a=>a.open_library_id!==sourceId))throw Error('Ambiguous test author');
+ let authorId=matches[0]?.id;
+ if(authorId){
+  if(!authorCorpora.some(a=>a.author_id===authorId)){
+   const rows=before.corpora.filter(w=>w.author_id===authorId);if(!rows.length)throw Error('Existing author needs exact public row guard');
+   authorCorpora.push({author_id:authorId,rows});bindings.push({author:matches[0],work:rows[0]});
+  }
+ }else{
+  if(!authorRefs.has(sourceId)){authorRefs.set(sourceId,'author:'+sourceId);action('authors',authorRefs.get(sourceId),{open_library_id:sourceId},{name:b.author,open_library_id:sourceId});}
+  authorId='@'+authorRefs.get(sourceId);
+ }
+ const workRef='work:'+b.candidateId,editionRef='edition:'+b.edition.isbn13;
+ const cover=/^https:\/\/covers\.openlibrary\.org\/b\/id\/(\d+)-L\.jpg\?default=false$/.exec(b.cover.sourceUrl);
+ if(!cover)throw Error('Exact reviewed cover binding required');
+ const language=b.group==='nl'?'nld':'eng';
+ const review={review_status:'approved',reviewed_at:'2026-12-01T11:05:06.890560Z',review_batch:selection.batch,evidence:[{url:b.description.sourceUrl,checkedAt:'2026-12-01',facts:'Original source-based narrative. Edition identity verified separately; current publisher reprint not substituted.',editionIsbn:b.edition.isbn13,editionSourceId:b.edition.sourceId,reviewFingerprint:entry.fingerprint}]};
+ action('works',workRef,{open_library_id:b.candidateId.slice(3)},{title:b.originalTitle,author_id:authorId,first_publish_year:b.firstPublicationYear,open_library_id:b.candidateId.slice(3),native_identity_key:'catalog400:'+b.candidateId,source_type:'open_library',work_type:entry.workType,cover_id:null});
+ action('editions',editionRef,{isbn_13:b.edition.isbn13},{work_id:'@'+workRef,title:b.title,language,open_library_edition_id:b.edition.sourceId,isbn_13:b.edition.isbn13,isbn_10:b.edition.isbn10,publisher:b.edition.publisher,publish_date:b.edition.editionPublished,cover_id:Number(cover[1]),preferred_for_catalog:true});
+ action('catalog_work_descriptions','text:'+b.candidateId,{work_id:'@'+workRef,language:b.group},{...review,work_id:'@'+workRef,language:b.group,bound_author_id:authorId,text:b.description.text,source_type:entry.sourceType,source_name:entry.sourceName,source_url:b.description.sourceUrl,provenance:'original_source_reviewed_summary'});
+ action('catalog_edition_metadata','cover:'+b.candidateId,{edition_id:'@'+editionRef},{...review,edition_id:'@'+editionRef,work_id:'@'+workRef,bound_author_id:authorId,bound_title:b.title,bound_language:language,bound_isbn13:b.edition.isbn13,format:b.edition.format,cover_url:b.cover.sourceUrl,card_cover_url:b.cover.sourceUrl.replace('-L.jpg','-M.jpg'),evidence_url:b.description.sourceUrl});
+ action('work_catalog_categories','category:'+b.candidateId,{work_id:'@'+workRef,category_id:b.category},{work_id:'@'+workRef,category_id:b.category});
+ for(const [i,title]of entry.aliases.entries())action('catalog_work_title_aliases','alias:'+b.candidateId+':'+i,{work_id:'@'+workRef,title},{work_id:'@'+workRef,title});
+}
+const plan={summary:{target:selection.target,batch:selection.batch,sampleOnly:true,books:6,expectedNewWorks:6,approved400Cohort:false},bindings,authorCorpora,actions};
+fs.mkdirSync(folder,{recursive:true});fs.writeFileSync(folder+'plan.json',JSON.stringify(plan,null,2)+'\n');
+for(const [file,body]of Object.entries({'apply.sql':renderImport(plan,{indexed:true}),'dry-run.sql':renderImport(plan,{indexed:true,dryRun:true}),'restore.sql':renderRollback(plan,{indexed:true})}))fs.writeFileSync(folder+file,body);
+const manifest={target:selection.target,batch:selection.batch,scope:selection.scope,authorsInserted:authorRefs.size,existingAuthorsPreserved:authorCorpora.length,actions:actions.length,selected:selection.books.map(e=>({candidateId:e.candidateId,fingerprint:e.fingerprint,isbn:dossiers.get(e.candidateId).edition.isbn13,locale:dossiers.get(e.candidateId).group})),files:Object.fromEntries(['plan.json','apply.sql','dry-run.sql','restore.sql'].map(f=>[f,createHash('sha256').update(fs.readFileSync(folder+f)).digest('hex')]))};
+fs.writeFileSync(folder+'manifest.json',JSON.stringify(manifest,null,2)+'\n');
+console.log(JSON.stringify({books:6,actions:actions.length,newAuthors:authorRefs.size,target:selection.target,executed:false}));

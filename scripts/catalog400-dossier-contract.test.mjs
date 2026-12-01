@@ -1,7 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { descriptionSource, editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks, reviewedEditionField, reviewedSourceCoverId } from './catalog400-dossier-contract.mjs';
+import { descriptionSource, editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks, reviewedEditionField, reviewedSourceCoverId, reviewedFirstPublicationYear } from './catalog400-dossier-contract.mjs';
+
+test('a later Bomarzo edition is not the first Work year; independent Work evidence is required', () => {
+  assert.equal(reviewedFirstPublicationYear({ editionPublished: '1972' }), null);
+  assert.equal(reviewedFirstPublicationYear({ firstPublicationYear: 1968 }), null);
+  assert.equal(reviewedFirstPublicationYear({ firstPublicationYear: 1968, firstPublicationSource: 'https://www.dbnl.org/tekst/goed004nede01_01/goed004nede01_01_0007.php' }), 1968);
+  assert.equal(reviewedFirstPublicationYear({ firstPublicationYear: '1968', firstPublicationSource: 'https://www.dbnl.org/' }), null);
+});
+
+test('a visually rejected Sidewalk scan remains blocked despite a valid image response', () => {
+  assert.ok(releaseBlockers({ cover: { reviewHold: 'Decoded but illegible scan of the selected edition' } }).includes('unresolved_cover_quality'));
+});
 
 test('clean alternate cover must come from the same exact edition, not an arbitrary replacement', () => {
   const record = { covers: [14832556, 2378898] };
@@ -15,7 +26,7 @@ test('a publisher ISBN list does not replace the actual Bone Clocks synopsis sou
   const text = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/editorial-en-texts.json', import.meta.url))).books.find(b => b.candidateId === 'ol:OL17078738W');
   const fact = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/primary-edition-facts.json', import.meta.url))).books.find(b => b.candidateId === text.candidateId);
   assert.ok(fact.source.endsWith('May2017FullRmAuction.pdf'));
-  assert.equal(descriptionSource(text), 'https://openlibrary.org/works/OL17078738W');
+  assert.equal(descriptionSource(text), 'https://www.penguinrandomhouse.com/books/208717/the-bone-clocks-by-david-mitchell/');
   assert.notEqual(descriptionSource(text), fact.source);
 });
 
@@ -31,6 +42,10 @@ test('a later library identity signal stays a blocker even after a preliminary n
   assert.ok(releaseBlockers(book).includes('library_identity_review'));
   assert.ok(!releaseBlockers({ ...book, libraryIdentityReviewDecision: 'distinct_work' }).includes('library_identity_review'));
   assert.ok(releaseBlockers({ ...book, libraryIdentityReviewDecision: 'distinct_work' }).includes('reviewed_work_identity'));
+});
+
+test('a revised title or omnibus identity hold cannot pass through an earlier new-Work decision', () => {
+  assert.ok(releaseBlockers({ identityReviewedNew: true, unresolvedWorkIdentity: 'Revised Nergens ergens edition not reconciled' }).includes('unresolved_work_identity'));
 });
 
 test('real Beach Read provider field mistake cannot leak a 13-digit value into isbn_10', () => {

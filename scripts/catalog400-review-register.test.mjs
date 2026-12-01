@@ -1,6 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { publicCatalogIndex, reviewCandidate, candidateFacts, equivalentIsbn } from './catalog400-review-register.mjs';
+import { publicCatalogIndex, reviewCandidate, candidateFacts, equivalentIsbn, authorCorpusForReview } from './catalog400-review-register.mjs';
+
+test('author review context preserves Japanese names and rejects empty-name matches', () => {
+  const works = [{ id: 1, author_name: 'Irvine Welsh' }, { id: 2, author_name: 'Other Writer' },
+    { id: 3, author_name: null }, { id: 4, author_name: '村上春樹', author_open_library_id: 'OL382524A' },
+    { id: 5, author_name: '村上龍' }];
+  assert.deepEqual(authorCorpusForReview(works, { names: ['Irvine Welsh'] }).map(w => w.id), [1]);
+  assert.deepEqual(authorCorpusForReview(works, { names: ['村上春樹'] }).map(w => w.id), [4]);
+  assert.deepEqual(authorCorpusForReview(works, { names: ['Haruki Murakami'], sourceKeys: ['/authors/OL382524A'] }).map(w => w.id), [4]);
+  assert.deepEqual(authorCorpusForReview(works, { names: [null, '', '?!'], sourceKeys: ['', 'not-an-author'] }), []);
+  assert.deepEqual(authorCorpusForReview([{ id: 6, author_name: 'Sándor Márai' }], { names: ['Sandor Marai'] }).map(w => w.id), [6]);
+});
 
 const work = { id: 1, title: 'Original title', author_name: 'A. Writer', author_open_library_id: 'OL1A', open_library_id: 'OL1W', aliases: ['An old alias'], editions: [{ title: 'Vertaald boek', isbn_13: '9789023484912', isbn_10: null }] };
 const index = () => publicCatalogIndex([work]);

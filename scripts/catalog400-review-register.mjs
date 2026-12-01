@@ -16,6 +16,18 @@ export function equivalentIsbn(value) {
   return body + ((10 - sum % 10) % 10);
 }
 const unique = values => [...new Set(values.filter(Boolean))];
+// Review context only, not a second automatic Work-identity policy. Preserve
+// non-Latin names, and never let two missing/fully stripped names match.
+export function authorCorpusForReview(works, { names = [], sourceKeys = [] }) {
+  const normalize = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '')
+    .toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const authors = new Set(names.map(normalize).filter(Boolean));
+  const authorities = new Set(sourceKeys.map(key).filter(k => /^OL\d+A$/.test(k)));
+  return works.filter(work => {
+    const name = normalize(work.author_name), authority = key(work.author_open_library_id);
+    return !!name && authors.has(name) || !!authority && authorities.has(authority);
+  });
+}
 // Review signal only: a translated conjunction is not proof of another Work.
 // Other words and every volume number remain significant. Never auto-merge.
 const conjunctionVariant = value => {
