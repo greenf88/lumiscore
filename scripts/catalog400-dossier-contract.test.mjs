@@ -1,7 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks, reviewedEditionField } from './catalog400-dossier-contract.mjs';
+import { descriptionSource, editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks, reviewedEditionField, reviewedSourceCoverId } from './catalog400-dossier-contract.mjs';
+
+test('clean alternate cover must come from the same exact edition, not an arbitrary replacement', () => {
+  const record = { covers: [14832556, 2378898] };
+  assert.equal(reviewedSourceCoverId(record, { preferredCoverId: 2378898 }), 2378898);
+  assert.equal(reviewedSourceCoverId(record, {}), 14832556);
+  assert.throws(() => reviewedSourceCoverId(record, { preferredCoverId: 999999 }), /exact selected edition/);
+  assert.equal(reviewedSourceCoverId(record, { preferredCoverId: null }), null);
+});
+
+test('a publisher ISBN list does not replace the actual Bone Clocks synopsis source', () => {
+  const text = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/editorial-en-texts.json', import.meta.url))).books.find(b => b.candidateId === 'ol:OL17078738W');
+  const fact = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/primary-edition-facts.json', import.meta.url))).books.find(b => b.candidateId === text.candidateId);
+  assert.ok(fact.source.endsWith('May2017FullRmAuction.pdf'));
+  assert.equal(descriptionSource(text), 'https://openlibrary.org/works/OL17078738W');
+  assert.notEqual(descriptionSource(text), fact.source);
+});
+
+test('explicit unsupported narrative source stays blocked rather than silently substituted', () => {
+  const url = 'https://penguinrandomhouseretail.com/book/?isbn=9780143124849';
+  const text = { candidateId: 'ol:OL113233W', sourceUrl: url, additionalSources: ['https://openlibrary.org/works/OL113233W'] };
+  assert.equal(descriptionSource(text), url);
+  assert.ok(releaseBlockers({ description: { sourceUrl: descriptionSource(text) } }).includes('supported_public_source'));
+});
+
+test('a later library identity signal stays a blocker even after a preliminary new-Work review', () => {
+  const book = { identityReviewedNew: true, knownProductionMatch: false, unresolvedLibraryIdentitySignals: [{ title: 'De griezelbus', matchedWorkIds: [1131] }] };
+  assert.ok(releaseBlockers(book).includes('library_identity_review'));
+  assert.ok(!releaseBlockers({ ...book, libraryIdentityReviewDecision: 'distinct_work' }).includes('library_identity_review'));
+  assert.ok(releaseBlockers({ ...book, libraryIdentityReviewDecision: 'distinct_work' }).includes('reviewed_work_identity'));
+});
 
 test('real Beach Read provider field mistake cannot leak a 13-digit value into isbn_10', () => {
   assert.deepEqual(editionIsbns({ isbn_10: ['9780241989524'], isbn_13: [] }), { isbn13: '9780241989524', isbn10: null });

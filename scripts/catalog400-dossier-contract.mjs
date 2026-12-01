@@ -23,10 +23,30 @@ export function reviewedEditionField(evidence, field, fallback) {
   return evidence && Object.hasOwn(evidence, field) ? evidence[field] : fallback;
 }
 
+export function descriptionSource(text) {
+  // An exact-ISBN catalogue can corroborate an edition without containing the
+  // narrative used to write its synopsis. Do not relabel it as that source.
+  // Keep an explicit invalid URL visible to the existing release blocker.
+  return text.sourceUrl ?? text.additionalSources?.find(url => safePublicSource(url))
+    ?? 'https://openlibrary.org/works/' + text.candidateId.slice(3);
+}
+
+export function reviewedSourceCoverId(record, evidence) {
+  if (evidence && Object.hasOwn(evidence, 'preferredCoverId')) {
+    const selected = evidence.preferredCoverId;
+    if (selected === null) return null;
+    if (!Number.isSafeInteger(selected) || selected <= 0 || !record.covers?.includes(selected)) throw Error('Reviewed cover must belong to the exact selected edition');
+    return selected;
+  }
+  return record.covers?.find(id => Number.isSafeInteger(id) && id > 0) ?? null;
+}
+
 export function releaseBlockers(book) {
   const missing = [];
   if (!book.candidateId || !['nl', 'en'].includes(book.group)) missing.push('identity');
   if (!book.identityReviewedNew || book.knownProductionMatch) missing.push('new_work_review');
+  if (book.unresolvedLibraryIdentitySignals?.length && book.libraryIdentityReviewDecision !== 'distinct_work') missing.push('library_identity_review');
+  if (book.unresolvedTitleVariantSignals?.length && book.titleVariantReviewDecision !== 'distinct_work') missing.push('title_variant_review');
   if (!book.reviewedWorkIdentity) missing.push('reviewed_work_identity');
   if (!book.authorReviewed || !book.author) missing.push('author_roles');
   if (!book.edition?.isbn13 || !validIsbn(book.edition.isbn13)) missing.push('edition_isbn');

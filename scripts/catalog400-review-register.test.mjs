@@ -56,3 +56,17 @@ test('979 identifiers stay distinct and invalid checksums never become valid by 
   assert.equal(equivalentIsbn('9791090636071'), '9791090636071');
   assert.equal(equivalentIsbn('9023484917'), null);
 });
+
+test('Narziss en/und/& Goldmund from the same author triggers a review, not a second approved Work', () => {
+  const catalog = publicCatalogIndex([{id:4838,title:'Narziss und Goldmund',author_name:'Hermann Hesse',editions:[{title:'Narziss & Goldmund'}]}]);
+  const result = reviewCandidate({title:'Narziss en Goldmund',author:'Hermann Hesse'}, catalog);
+  assert.deepEqual(result.matchReasons.titleVariantAdvisories, [4838]);
+  assert.deepEqual(result.matchedWorkIds, []); // An advisory is not an adjudicated merge.
+  assert.equal(result.approved, false);
+  assert.deepEqual(reviewCandidate({title:'Narziss en Goldmund',author:'Another Writer'}, catalog).matchReasons.titleVariantAdvisories, []);
+});
+
+test('title advisories preserve volume numbers rather than collapsing a series', () => {
+  const catalog = publicCatalogIndex([{id:1131,title:'De Griezelbus 7',author_name:'Paul van Loon'}]);
+  assert.deepEqual(reviewCandidate({title:'De Griezelbus 2',author:'Paul van Loon'}, catalog).matchReasons.titleVariantAdvisories, []);
+});

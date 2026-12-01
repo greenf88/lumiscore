@@ -16,6 +16,12 @@ export function equivalentIsbn(value) {
   return body + ((10 - sum % 10) % 10);
 }
 const unique = values => [...new Set(values.filter(Boolean))];
+// Review signal only: a translated conjunction is not proof of another Work.
+// Other words and every volume number remain significant. Never auto-merge.
+const conjunctionVariant = value => {
+  const words = normalizeMatchText(value).split(' ').filter(word => word && !['and', 'en', 'und', 'et', 'y', 'e'].includes(word));
+  return words.length >= 2 ? words.join(' ') : null;
+};
 const add = (map, name, work) => {
   if (!name) return;
   if (!map.has(name)) map.set(name, new Set());
@@ -23,13 +29,13 @@ const add = (map, name, work) => {
 };
 
 export function publicCatalogIndex(works) {
-  const index = { works: new Map(), source: new Map(), isbn: new Map(), title: new Map() };
+  const index = { works: new Map(), source: new Map(), isbn: new Map(), title: new Map(), titleVariant: new Map() };
   for (const work of works) {
     if (index.works.has(work.id)) throw Error('Duplicate Work in snapshot');
     index.works.set(work.id, work);
     add(index.source, key(work.open_library_id), work);
     for (const title of [work.title, work.subtitle, ...(work.aliases ?? []), ...(work.editions ?? []).map(e => e.title)]) {
-      if (title) add(index.title, normalizeMatchText(title), work);
+      if (title) { add(index.title, normalizeMatchText(title), work); add(index.titleVariant, conjunctionVariant(title), work); }
     }
     for (const edition of work.editions ?? []) for (const value of [edition.isbn_10, edition.isbn_13]) {
       if (value) add(index.isbn, equivalentIsbn(value), work);
@@ -55,10 +61,12 @@ export function reviewCandidate(candidate, index, openProposals = []) {
   const source = collect(index.source, facts.workKeys);
   const isbnMatches = collect(index.isbn, facts.isbns.map(equivalentIsbn));
   const titleMatches = collect(index.title, facts.titles);
-  const titleAuthor = titleMatches.filter(id => {
+  const sameAuthor = id => {
     const work = index.works.get(id);
     return facts.authors.includes(normalizeMatchText(work.author_name ?? '')) || facts.authorKeys.includes(key(work.author_open_library_id));
-  });
+  };
+  const titleAuthor = titleMatches.filter(sameAuthor);
+  const titleVariantAdvisories = collect(index.titleVariant, facts.titles.map(conjunctionVariant).filter(Boolean)).filter(id => !titleMatches.includes(id) && sameAuthor(id));
   const overlaps = openProposals.filter(p => p.workKeys?.some(k => facts.workKeys.includes(key(k))) || p.isbns?.some(k => equivalentIsbn(k) && facts.isbns.map(equivalentIsbn).includes(equivalentIsbn(k)))).map(p => p.number);
   const matchedWorkIds = unique([...source, ...isbnMatches, ...titleAuthor]).sort((a, b) => a - b);
   return {
@@ -68,7 +76,7 @@ export function reviewCandidate(candidate, index, openProposals = []) {
     facts,
     decision: matchedWorkIds.length ? 'catalog_identity_hit_requires_review' : overlaps.length ? 'open_proposal_overlap' : titleMatches.length ? 'title_collision_requires_review' : 'unmatched_requires_substantive_review',
     matchedWorkIds,
-    matchReasons: { source, isbn: isbnMatches, titleAuthor, titleOnly: titleMatches },
+    matchReasons: { source, isbn: isbnMatches, titleAuthor, titleOnly: titleMatches, titleVariantAdvisories },
     openProposalNumbers: overlaps,
     // Neither a no-match nor an earlier proposal is approval for a new Work.
     approved: false, assignedGroup: null, hostedAccepted: false,
