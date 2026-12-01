@@ -42,7 +42,7 @@ De applicatiecode voor editiebeleid, sitemap, canonical, hreflang, schema en bro
 
 Deze lokale projecties zijn geen 400 HTTP-tests, geen hosted acceptatie en geen Google-indexering. Hosted bewijs moet per boek ook oorspronkelijke HTML, bronvermelding, zoeken, echte cover en navigatie aantonen. Preview-headernoindex blijft apart van applicatiebeleid.
 
-Lokale validatie van dit checkpoint: **463 gerichte tests geslaagd, 0 mislukt, 0 overgeslagen**. TypeScript, lint van de catalog400-scripts, secretscan van117 clientbestanden en diffcontrole slagen. De testmatrix omvat de actuele400selectie, uitsluiting zonder bronverlies, import/herstel, titelaliassen, bronbinding en covergrenzen. GitHub-CI wordt afzonderlijk aan de nieuwe head gekoppeld.
+Lokale validatie van dit checkpoint: **466 gerichte tests geslaagd, 0 mislukt, 0 overgeslagen**. TypeScript, lint van de catalog400-scripts, secretscan van117 clientbestanden en diffcontrole slagen. De testmatrix omvat de actuele400selectie, uitsluiting zonder bronverlies, import/herstel, titelaliassen, bronbinding en covergrenzen. GitHub-CI wordt afzonderlijk aan de nieuwe head gekoppeld.
 
 ## Covers en bestaand hosted bewijs
 
@@ -61,6 +61,14 @@ Sample002 bevat zes andere boeken/36acties, lokaal gecommitteerd, teruggelezen, 
 Bronproef014: vier vervangende titels, acht werkelijke M/L-responses gedecodeerd en visueel gecontroleerd, maximaal 66.100 bytes. De druk-/imprintvraag bij Evicted blijft open.
 
 Onderzoekshead `c79898d85b48a6453056ee8f86d2d743444e7eb4` heeft inmiddels volledige groene CI46693473983 en een exacte Ready Preview: https://lumiscore-k102ctphf-rgkgroeneveld-9102.vercel.app, deployment `dpl_3SVTSRCgokRKHDVQ6JYm5qz6KW6d`. Twee aanvullende oorspronkelijke-HTML-steekproeven slagen. De daaropvolgende proef003-tooling vraagt eigen CI; actuele head en links staan in de PR-beschrijving. De applicatiecode blijft ongewijzigd.
+
+## Aanvullende omslagacceptatie
+
+Bronproeven015/016 controleren nog40 verschillende Engelse boeken:80 werkelijke M/L-responses, maximaal74.546/67.486bytes, alle80 in Edge gedecodeerd en visueel beoordeeld.37boeken slagen voor deze beperkte broncontrole; Fun Home is een volledige stofomslagspreiding, The Bone Clocks en The Untethered Soul leveren te kleine detailbronnen. Dit zijn geen nieuwe hosted acceptaties.
+
+Ook de eerder vastgelegde open omslagvragen uit proeven011/013 zijn nu expliciet doorgegeven aan de centrale dossierblokkades. Een bron die decodeert maar onleesbaar, te klein of de verkeerde uitsnede is, wordt niet alleen op basis van HTTP200 goedgekeurd.
+
+Head1752f085ed0646dad4ff01727162ef9b0c7ae6fe heeft groene CI46697189733 en Ready deployment dpl_Bz2xm6qfCZX29NphU3ur7UxALu5s (https://lumiscore-nxsh2f8lo-rgkgroeneveld-9102.vercel.app). Twee exacte-head oorspronkelijke-HTML-steekproeven slagen. De aanvullende kwaliteitsblokkades wijzigen geen applicatiecode; nieuwe hoofdcommit/CI staat in de PR-beschrijving.
 
 ## Herstel en uitvoeringsvolgorde
 
