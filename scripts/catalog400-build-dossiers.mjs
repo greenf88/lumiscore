@@ -1,17 +1,20 @@
 // Reuse existing original editorial work; never invent missing content or dates.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { editionIsbns, releaseBlockers } from './catalog400-dossier-contract.mjs';
+import { editionIsbns, releaseBlockers, reviewedEditionField } from './catalog400-dossier-contract.mjs';
 import { singleEditionLanguage } from '../lib/catalog/import-integrity.ts';
+import { publicCatalogIndex, reviewCandidate } from './catalog400-review-register.mjs';
 const root = 'outputs/catalog-400-20261130/';
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const hash = value => createHash('sha256').update(value).digest('hex');
 const candidates = new Map(read(root + 'candidate-register.json').candidates.map(c => [c.candidateId, c]));
 const facts = new Map(read('catalog/catalog-400-20261130/primary-edition-facts.json').books.map(b => [b.candidateId, b]));
+const kb = new Map(read(root + 'kb-review-context.json').candidates.map(c => [c.candidateId, c]));
+const catalogIndex = publicCatalogIndex(read(root + 'production-public-catalog.json').works);
 const old = read(root + 'reusable-editorial-drafts.json').entries.filter(e => e.contentStatus === 'reviewed_original_draft' && e.text);
 const texts = [...old.map(e => ({ ...e, group: 'nl', draftSource: e.sourceFile, draftSourceSha256: hash(fs.readFileSync(e.sourceFile)), draftDate: '2026-11-02' })),
-  ...read('catalog/catalog-400-20261130/editorial-nl-originals.json').books.map(e => ({ ...e, group: 'nl', draftSource: 'catalog/catalog-400-20261130/editorial-nl-originals.json', draftSourceSha256: hash(fs.readFileSync('catalog/catalog-400-20261130/editorial-nl-originals.json')), draftDate: '2026-11-30' })),
-  ...read('catalog/catalog-400-20261130/editorial-en-texts.json').books.map(e => ({ ...e, group: 'en', draftSource: 'catalog/catalog-400-20261130/editorial-en-texts.json', draftSourceSha256: hash(fs.readFileSync('catalog/catalog-400-20261130/editorial-en-texts.json')), draftDate: '2026-11-30' }))];
+  ...read('catalog/catalog-400-20261130/editorial-nl-originals.json').books.map(e => ({ ...e, group: 'nl', draftSource: 'catalog/catalog-400-20261130/editorial-nl-originals.json', draftSourceSha256: hash(fs.readFileSync('catalog/catalog-400-20261130/editorial-nl-originals.json')), draftDate: e.draftDate ?? '2026-11-30' })),
+  ...read('catalog/catalog-400-20261130/editorial-en-texts.json').books.map(e => ({ ...e, group: 'en', draftSource: 'catalog/catalog-400-20261130/editorial-en-texts.json', draftSourceSha256: hash(fs.readFileSync('catalog/catalog-400-20261130/editorial-en-texts.json')), draftDate: e.draftDate ?? '2026-11-30' }))];
 if (new Set(texts.map(e => e.candidateId)).size !== texts.length) throw Error('A Work cannot enter both language cohorts');
 // Prefer the later source/role-reviewed NL dossiers over their earlier drafts.
 // This reconciles one Work, rather than counting a second description as a book.
@@ -27,20 +30,34 @@ const books = [...byId.values()].map(text => {
   if (!c || c.decision !== 'unmatched_requires_substantive_review') throw Error('Editorial source needs current identity reconciliation');
   const fact = facts.get(c.candidateId);
   const expectedIsbn = fact?.isbn13 ?? text.edition?.isbn13 ?? text.isbn13;
-  const chosen = c.source.editionCandidates.find(e => singleEditionLanguage((e.record.languages ?? []).map(l => l.key?.split('/').at(-1) ?? '')) === singleEditionLanguage([text.group]) && (!expectedIsbn || editionIsbns(e.record).isbn13 === expectedIsbn));
+  const chosen = c.source.editionCandidates.find(e => singleEditionLanguage((e.record.languages ?? []).map(l => l.key?.split('/').at(-1) ?? '')) === singleEditionLanguage([text.group]) && (!expectedIsbn || editionIsbns(e.record, expectedIsbn).isbn13 === expectedIsbn) && (!fact?.editionSourceId || e.record.key?.split('/').at(-1) === fact.editionSourceId));
   if (!chosen) throw Error('No matching exact edition in assigned group: ' + c.candidateId);
   const record = chosen.record;
-  const isbn = editionIsbns(record);
+  const isbn = editionIsbns(record, expectedIsbn);
+  const corroboratingRecords = (kb.get(c.candidateId)?.editions ?? []).filter(e => e.isbn13 === isbn.isbn13);
+  const languages = [...new Set(corroboratingRecords.flatMap(e => e.languages))];
+  const sourceLanguageConflict = languages.length > 0 && !languages.includes(text.group);
+  // Repeat matching with source-reviewed spellings, contributors and exact ISBN.
+  // A correction must not bypass the original register's duplicate guards.
+  const correctedIdentity = reviewCandidate({ ...c.source,
+    title: fact?.title ?? text.title ?? record.title,
+    author: fact?.author ?? text.author ?? c.author,
+    originalTitle: text.originalTitle ?? c.title,
+    editionCandidates: [...c.source.editionCandidates, { record: { title: fact?.title ?? text.title ?? record.title, isbn_13: isbn.isbn13 ? [isbn.isbn13] : [] } }],
+  }, catalogIndex);
   const book = {
     candidateId: c.candidateId, group: text.group,
     title: fact?.title ?? text.title ?? record.title, originalTitle: text.originalTitle ?? c.title,
     author: fact?.author ?? text.author ?? c.author,
     authorSourceAuthorities: c.facts.authorKeys,
-    authorReviewed: !!fact, identityReviewedNew: false, reviewedWorkIdentity: null,
-    identitySignals: { currentCatalogWorkIds: c.matchedWorkIds, openProposalNumbers: c.openProposalNumbers },
+    authorReviewed: !!fact && !text.authorRoleHold, identityReviewedNew: false, reviewedWorkIdentity: null,
+    reviewNotes: [text.authorRoleHold, text.sourceNote, fact?.editionIdentityHold].filter(Boolean),
+    knownProductionMatch: correctedIdentity.matchedWorkIds.length > 0,
+    identitySignals: { currentCatalogWorkIds: [...new Set([...c.matchedWorkIds, ...correctedIdentity.matchedWorkIds])], openProposalNumbers: c.openProposalNumbers, afterSourceCorrections: correctedIdentity },
     firstPublicationYear: null,
     yearPolicy: 'Do not copy an OL Work first_publish_date or an edition date as the first Work year without independent review.',
-    edition: { sourceId: record.key?.split('/').at(-1), ...isbn, title: fact?.title ?? text.title ?? record.title, language: text.group === 'nl' ? 'dut' : 'eng', publisher: fact?.publisher ?? text.edition?.publisher ?? record.publishers?.[0] ?? null, format: fact?.format ?? text.edition?.format ?? record.physical_format ?? null, editionPublished: fact?.editionPublished ?? (text.edition?.publicationYear ? String(text.edition.publicationYear) : record.publish_date ?? null), independentlyCorroborated: !!fact && !!fact.format, sourceRecordSha256: chosen.source?.recordSha256 ?? null },
+    edition: { sourceId: record.key?.split('/').at(-1), ...isbn, title: fact?.title ?? text.title ?? record.title, language: text.group === 'nl' ? 'dut' : 'eng', publisher: fact?.publisher ?? text.edition?.publisher ?? record.publishers?.[0] ?? null, format: reviewedEditionField(fact, 'format', text.edition?.format ?? record.physical_format ?? null), editionPublished: reviewedEditionField(fact, 'editionPublished', text.edition?.publicationYear ? String(text.edition.publicationYear) : record.publish_date ?? null), independentlyCorroborated: !!fact && !!fact.format, sourceRecordSha256: chosen.source?.recordSha256 ?? null, sourceConflictUnresolved: sourceLanguageConflict || !!fact?.editionIdentityHold },
+    bibliographicCorroboration: { kbRecords: corroboratingRecords.map(e => e.book), kbLanguages: languages, sourceLanguageConflict },
     category: fact?.category ?? text.category ?? null, categoryReviewed: !!fact?.category,
     series: fact?.seriesEvidence ?? null, seriesReviewed: false,
     description: { language: text.group, text: text.text, sourceUrl: fact?.source ?? text.sourceUrl ?? text.additionalSources?.[0] ?? 'https://openlibrary.org/works/' + c.candidateId.slice(3), reviewed: false, editorialDraftReviewed: true, draftDate: text.draftDate, reusedFrom: text.draftSource, reusedFileSha256: text.draftSourceSha256 },

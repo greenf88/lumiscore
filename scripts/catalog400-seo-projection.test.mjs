@@ -9,11 +9,21 @@ import { bookPageJsonLd } from '../lib/seo/book-json-ld.ts';
 import { absoluteLumiScoreUrl } from '../lib/seo/site-origin.ts';
 import { catalogBreadcrumbs } from '../lib/seo/breadcrumbs.ts';
 import { breadcrumbJsonLd } from '../lib/seo/breadcrumb-json-ld.ts';
+import { releaseBlockers } from './catalog400-dossier-contract.mjs';
 const read = file => JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/' + file, import.meta.url)));
-const facts = read('primary-edition-facts.json').books.map(b => ({ ...b, locale: 'en', firstPublicationYear: null }));
+const facts = read('primary-edition-facts.json').books.map(b => ({ ...b, locale: b.language === 'dut' ? 'nl' : 'en', firstPublicationYear: null }));
 const nl = read('editorial-dossiers.json').books.map(b => ({ candidateId: b.candidateId, locale: 'nl', title: b.title, author: b.author.name, isbn13: b.edition.isbn13, language: b.edition.language, firstPublicationYear: b.firstPublicationYear }));
+const roleHolds = new Set([...read('editorial-nl-originals.json').books, ...read('editorial-en-texts.json').books].filter(b => b.authorRoleHold).map(b => b.candidateId));
 
-for (const [index, fact] of [...nl, ...facts].entries()) test(fact.title + ': local lifecycle, entity IDs and breadcrumb projection', () => {
+for (const [index, fact] of [...nl, ...facts].entries()) {
+  if (roleHolds.has(fact.candidateId) || fact.author.includes(' / ')) {
+    test(fact.title + ': unresolved credits block import, no combined Person acceptance', () => {
+      assert.ok(roleHolds.has(fact.candidateId), 'An unresolved joint/role credit needs an explicit source hold');
+      assert.ok(releaseBlockers({ author: fact.author, authorReviewed: false }).includes('author_roles'));
+    });
+    continue;
+  }
+  test(fact.title + ': local lifecycle, entity IDs and breadcrumb projection', () => {
   const workId = String(900001 + index), editionId = String(910001 + index);
   const row = { id: editionId, work_id: workId, title: fact.title, language: fact.language, isbn_13: fact.isbn13, open_library_edition_id: null };
   const work = { id: workId, title: fact.title };
@@ -51,4 +61,5 @@ for (const [index, fact] of [...nl, ...facts].entries()) test(fact.title + ': lo
   assert.equal(breadcrumb.itemListElement[2].name, fact.title);
   const workNode = graph.find(n => n['@id'] === absoluteLumiScoreUrl('/#work-' + workId));
   assert.equal(workNode.datePublished, fact.firstPublicationYear ? String(fact.firstPublicationYear) : undefined);
-});
+  });
+}

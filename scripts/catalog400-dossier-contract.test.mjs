@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks } from './catalog400-dossier-contract.mjs';
+import { editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks, reviewedEditionField } from './catalog400-dossier-contract.mjs';
 
 test('real Beach Read provider field mistake cannot leak a 13-digit value into isbn_10', () => {
   assert.deepEqual(editionIsbns({ isbn_10: ['9780241989524'], isbn_13: [] }), { isbn13: '9780241989524', isbn10: null });
   assert.deepEqual(editionIsbns({ isbn_10: ['0060391480'] }), { isbn13: '9780060391485', isbn10: '0060391480' });
   assert.deepEqual(editionIsbns({ isbn_13: ['9780241989525'] }), { isbn13: null, isbn10: null });
+  assert.deepEqual(editionIsbns({ isbn_13: ['9789025313357', '9789025308445'], isbn_10: ['9025308449'] }), { isbn13: '9789025313357', isbn10: null });
 });
 
 test('real editorial concepts and upstream image probes cannot be counted as hosted accepted books', () => {
@@ -55,4 +56,26 @@ test('Joy Luck exact source is rejected before import when existing runtime woul
   const fact = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/primary-edition-facts.json', import.meta.url))).books.find(b => b.isbn13 === '9780143124849');
   assert.equal(fact.source, book.description.sourceUrl);
   assert.match(fact.corroboratingSource, /\?isbn=9780143124849$/);
+});
+
+test('a provider locale or a valid ISBN does not resolve independently conflicting edition evidence', () => {
+  const book = { group: 'nl', edition: { isbn13: '9782330057961', language: 'dut', independentlyCorroborated: true, sourceConflictUnresolved: true } };
+  assert.ok(releaseBlockers(book).includes('unresolved_edition_source_conflict'));
+  assert.ok(!releaseBlockers(book).includes('edition_isbn'));
+  assert.ok(!releaseBlockers(book).includes('edition_language'));
+});
+
+test('exact reviewed ISBN selects the right member of a merged source, or refuses it', () => {
+  const source = { isbn_13: ['9789025313357', '9789025308445'], isbn_10: ['9025308449'] };
+  assert.deepEqual(editionIsbns(source, '9789025308445'), { isbn13: '9789025308445', isbn10: '9025308449' });
+  assert.deepEqual(editionIsbns(source, '9789025313357'), { isbn13: '9789025313357', isbn10: null });
+  assert.deepEqual(editionIsbns(source, '9780241989524'), { isbn13: null, isbn10: null });
+  assert.deepEqual(editionIsbns(source, '9789025308446'), { isbn13: null, isbn10: null });
+});
+
+test('independently unknown date or binding stays unknown despite a provider value', () => {
+  assert.equal(reviewedEditionField({ editionPublished: null }, 'editionPublished', '2012'), null);
+  assert.equal(reviewedEditionField({ format: null }, 'format', 'Hardcover'), null);
+  assert.equal(reviewedEditionField({ editionPublished: '2000-03-14' }, 'editionPublished', '1999'), '2000-03-14');
+  assert.equal(reviewedEditionField(null, 'editionPublished', '2012'), '2012');
 });

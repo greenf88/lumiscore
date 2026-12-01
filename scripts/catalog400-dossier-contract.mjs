@@ -3,10 +3,24 @@ import { equivalentIsbn } from './catalog400-review-register.mjs';
 import model from '../lib/catalog/categories.json' with { type: 'json' };
 import { safePublicSource } from '../lib/books/stored-presentation.ts';
 
-export function editionIsbns(record) {
+export function editionIsbns(record, preferredIsbn = null) {
   // Provider fields can be wrong: Beach Read has a 13-digit ISBN in isbn_10.
   const all = [...new Set([...(record.isbn_13 ?? []), ...(record.isbn_10 ?? [])].map(v => String(v).replace(/[\s-]/g, '').toUpperCase()).filter(validIsbn))];
-  return { isbn13: all.find(v => v.length === 13) ?? all.map(equivalentIsbn).find(Boolean) ?? null, isbn10: all.find(v => v.length === 10) ?? null };
+  const wanted = preferredIsbn == null ? null : equivalentIsbn(preferredIsbn);
+  // An exact reviewed ISBN may occur after another ISBN in a merged record.
+  // If it is absent or invalid, do not silently select a different edition.
+  const isbn13 = preferredIsbn != null
+    ? (wanted && all.some(v => equivalentIsbn(v) === wanted) ? wanted : null)
+    : all.find(v => v.length === 13) ?? all.map(equivalentIsbn).find(Boolean) ?? null;
+  // An upstream record may merge multiple editions. Never pair a valid ISBN-10
+  // from one edition with another edition's ISBN-13.
+  return { isbn13, isbn10: all.find(v => v.length === 10 && equivalentIsbn(v) === isbn13) ?? null };
+}
+
+export function reviewedEditionField(evidence, field, fallback) {
+  // Explicit null means researched but not reliably established. A provider's
+  // reprint date must not fill it back in through a nullish fallback.
+  return evidence && Object.hasOwn(evidence, field) ? evidence[field] : fallback;
 }
 
 export function releaseBlockers(book) {
@@ -18,6 +32,7 @@ export function releaseBlockers(book) {
   if (!book.edition?.isbn13 || !validIsbn(book.edition.isbn13)) missing.push('edition_isbn');
   if (book.edition?.language !== (book.group === 'nl' ? 'dut' : 'eng')) missing.push('edition_language');
   if (!book.edition?.independentlyCorroborated) missing.push('edition_corroboration');
+  if (book.edition?.sourceConflictUnresolved) missing.push('unresolved_edition_source_conflict');
   if (!book.description?.text?.trim() || book.description.language !== book.group || !book.description.sourceUrl || !book.description.reviewed) missing.push('reviewed_description');
   if (!safePublicSource(book.description?.sourceUrl)) missing.push('supported_public_source');
   if (!book.category || !model.categories.some(c => c.id === book.category) || !book.categoryReviewed) missing.push('category');

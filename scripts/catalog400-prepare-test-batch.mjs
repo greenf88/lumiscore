@@ -5,6 +5,7 @@ import { renderImport, renderRollback } from './catalog-release-sql.mjs';
 import { editionIsbns } from './catalog400-dossier-contract.mjs';
 import { safePublicSource } from '../lib/books/stored-presentation.ts';
 const root = 'outputs/catalog-400-20261130/';
+if (fs.existsSync(root + 'test-sample-001/FIRST-HOSTED-COMMIT-RECEIPT.json')) throw Error('Committed sample evidence exists: preserve its plan, hashes and first receipt. Prepare any replacement as a separately reviewed batch.');
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const candidates = new Map(read(root + 'candidate-register.json').candidates.map(c => [c.candidateId, c]));
 const before = read(root + 'first-six-test-preflight.json');
