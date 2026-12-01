@@ -45,3 +45,14 @@ test('real duplicate-candidate pattern cannot count two provider Works as two bo
   ]), /Same Work/);
   assert.throws(() => assertDistinctReviewedWorks([{ candidateId: 'ol:OL1441094W' }]), /identity missing/);
 });
+
+test('Joy Luck exact source is rejected before import when existing runtime would drop its query-bound summary', () => {
+  const book = { description: { sourceUrl: 'https://www.penguinrandomhouseretail.com/book/?isbn=9780143124849' } };
+  assert.ok(releaseBlockers(book).includes('supported_public_source'));
+  book.description.sourceUrl = 'https://www.penguinrandomhouse.com/books/300526/the-joy-luck-club-by-amy-tan/9780143124849/';
+  assert.ok(!releaseBlockers(book).includes('supported_public_source'));
+  // Do not turn the ISBN-specific retail source into its unrelated generic path.
+  const fact = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/primary-edition-facts.json', import.meta.url))).books.find(b => b.isbn13 === '9780143124849');
+  assert.equal(fact.source, book.description.sourceUrl);
+  assert.match(fact.corroboratingSource, /\?isbn=9780143124849$/);
+});

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { renderImport, renderRollback } from './catalog-release-sql.mjs';
 import { editionIsbns } from './catalog400-dossier-contract.mjs';
+import { safePublicSource } from '../lib/books/stored-presentation.ts';
 const root = 'outputs/catalog-400-20261130/';
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const candidates = new Map(read(root + 'candidate-register.json').candidates.map(c => [c.candidateId, c]));
@@ -13,6 +14,7 @@ const enTexts = read('catalog/catalog-400-20261130/editorial-en-texts.json').boo
 const selected = [...nl.map(b => ({ candidateId: b.candidateId, title: b.title, author: b.author.name, locale: 'nl', isbn: b.edition.isbn13, publisher: b.edition.publisher, format: b.edition.format, year: b.firstPublicationYear, editionDate: String(b.edition.publicationYear), category: b.category, text: b.description.text, source: b.description.sourceUrl, aliases: b.aliases })),
   ...facts.filter(b => ['ol:OL20783698W', 'ol:OL1843720W', 'ol:OL20734329W'].includes(b.candidateId)).map(b => ({ ...b, locale: 'en', isbn: b.isbn13, year: null, editionDate: b.editionPublished, text: enTexts.find(t => t.candidateId === b.candidateId).text, source: b.source, aliases: [] }))];
 if (selected.length !== 5) throw Error('Exact five reviewed sample books required');
+if (selected.some(book => !safePublicSource(book.source))) throw Error('Existing presentation policy rejects a proposed source URL');
 const target = 'hlvujbrmfdlrfxdjwsmb', batch = 'catalog400-presentation-sample-001';
 const actions = [], bindings = [], authorCorpora = [], authorRefs = new Map();
 const reviewedAt = new Date().toISOString();

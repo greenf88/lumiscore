@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 const baseRelations=['authors','works','editions','catalog_work_descriptions','catalog_edition_metadata'];
 const allowed=[...baseRelations,'work_catalog_categories','catalog_work_title_aliases'];
+const hasChildren=plan=>plan.actions.some(a=>['work_catalog_categories','catalog_work_title_aliases'].includes(a.relation));
+const sqlRelations=plan=>(hasChildren(plan)?allowed:baseRelations).map(name=>"'"+name+"'").join(',');
 const identityKeys={authors:['id','open_library_id'],works:['id','native_identity_key','open_library_id'],editions:['id','open_library_edition_id','isbn_13','isbn_10'],catalog_work_descriptions:['work_id','language'],catalog_edition_metadata:['edition_id'],work_catalog_categories:['work_id','category_id'],catalog_work_title_aliases:['work_id','title']};
 const locks=plan=>[...baseRelations,...['work_catalog_categories','catalog_work_title_aliases'].filter(relation=>plan.actions.some(a=>a.relation===relation))].map(relation=>'public.'+relation).join(',');
 const quote=x=>"'"+JSON.stringify(x).replaceAll("'","''")+"'::jsonb";
@@ -13,7 +15,7 @@ export function renderImport(plan,{dryRun=false,canary=false,indexed=false}={}){
  if(indexed)for(const a of plan.actions){const entries=Object.entries(a.key??{});if(!entries.length||entries.length>2||entries.some(([k,v])=>!identityKeys[a.relation].includes(k)||v==null||v===''))throw Error('Bound non-null catalogue identity key required');}
  const payload={batch:plan.summary.batch,project:plan.summary.target,actions:plan.actions,bindings:plan.bindings,authorCorpora:plan.authorCorpora??[]};
  return `-- REVIEW ONLY. Exact target ${payload.project}. ${canary?'Isolated disposable test canary.':'Separate production approval required.'}
--- No accounts, ratings, progress, collections, taxonomy-definition or taste-inventory DML.
+-- No accounts, ratings, progress, collections, ${hasChildren(plan)?'taxonomy-definition':'taxonomy'} or taste-inventory DML.
 -- ${dryRun?'Dry-run: catalogue rows ROLLBACK; generated sequence values are NOT reset.':'COMMIT: securely retain FIRST non-empty full receipt, never substitute a replay receipt.'}
 begin;set local lock_timeout='3s';set local statement_timeout='30s';
 lock table ${locks(plan)} in share row exclusive mode;
@@ -33,7 +35,7 @@ do $release$ declare payload jsonb:=${quote(payload)};a jsonb;b jsonb;actual jso
  end loop;
  for a in select value from jsonb_array_elements(payload->'actions') loop
   i:=i+1;k:=a->'key';nextrow:=a->'after';oldrow:=a->'before';
-  if a->>'relation' not in ('authors','works','editions','catalog_work_descriptions','catalog_edition_metadata','work_catalog_categories','catalog_work_title_aliases') then raise exception 'Unreviewed relation';end if;
+  if a->>'relation' not in (${sqlRelations(plan)}) then raise exception 'Unreviewed relation';end if;
   for kv in select * from jsonb_each(nextrow) loop
    if jsonb_typeof(kv.value)='string' and left(kv.value#>>'{}',1)='@' then
     if not ids ? substring(kv.value#>>'{}',2) then raise exception 'Unresolved parent reference';end if;
@@ -85,9 +87,8 @@ do $undo$ declare receipt jsonb;r jsonb;actual jsonb;dep record;n bigint;cols te
  receipt:=nullif(current_setting('lumiscore.catalog_release_receipt',true),'')::jsonb;
  if receipt->>'project' is distinct from '${plan.summary.target}' or receipt->>'batch' is distinct from '${plan.summary.batch}' or jsonb_typeof(receipt->'rows') is distinct from 'array' or jsonb_array_length(receipt->'rows')<>${plan.actions.length} then raise exception 'Exact first committed receipt required';end if;
  for r in select value from jsonb_array_elements(receipt->'rows') order by (value->>'seq')::integer desc loop
-  if r->>'relation' not in ('authors','works','editions','catalog_work_descriptions','catalog_edition_metadata','work_catalog_categories','catalog_work_title_aliases') then raise exception 'Unreviewed receipt relation';end if;
-  if r->>'relation' in ('work_catalog_categories','catalog_work_title_aliases') and ((select count(*) from jsonb_object_keys(r->'key'))<>2 or not (r->'key' ? 'work_id') or not (r->'key' ? case when r->>'relation'='work_catalog_categories' then 'category_id' else 'title' end)) then raise exception 'Complete child primary key required';end if;
-  ${indexed?`k:=r->'key';allowed_keys:=case r->>'relation' when 'authors' then array['id','open_library_id'] when 'works' then array['id','native_identity_key','open_library_id'] when 'editions' then array['id','open_library_edition_id','isbn_13','isbn_10'] when 'catalog_work_descriptions' then array['work_id','language'] when 'work_catalog_categories' then array['work_id','category_id'] when 'catalog_work_title_aliases' then array['work_id','title'] else array['edition_id'] end;
+  if r->>'relation' not in (${sqlRelations(plan)}) then raise exception 'Unreviewed receipt relation';end if;
+  ${hasChildren(plan)?"if r->>'relation' in ('work_catalog_categories','catalog_work_title_aliases') and ((select count(*) from jsonb_object_keys(r->'key'))<>2 or not (r->'key' ? 'work_id') or not (r->'key' ? case when r->>'relation'='work_catalog_categories' then 'category_id' else 'title' end)) then raise exception 'Complete child primary key required';end if;\n  ":''}${indexed?`k:=r->'key';allowed_keys:=case r->>'relation' when 'authors' then array['id','open_library_id'] when 'works' then array['id','native_identity_key','open_library_id'] when 'editions' then array['id','open_library_edition_id','isbn_13','isbn_10'] when 'catalog_work_descriptions' then array['work_id','language'] ${hasChildren(plan)?"when 'work_catalog_categories' then array['work_id','category_id'] when 'catalog_work_title_aliases' then array['work_id','title'] ":''}else array['edition_id'] end;
   if jsonb_typeof(k)<>'object' or not exists(select 1 from jsonb_each(k)) or exists(select 1 from jsonb_each(k) where not key=any(allowed_keys) or value='null'::jsonb) then raise exception 'Invalid receipt identity key';end if;
   select string_agg(format('t.%I=(jsonb_populate_record(null::public.%I,$1)).%I',key,r->>'relation',key),' and ' order by key) into predicate from jsonb_each(k);
   execute format('select to_jsonb(t) from public.%I t where %s for update',r->>'relation',predicate) into actual using k;`:"execute format('select to_jsonb(t) from public.%I t where to_jsonb(t) @> $1 for update',r->>'relation') into actual using r->'key';"}

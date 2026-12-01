@@ -1,6 +1,7 @@
 import { validIsbn } from './catalog-selection-core.mjs';
 import { equivalentIsbn } from './catalog400-review-register.mjs';
 import model from '../lib/catalog/categories.json' with { type: 'json' };
+import { safePublicSource } from '../lib/books/stored-presentation.ts';
 
 export function editionIsbns(record) {
   // Provider fields can be wrong: Beach Read has a 13-digit ISBN in isbn_10.
@@ -18,6 +19,7 @@ export function releaseBlockers(book) {
   if (book.edition?.language !== (book.group === 'nl' ? 'dut' : 'eng')) missing.push('edition_language');
   if (!book.edition?.independentlyCorroborated) missing.push('edition_corroboration');
   if (!book.description?.text?.trim() || book.description.language !== book.group || !book.description.sourceUrl || !book.description.reviewed) missing.push('reviewed_description');
+  if (!safePublicSource(book.description?.sourceUrl)) missing.push('supported_public_source');
   if (!book.category || !model.categories.some(c => c.id === book.category) || !book.categoryReviewed) missing.push('category');
   if (book.seriesReviewed !== true) missing.push('series_review');
   const evidence = book.hostedEvidence;
