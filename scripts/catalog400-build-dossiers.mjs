@@ -13,7 +13,8 @@ const facts = new Map(read('catalog/catalog-400-20261130/primary-edition-facts.j
 const kb = new Map(read(root + 'kb-review-context.json').candidates.map(c => [c.candidateId, c]));
 const lc = fs.existsSync(root + 'loc-review-context.json') ? new Map(read(root + 'loc-review-context.json').books.map(c => [c.candidateId, c])) : new Map();
 const libraryIdentity = new Map(read(root + 'library-identity-findings.json').findings.map(c => [c.candidateId, c]));
-const catalogIndex = publicCatalogIndex(read(root + 'production-public-catalog.json').works);
+const publicWorks = read(root + 'production-public-catalog.json').works;
+const catalogIndex = publicCatalogIndex(publicWorks);
 const decisionsPath = 'catalog/catalog-400-20261130/review-decisions.json';
 const decisions = new Map((fs.existsSync(decisionsPath) ? read(decisionsPath).books : []).map(b => [b.candidateId, b]));
 const hostedPath = root + 'bound-hosted-evidence.json';
@@ -54,11 +55,15 @@ const books = [...byId.values()].map(text => {
     title: fact?.title ?? text.title ?? record.title,
     author: fact?.author ?? text.author ?? c.author,
     originalTitle: text.originalTitle ?? c.title,
+    aliases: text.aliases ?? [],
     editionCandidates: [...c.source.editionCandidates, { record: { title: fact?.title ?? text.title ?? record.title, isbn_13: isbn.isbn13 ? [isbn.isbn13] : [] } }],
   }, catalogIndex);
+  const librarySignals = libraryIdentity.get(c.candidateId)?.matches ?? [];
+  const libraryWorkIds = [...new Set(librarySignals.flatMap(s => [...s.matchedWorkIds, ...s.titleOnlyWorkIds]))];
   const book = {
     candidateId: c.candidateId, group: text.group,
     title: fact?.title ?? text.title ?? record.title, originalTitle: text.originalTitle ?? c.title,
+    ...(text.aliases?.length ? { aliases: [...new Set(text.aliases)] } : {}),
     author: fact?.author ?? text.author ?? c.author,
     authorSourceAuthorities: c.facts.authorKeys,
     authorReviewed: !!fact && !text.authorRoleHold, identityReviewedNew: false, reviewedWorkIdentity: null,
@@ -66,7 +71,13 @@ const books = [...byId.values()].map(text => {
     reviewNotes: [text.authorRoleHold, text.identityHold, text.sourceNote, fact?.editionIdentityHold].filter(Boolean),
     knownProductionMatch: correctedIdentity.matchedWorkIds.length > 0,
     identitySignals: { currentCatalogWorkIds: [...new Set([...c.matchedWorkIds, ...correctedIdentity.matchedWorkIds])], openProposalNumbers: c.openProposalNumbers, afterSourceCorrections: correctedIdentity },
-    unresolvedLibraryIdentitySignals: libraryIdentity.get(c.candidateId)?.matches ?? [],
+    unresolvedLibraryIdentitySignals: librarySignals,
+    ...(librarySignals.length ? { libraryIdentityContext: {
+      signals: librarySignals,
+      // Public identity data binds the manual homonym decision to the records
+      // actually compared. A later author/title/edition correction reopens it.
+      works: libraryWorkIds.map(id => publicWorks.find(w => w.id === id) ?? null),
+    } } : {}),
     unresolvedTitleVariantSignals: [...new Set([...(c.matchReasons.titleVariantAdvisories ?? []), ...correctedIdentity.matchReasons.titleVariantAdvisories])],
     firstPublicationYear: reviewedFirstPublicationYear(fact),
     yearPolicy: 'Do not copy an OL Work first_publish_date or an edition date as the first Work year without independent review.',

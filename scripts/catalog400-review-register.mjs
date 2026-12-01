@@ -60,7 +60,7 @@ export function candidateFacts(candidate) {
   const editions = candidate.editionCandidates ?? (candidate.edition ? [candidate.edition] : []);
   return {
     workKeys: unique([candidate.candidateId?.replace(/^ol:/, ''), candidate.work?.sourceWorkId, ...(candidate.sourceWorkKeys ?? [])].map(key).filter(k => /^OL\d+W$/.test(k))),
-    titles: unique([candidate.title, candidate.originalTitle, candidate.work?.originalTitle, ...editions.flatMap(e => [e.title, e.record?.title])].filter(Boolean).map(normalizeMatchText)),
+    titles: unique([candidate.title, candidate.originalTitle, candidate.work?.originalTitle, ...(candidate.aliases ?? []), ...editions.flatMap(e => [e.title, e.record?.title])].filter(Boolean).map(normalizeMatchText)),
     authors: unique([...(candidate.author ? candidate.author.split(' / ') : []), candidate.work?.primaryAuthor?.name, ...(candidate.sourceAuthorFacts ?? []).flatMap(a => [a.name, ...(a.aliases ?? [])])].filter(Boolean).map(normalizeMatchText)),
     authorKeys: unique([candidate.work?.primaryAuthor?.sourceAuthorId, ...(candidate.sourceAuthorFacts ?? []).map(a => a.key)].map(key).filter(k => /^OL\d+A$/.test(k))),
     isbns: unique(editions.flatMap(e => [e.isbn13, e.isbn10, ...(e.record?.isbn_13 ?? []), ...(e.record?.isbn_10 ?? [])]).filter(Boolean).map(isbn).filter(validIsbn)),

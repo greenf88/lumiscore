@@ -1,77 +1,58 @@
-# Catalogusuitbreiding: werkpakket 200 NL + 200 andere EN Works
+# Catalogusuitbreiding: 200 NL + 200 andere EN Works
 
-**Werk in uitvoering. Geen releaseadvies en geen productie-import.**
+**Draft PR167. Selectie en acceptatie in uitvoering; niet releaseklaar. Geen productie-import.**
 
-Basis: `975b9dc749862f0f8e441e934ce805eb8743184e`. PR166 en diens productie-installatie staan hier los van.
+Basis: `975b9dc749862f0f8e441e934ce805eb8743184e`. PR166 en diens productie-installatie blijven afzonderlijk aangehouden. Automatische monitors blijven uit; geen GSC- of socialhandeling.
 
-De cumulatieve lokale onderzoeksregistratie bevat 5.756 kandidaten. ISBN- en auteursgegevens zijn beschikbaar voor een werkvoorraad van 684 NL- en 375 EN-kandidaten. Een ontbrekende match is geen goedkeuring voor een nieuw Work. Negentien aanvullende bibliografische identiteitsignalen zijn apart gemarkeerd; dubbelen binnen de kandidaten worden ook gecontroleerd.
+## Huidige stand op 1 december 2026
 
-Er zijn 133 Nederlandse en 141 Engelse oorspronkelijke samenvattingsconcepten voorbereid: 274 verschillende kandidaatdossiers. Daarvan worden 21 bestaande Nederlandse concepten met bronverwijzing hergebruikt, waarbij latere bron- en auteursrolcorrecties voorrang krijgen. Er zijn 205 aanvullende onafhankelijke editiebronrecords; ook daar kunnen bindwijze-, druk-, rol- of covervragen openstaan. Deze aantallen zijn **geen aantallen volledig goedgekeurde of hosted geaccepteerde boeken**. Nederlandse/Vlaamse auteurs krijgen afzonderlijke aandacht; onder meer Dorrestein, Taveirne, Hulst, Brouwers, Deen, Goldewijk, Scherder, Waterdrinker, Beckman, Van Loon, Brijs, Bervoets, Roemer, Koubaa, Februari, Van Dis en Tammes zijn onderzocht.
+| Onderdeel | Aantal | Betekenis |
+|---|---:|---|
+| Oorspronkelijke conceptdossiers | 400: 200 NL + 200 EN | Niet automatisch 400 unieke nieuwe, geschikte Works |
+| Identiteit en brongebonden tekst beoordeeld | 323 | Aan inhoudelijke dossierhash gekoppeld; overige controles blijven gelden |
+| Bibliografische aanvullingen | 345 | Waar nodig expliciete druk-, bindings- en rolvragen; onbekend blijft onbekend |
+| Bibliografische vorm beoordeeld | 234 | Geen fictieve romanclassificatie voor memoires/prentenboeken/non-fictie |
+| Publieke bronvermelding beoordeeld | 234 | Verifieerbare bronrol; een winkel wordt geen uitgever genoemd |
+| Hosted presentatieproef | 5 | Werkelijke voorgestelde boeken, uitsluitend op test |
+| Hosted gecommitteerd herstel | 0 | Bevestiging verliep zonder uitvoering |
+| Volledig vrijgegeven | 0 / 400 | Geen gedeeltelijk bewijs als volledig geslaagd aangemerkt |
 
-De volledige beschikbare KB-vergelijking voor de 684 NL-kandidaten bevestigt bij 332 een Nederlandstalig exact-ISBN-record. Bij 351 ontbreekt zo'n record; dit blijft onbekend en is geen afwijzing. Eén vermeende NL-editie (Quatuor, ISBN 9782330057961) is volgens KB Frans en blijft buiten de goedgekeurde NL-selectie totdat een echte passende editie is bewezen. Deze telling betreft bibliografische selectie, geen HTTP-steekproef en geen import.
+[ACCEPTATIE-STATUS.json](ACCEPTATIE-STATUS.json) bevat per kandidaat ISBN, taal, bron en resterende acceptatiepunten. De 5.756 onderzochte kandidaten blijven een voorraad voor eventuele vervanging. Het ronde aantal 400 is geen reden om een twijfelgeval goed te keuren.
 
-De 896 ISBN's uit de 375 EN-kandidaten zijn aanvullend read-only bij de officiële Library of Congress SRU opgevraagd: 90 begrensde queries, nul aanvraagfouten, 227 MARC-records. Voor 185 kandidaten zijn exacte actieve ISBN-verwijzingen gevonden; 190 hebben daar geen record en blijven onbekend. Er zijn 258 kandidaat-/editierecordrelaties, omdat één MARC-record meerdere ISBN's kan bevatten. Dit is geen goedkeuring van alle talen, auteursrollen, bindingsvormen of drukken. Geannuleerde ISBN's tellen niet mee. XML wordt zonder DTD of externe entiteiten verwerkt. Bronresponses en hashes blijven in het lokale onderzoeksbewijs; bronsamenvattingen worden niet rechtstreeks geïmporteerd.
+## Ondubbeling en inhoud
 
-De bestaande centrale identiteitscontrole gebruikt nu ook de bibliotheektitels: 27 aanvullende signalen (19 NL en acht EN) vereisen beoordeling, onder meer bij verzamelwerken en Sandman-deelnamen. Dit zijn geen 27 bewezen dubbelen. Daarnaast geeft de beperkte titelvariantcontrole een expliciet signaal voor Narziss en/und/& Goldmund bij dezelfde auteur: bestaand Work 4838, dus geen nieuw Work tellen. Reeksnummers blijven significant. Bij De Griezelbus 2 lijkt een algemene titel op bestaand Work 1131; diens huidige editie betreft deel 7. De specifieke deelidentiteit moet worden beoordeeld, zonder het bestaande Work in deze opdracht te wijzigen.
+De volledige read-only vergelijking met productie op **2026-12-01 15:28:42 UTC** vindt voor de 400 concepten nul exacte bron-Work-/ISBN-conflicten; productie bevat 10.465 Works, 11.321 edities en 5.770 auteurs. Dit is een volledige selectievergelijking, geen HTTP-proef en geen bewijs tegen alle vertaalde of samengestelde dubbelen.
 
-184 Work-identiteiten en oorspronkelijke teksten zijn afzonderlijk inhoudelijk beoordeeld en aan een dossierhash gekoppeld. Daarvan hebben 97 ook een expliciete beoordeling van bibliografische vorm en bronvermelding. Een gewijzigde editie, auteur, tekst, bron of omslag maakt eerder acceptatiebewijs ongeldig. Onbekende datums blijven leeg; mangaboeken, prentenboeken en memoires krijgen geen verzonnen romanclassificatie.
+De inhoudelijke beoordeling gebruikt auteurscorpora, oorspronkelijke titels, KB/LC-bibliografie en primaire boekinformatie. Onder meer De zegeningen van het moederschap (bestaand Work8564), Bevroren (9145), Bob de straatkat (7165) en Een kamer met uitzicht (70) blijven buiten de 400 nieuwe Works. Hun eventuele editievragen staan apart in [existing-work-edition-followups.json](existing-work-edition-followups.json), zonder importopdracht.
 
-De read-only productievoorcontrole van 1 december 2026 om 13:31 UTC vindt bij de 274 concepten nul exacte bron-Work-/ISBN-conflicten (10.465 Works, 11.321 edities, 5.770 auteurs). Dit vervangt de inhoudelijke ontdubbeling niet. Een onderzoeksfout in het auteurscorpus van de laatste 15 EN-dossiers is hersteld: Unicode-namen blijven behouden en lege namen kunnen niet matchen. De correcte auteurscorpora zijn opnieuw beoordeeld; het betrof uitsluitend onderzoek, geen catalogusmutatie.
+Bewezen bronvalkuilen blijven herkenbaar: Op de rug gezien is in de onderzochte editie alleen het titelverhaal; de huidige De huismeester-pagina beschrijft een los verhaal en gebruikt tekst over een andere bundel. Die voorstellen worden niet als volledige nieuwe bundels geïmporteerd. De geschiedenis van de eeuwigheid vraagt nog inhoudelijke vergelijking met Labyrinths. The Lorax, Eros ontwortelt mijn hart, Dochter van Eva en Neem mij terug, Suriname hebben expliciete onderliggende Work-/verzamelwerkvragen.
 
-## Eerste geïsoleerde presentatieproef
+Samenvattingen zijn oorspronkelijk geformuleerd en gekoppeld aan de werkelijke inhoudsbron. De synopsisbron is niet automatisch bewijs voor het ISBN van een andere druk. Geen recepten, fictieve leeservaringen, verzonnen scores of minimumwoordenaantal als indexatieregel. Auteurs, vertalers, illustratoren en redacteuren worden onderscheiden. Reeksposities blijven open wanneer bronbewijs of bestaande relatiebinding ontbreekt.
 
-Vijf echte voorgestelde boeken, uitsluitend op testproject `hlvujbrmfdlrfxdjwsmb`:
+De matcher gebruikt nu ook beoordeelde titelaliassen. Een gewijzigde alias maakt oud dossierbewijs ongeldig. De twee al geteste aliassen van McCurdy en Tartt zijn uitsluitend opnieuw gebonden nadat de eerste gecommitteerde testreceipt, alle oorspronkelijke bewijsbestanden en alle overige dossierwaarden exact overeenkwamen. Dit is bewijshergebruik, geen nieuwe hosted test.
 
-| Boek | Taal | ISBN | Test-Work-ID |
-|---|---|---|---|
-| Ik ben blij dat mijn moeder dood is — Jennette McCurdy | NL | 9789000387823 | 8800348 |
-| Het puttertje — Donna Tartt | NL | 9789023484912 | 8800349 |
-| On Earth We're Briefly Gorgeous — Ocean Vuong | EN | 9780525562023 | 8800350 |
-| The Joy Luck Club — Amy Tan | EN | 9780143124849 | 8800351 |
-| Beach Read — Emily Henry | EN | 9780241989524 | 8800352 |
+## Covers en daadwerkelijke presentatie
 
-Dit zijn normaal toegewezen **test-ID's**. Ze worden niet overgenomen als productie-ID's.
+De bestaande Open Library-route blijft behouden. Bronproeven bewaren de werkelijk ontvangen M/L-responsebody, hash, decode-uitkomst en visuele beoordeling. Nieuwe proef012: tien verschillende NL-edities, twintig werkelijk gedecodeerde beelden, grootste response51.417bytes. Alle tien tonen de bedoelde titel/auteur. Eerdere proeven en expliciete kwaliteitsproblemen blijven bewaard.
 
-Werkelijk uitgevoerd: gecommitteerde testimport van 29 acties, volledige teruglezing 29/29 gelijk en herhaalimport nul wijzigingen. Het eerste volledige hosted receipt is apart bewaard. Een bronlinkcorrectie op twee eigen proefrijen heeft een eigen eerste receipt en replay nul. Lokale PostgreSQL-proef bewees gecommitteerd herstel en herhaald herstel. De 30 hosted HTML-/zoekcontroles slagen; alle vijf kaart- en detailcovers zijn werkelijk gezien. Alle 40 aangeboden beeldresponses (zes optimizerbreedtes, M 1x en L 2x/origineel per boek) blijven binnen 300.000 bytes; maximum 44.643 bytes. De twee werkelijke test-sitemaps en vijf uitgesloten taalvarianten slagen ook. Hosted herstel blijft open. Zie [het precieze proefverslag](PRESENTATIEPROEF-001.md).
+Bron-QA bewijst geen gebruiksrecht voor nieuwe duurzame republicatie en geen structurele applicatielimiet. Geen nieuwe proxy of cache. Hosted acceptatie vereist per boek alle acht werkelijk aangeboden beeldvarianten, juiste editie, echte decode, leesbaarheid en maximaal300.000bytes per response. Een placeholder is geen omslag.
 
-Een tweede proefplan bevat zes individueel beoordeelde boeken en 36 acties. Lokaal zijn de gecommitteerde import, teruglezing, herhaling met nul wijzigingen en gericht gecommitteerd herstel bewezen. Dit plan is nog niet op hosted test uitgevoerd en wordt niet als hosted acceptatie geteld.
+De eerdere hosted proef bevat vijf boeken: McCurdy NL8800348, Tartt NL8800349, Vuong EN8800350, Tan EN8800351 en Henry EN8800352. Dit zijn uitsluitend test-ID’s. Bewijs: 29catalogusacties, teruglezing29/29, herhaling0; aparte broncorrectie op twee eigen rijen met eigen eerste receipt. Dertig HTML-/zoekcontroles, vijf echte kaart-/detailcovers en veertig beeldresponses tot44.643bytes. NL/EN, Paper/Ink, 320px en desktop zijn gecontroleerd. De werkelijke testsitemaps en vijf uitgesloten taalvarianten zijn gecontroleerd. Geen fysieke-telefoonclaim.
 
-## Bron- en identiteitszorg
+Een tweede plan bevat zes boeken/36acties, lokaal gecommitteerd, teruggelezen, herhaald met0wijzigingen en gecommitteerd hersteld. Dit is geen hosted bewijs.
 
-- Onafhankelijke exacte editiegegevens staan in `primary-edition-facts.json`; synopsis- en editiebronnen worden onderscheiden. Een ebookpagina bewijst niet de gekozen hardcover.
-- Een bibliografische ISBN-lijst wordt niet automatisch de publieke bron van de samenvatting. De voorbereiding bewaart de daadwerkelijke inhoudsbron afzonderlijk en neemt ook aanvullende editiebronnen mee. Een expliciete niet-ondersteunde bron blijft geblokkeerd.
-- Extra OL-creatornamen bij McCurdy, Tartt en Tan zijn niet automatisch auteurs. De publisher van Tan vermeldt Jessica Hische als illustrator/ontwerper.
-- Een geldige 13-cijferige ISBN stond bij Beach Read in het provider-veld `isbn_10`. De voorbereiding normaliseert dat naar `isbn_13` en laat een onbekende ISBN-10 leeg.
-- Hersenen willen lezen heeft meerdere verschillende ISBN's in één providerrecord. De voorbereiding koppelt alleen een werkelijk equivalente ISBN-10 aan de gekozen ISBN-13; de exacte omslagdruk blijft aangehouden. Een geldige checksum lost een editieconflict niet op.
-- Gecontroleerde bronlinks moeten door het bestaande presentatiebeleid worden geaccepteerd. The Joy Luck Club gebruikt nu de onafhankelijk geverifieerde queryvrije officiële productpagina van dezelfde editie; de bronvalidator is niet versoepeld.
-- Taalkracht is een geredigeerde bundel. Redacteuren, inleiders en bijdragers worden niet zonder rolcontrole tot één auteur of gelijkwaardige coauteurs gemaakt. Ook de onvolledige providercredit voor The Millionaire Next Door blijft aangehouden.
-- Originele Work-jaren worden niet uit een willekeurige herdrukdatum afgeleid. Onbekend blijft onbekend.
-- De nieuwe LC-vergelijking toont verschillende druk- of versiegegevens voor Maniac Magee, A New Earth en Stuart Little. De voorgestelde precieze datums blijven leeg en deze dossiers zijn aangehouden totdat druk, eventuele extra inhoud en omslag samen kloppen. Publicatie- en copyrightvermeldingen blijven afzonderlijk.
-- De officiële auteursbiografie koppelt de huidige naamkop Hendrik Anna van Straten aan Henk van Straten (1980) en diens memoires. Dit is geen tweede auteur. De editiecredit en bestaande authority moeten gericht worden afgestemd; er wordt geen nieuwe dubbele persoon aangemaakt.
-- The Tao of Pooh blijkt van Benjamin Hoff, terwijl het kandidaatrecord A.A. Milne noemt. Modern Romance mist Aziz Ansari en Factfulness vereist drie auteurs. Deze dossiers zijn herkenbaar aangehouden; de bestaande auteursrollen en identiteit worden niet automatisch overschreven.
-- De geselecteerde Captain Underpants-ISBN hoort volgens Scholastic bij een paperback, ondanks het providerlabel hardcover. De editievoorbereiding kiest uitsluitend het beoordeelde ISBN, ook wanneer een record meerdere ISBN's bevat. Bewust onbekende drukdatums blijven leeg. De duplicatecontrole wordt na broncorrecties opnieuw met dezelfde centrale matcher uitgevoerd.
-- De hergebruikte officiële bibliografische dumps zijn tegen hun vaste checksums gecontroleerd; er is geen nieuwe bulkdownload gestart. `sources/` blijft ongewijzigd.
+## SEO/GEO en integriteit
 
-## Covers en rechten
+De centrale editie-, lifecycle-, sitemap- en schemacode blijft ongewijzigd. Bestaande lokale projectietests controleren echte onderzochte dossiers op taalgeschiktheid, stabiele Work/edition/Person/WebPage-ID’s, afwezigheid van fictieve ratings en correcte BreadcrumbList-posities en doelen. Oorspronkelijke Preview-HTML en app-indexbeleid worden apart van Preview-headernoindex beoordeeld. Nagebootste Googlebot is geen Google-bezoek.
 
-De bestaande Open Library-presentatie wordt hergebruikt. Zes verschillende broncovers zijn visueel gecontroleerd; gedownloade varianten zijn werkelijk gedecodeerd. Enkele beelden worden door Open Library via twee officiële archiefhops geleverd. Het lokale onderzoeksprogramma volgt uitsluitend dezelfde cover-ID/variant in hetzelfde zipbestand, met maximaal drie hops en 300.000 responsebodybytes.
+Actuele lokale controle: **400 gerichte tests geslaagd**, inclusief import/CAS/herstel, aliasontdubbeling, expliciete beoordeling van gelijknamige werken, bronbinding, begrensde coverresponses en SEO-/broodkruimelprojecties. Het testaantal is geen aantal geaccepteerde boeken. TypeScript, lint van de catalog400-scripts, secretscan en diffcontrole slagen. Geen runtime-applicatiecode gewijzigd in dit vervolg; definitieve GitHub-CI/Preview horen bij de uiteindelijke checkpoint-SHA.
 
-Dit onderzoeksprogramma is **geen applicatieproxy, nieuwe cache of structurele productielimiet**. Bronbeelden en lokale kopieën zijn geen bewijs dat alle browseroptimizer-varianten voldoen; dat wordt op de echte Preview per boek gecontroleerd. Publieke cover-URL's blijven naar de bestaande voorziening wijzen. Er wordt geen nieuw recht op duurzame republicatie verondersteld. PR99 blijft afzonderlijk.
+## Herstel, volgorde en open werk
 
-Een aanvullende lokale bronproef controleerde acht extra kandidaatcovers: zestien M/L-responses werkelijk gedecodeerd, maximaal 84.843 bytes. Twee scans hebben een barcode of winkelsticker en blijven apart voor een betere coverkeuze. Deze proef is geen hosted acceptatie en vervangt de browservariantcontrole niet.
+Uitsluitend testproject `hlvujbrmfdlrfxdjwsmb`; productie `qvplwejffhjvxaypmjut` read-only. Eerste volledige receipts blijven onveranderd. De vijf eigen proefboeken staan nog op test: de officiële herstelbevestiging is verlopen zonder uitvoering. Geen verlopen bevestiging blind opnieuw gestart.
 
-Een volgende proef controleerde zeven andere editiebeelden en een schonere Benedict-omslag: zestien gedecodeerde M/L-responses, maximaal 73.708 bytes. Het schone alternatief voor The Mysterious Benedict Society staat bij dezelfde exacte editie en wordt als voorkeur voorbereid. Een willekeurige cover-ID of een ID uit een andere editie wordt geweigerd. Ook dit blijft bron-QA; pas browsercontrole van alle aangeboden varianten kan hosted acceptatie leveren.
+Herstelvolgorde: eerst de eigen tweerijige bronpatch met diens eerste receipt, daarna de oorspronkelijke29acties met het eerste importreceipt. Vooraf actuele rijen/FK’s vergelijken; stop bij latere wijzigingen of afhankelijkheden. Geen gedeelde fixture-ouders verwijderen, geen automatische nummering terugzetten, geen accounts/ratings/voortgang wijzigen. Lokale herstelproeven zijn geslaagd; hosted herstel staat expliciet open.
 
-Aanvullende bronproeven 004–009 leggen de werkelijk gedecodeerde M/L-responses met hashes per editie vast. De laatste proef omvat twaalf boeken en 24 responses, maximaal 70.690 bytes. Meisje vermist heeft slechts een 143-pixelbron; detailleesbaarheid blijft open. Onder meer een Shield of Sparrows-mockup en onleesbare tekst op een andere broncover blijven expliciet aangehouden. Deze bronproeven zijn geen rechtenverklaring of hosted acceptatie van alle aangeboden browservarianten.
+Vervolg: resterende 77 identiteiten en inhoudsbronnen beoordelen, onzekere edities/rollen/series oplossen of gericht vervangen, hosted acceptatie uitbreiden en gecommitteerd herstel afronden. Pas daarna kan een exacte 200+200releasebatch worden vastgesteld. Geen releaseakkoord gevraagd voor deze onvolledige acceptatie.
 
-## Import en SEO
-
-De bestaande receipt-importer is beperkt uitgebreid met `work_catalog_categories` en `catalog_work_title_aliases`. Volledige samengestelde sleutels zijn verplicht. Geen nieuwe tabellen, rechten, account- of scorewijzigingen. Locks, volledige rijvergelijking, eerste-commit-receipt en herstelweigering bij latere wijzigingen/afhankelijkheden blijven gelden. Gedeelde categorie-definities worden niet gewijzigd.
-
-De bestaande centrale editie-, lifecycle-, sitemap- en schemacode blijft de bron. Lokale regressieproeven gebruiken echte onderzochte titels en ISBN's om te controleren op taalgeschiktheid, stabiele Work/edition/Person/WebPage-ID's, afwezige verzonnen ratings, enkelvoudige taalvarianten en overeenkomstige BreadcrumbList-posities en bestemmingen. Dit is geen Google-crawl of hosted HTTP-bewijs.
-
-## Hervatten en vrijgave
-
-Het actuele cumulatieve bewijs staat lokaal onder `outputs/catalog-400-20261130/`, inclusief `RESUME.txt`, `dossiers-review.json`, bronhashes, fouten, coverresponsen, `loc-evidence-manifest.json`, `loc-review-context.json` en `test-sample-001/FIRST-HOSTED-COMMIT-RECEIPT.json`.
-
-Vervolg: gericht gecommitteerd herstel bewijzen zodra de officiële testbevestiging beschikbaar is, overige kandidaten inhoudelijk beoordelen en vervangen waar nodig. Een verlopen bevestiging heeft geen herstel uitgevoerd; de vijf eigen proefboeken blijven voorlopig op test. Vorige checkpoint `d70922d6ae8858615e6ce3fd9db233dee351b1b7` heeft groene CI: 3.854 unitchecks geslaagd, 22 overgeslagen, nul mislukkingen, plus Auth/SSR/Browse, typecheck, lint, build en secretscan. De nieuwe onderzoekscommit vereist eigen CI; oude groene CI is geen bewijs voor een nieuwe head. Pas na volledige acceptatie: 200 NL + 200 verschillende EN, exacte manifests/hashes, groene definitieve CI en releaseadvies. Geen productie-import, merge of publicatie in deze opdracht.
+Lokale receipts en bronnen: `outputs/catalog-400-20261130/`. `sources/` blijft ongewijzigd. Het manifest `checkpoint-400-file-hashes.json` bindt deze conceptbestanden; dit is geen productie-importmanifest.

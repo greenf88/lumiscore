@@ -7,6 +7,40 @@ import { releaseBlockers } from './catalog400-dossier-contract.mjs';
 const book = { candidateId: 'ol:OL1843720W', group: 'en', title: 'The Joy Luck Club', author: 'Amy Tan',
   edition: { isbn13: '9780143124849', language: 'eng' }, description: { text: 'Original narrative', sourceUrl: 'https://openlibrary.org/works/OL1843720W' }, cover: { sourceUrl: 'https://covers.openlibrary.org/b/id/1-L.jpg' } };
 
+test('a sourced homonym decision binds to the exact public records compared and retains raw signals', () => {
+  const signals = [{ title: 'Power Play', matchedWorkIds: [], titleOnlyWorkIds: [3650, 9146] }];
+  const b = { ...book, unresolvedLibraryIdentitySignals: signals, libraryIdentityContext: { signals,
+    works: [{ id: 3650, author_name: 'Kate William' }, { id: 9146, author_name: 'Penny Jordan' }] } };
+  const review = { candidateId: b.candidateId, fingerprint: reviewFingerprint(b), identity: { libraryReview: {
+    decision: 'distinct_work', reason: 'Different authors and narratives, not the Danielle Steel novel.',
+    evidence: ['https://rozet.nl/catalogus/1511151/'],
+  } } };
+  const result = applyBoundReview(b, review);
+  assert.equal(result.libraryIdentityReviewDecision, 'distinct_work');
+  assert.deepEqual(result.unresolvedLibraryIdentitySignals, signals);
+  assert.ok(!releaseBlockers(result).includes('library_identity_review'));
+  const changed = structuredClone(b); changed.libraryIdentityContext.works[0].author_name = 'Danielle Steel';
+  assert.equal(applyBoundReview(changed, review).libraryIdentityReviewDecision, undefined);
+  assert.ok(releaseBlockers(applyBoundReview(changed, review)).includes('library_identity_review'));
+});
+
+test('homonym review cannot dismiss same-author matches, missing records or unsourced decisions', () => {
+  const signals = [{ title: 'Power Play', matchedWorkIds: [], titleOnlyWorkIds: [3650] }];
+  const base = { ...book, unresolvedLibraryIdentitySignals: signals, libraryIdentityContext: { signals,
+    works: [{ id: 3650, author_name: 'Kate William' }] } };
+  for (const kind of ['same-author', 'missing-record', 'other-record', 'missing-evidence', 'missing-reason']) {
+    const b = structuredClone(base);
+    const identity = { libraryReview: { decision: 'distinct_work', reason: 'Different authors verified', evidence: ['https://rozet.nl/catalogus/1511151/'] } };
+    if (kind === 'same-author') b.unresolvedLibraryIdentitySignals[0].matchedWorkIds = [3650];
+    if (kind === 'missing-record') b.libraryIdentityContext.works = [null];
+    if (kind === 'other-record') b.libraryIdentityContext.works[0].id = 9999;
+    if (kind === 'missing-evidence') identity.libraryReview.evidence = [];
+    if (kind === 'missing-reason') identity.libraryReview.reason = '';
+    const review = { candidateId: b.candidateId, fingerprint: reviewFingerprint(b), identity };
+    assert.ok(releaseBlockers(applyBoundReview(b, review)).includes('library_identity_review'), kind);
+  }
+});
+
 test('a reviewed ISBN registry is attributed as a catalogue, never as the publisher', () => {
   const b = { ...book, description: { ...book.description, sourceUrl: 'https://metadata.isbn.nl/232998/gekaapt.html' } };
   const review = { candidateId: b.candidateId, fingerprint: reviewFingerprint(b), publication: { source: {
@@ -44,6 +78,7 @@ test('changed synopsis, source, cover, edition or author invalidates earlier hos
   for (const changed of [
     { ...book, author: 'Wrong author' }, { ...book, edition: { ...book.edition, isbn13: '9780143038092' } },
     { ...book, firstPublicationYear: 1989 },
+    { ...book, aliases: ['Another published title'] },
     { ...book, description: { ...book.description, text: 'Changed narrative' } },
     { ...book, description: { ...book.description, sourceUrl: 'https://openlibrary.org/works/OL1W' } },
     { ...book, cover: { sourceUrl: 'https://covers.openlibrary.org/b/id/2-L.jpg' } },

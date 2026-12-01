@@ -16,6 +16,13 @@ test('author review context preserves Japanese names and rejects empty-name matc
 const work = { id: 1, title: 'Original title', author_name: 'A. Writer', author_open_library_id: 'OL1A', open_library_id: 'OL1W', aliases: ['An old alias'], editions: [{ title: 'Vertaald boek', isbn_13: '9789023484912', isbn_10: null }] };
 const index = () => publicCatalogIndex([work]);
 
+test('a later published title prevents counting a renamed edition as another Work', () => {
+  const result = reviewCandidate({ candidateId: 'ol:OL999W', title: 'Earlier title', author: 'A. Writer', aliases: ['An old alias'] }, index());
+  assert.deepEqual(result.matchedWorkIds, [1]);
+  assert.deepEqual(result.matchReasons.titleAuthor, [1]);
+  assert.equal(result.approved, false);
+});
+
 test('nested dump edition ISBN and translated titles cannot become a new Work', () => {
   const result = reviewCandidate({ candidateId: 'ol:OL999W', title: 'Another spelling', sourceAuthorFacts: [{ key: '/authors/OL1A', name: 'A Writer' }], editionCandidates: [{ record: { title: 'Vertaald boek', isbn_13: ['978-90-234-8491-2'] } }] }, index());
   assert.deepEqual(result.matchedWorkIds, [1]);

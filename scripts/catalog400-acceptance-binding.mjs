@@ -8,6 +8,8 @@ export function reviewFingerprint(book) {
   return createHash('sha256').update(JSON.stringify({
     candidateId: book.candidateId, group: book.group, title: book.title,
     originalTitle: book.originalTitle, author: book.author,
+    ...(book.aliases?.length ? { aliases: book.aliases } : {}),
+    ...(book.libraryIdentityContext ? { libraryIdentityContext: book.libraryIdentityContext } : {}),
     firstPublicationYear: book.firstPublicationYear ?? undefined,
     edition: book.edition, category: book.category, series: book.series,
     text: book.description?.text, source: book.description?.sourceUrl,
@@ -18,6 +20,19 @@ export function reviewFingerprint(book) {
 export function applyBoundReview(book, review) {
   if (!review || review.candidateId !== book.candidateId || review.fingerprint !== reviewFingerprint(book)) return book;
   const result = { ...book };
+  const libraryReview = review.identity?.libraryReview;
+  const signals = book.unresolvedLibraryIdentitySignals ?? [];
+  const context = book.libraryIdentityContext;
+  // Only an explicitly reviewed title-only homonym may be dismissed here.
+  // Same-author/ISBN matches and missing public records remain unresolved.
+  if (libraryReview?.decision === 'distinct_work' && libraryReview.reason?.trim()
+    && libraryReview.evidence?.length && libraryReview.evidence.every(safePublicSource)
+    && signals.length && context?.works?.length && context.works.every(Boolean)
+    && JSON.stringify(context.signals) === JSON.stringify(signals)
+    && signals.every(s => Array.isArray(s.matchedWorkIds) && s.matchedWorkIds.length === 0
+      && s.titleOnlyWorkIds?.length && s.titleOnlyWorkIds.every(id => context.works.some(w => w.id === id)))) {
+    result.libraryIdentityReviewDecision = 'distinct_work';
+  }
   if (review.identity?.decision === 'distinct_new_work' && !book.knownProductionMatch && !book.unresolvedWorkIdentity && !book.identitySignals?.currentCatalogWorkIds?.length) {
     result.identityReviewedNew = true;
     result.reviewedWorkIdentity = review.identity.workIdentity;
