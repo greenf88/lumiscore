@@ -11,11 +11,28 @@ import { catalogBreadcrumbs } from '../lib/seo/breadcrumbs.ts';
 import { breadcrumbJsonLd } from '../lib/seo/breadcrumb-json-ld.ts';
 import { releaseBlockers } from './catalog400-dossier-contract.mjs';
 const read = file => JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/' + file, import.meta.url)));
-const facts = read('primary-edition-facts.json').books.map(b => ({ ...b, locale: b.language === 'dut' ? 'nl' : 'en', firstPublicationYear: null }));
-const nl = read('editorial-dossiers.json').books.map(b => ({ candidateId: b.candidateId, locale: 'nl', title: b.title, author: b.author.name, isbn13: b.edition.isbn13, language: b.edition.language, firstPublicationYear: b.firstPublicationYear }));
-const roleHolds = new Set([...read('editorial-nl-originals.json').books, ...read('editorial-en-texts.json').books].filter(b => b.authorRoleHold).map(b => b.candidateId));
+const cohort = read('ACCEPTATIE-STATUS.json').books;
+const sourceFacts = new Map(read('primary-edition-facts.json').books.map(b => [b.candidateId, b]));
+const facts = cohort.map(b => ({ ...b, language: b.locale === 'nl' ? 'dut' : 'eng', firstPublicationYear: sourceFacts.get(b.candidateId)?.firstPublicationYear ?? null }));
+const roleHolds = new Set(cohort.filter(b => b.remaining.includes('author_roles')).map(b => b.candidateId));
 
-for (const [index, fact] of [...nl, ...facts].entries()) {
+test('SEO projections cover exactly the current 200+200 selection, excluding archived candidates', () => {
+  assert.equal(cohort.length, 400);
+  assert.equal(new Set(cohort.map(b => b.candidateId)).size, 400);
+  assert.equal(cohort.filter(b => b.locale === 'nl').length, 200);
+  assert.equal(cohort.filter(b => b.locale === 'en').length, 200);
+  for (const excluded of read('selection-exclusions.json').exclusions) {
+    assert.ok(!cohort.some(b => b.candidateId === excluded.candidateId));
+    assert.ok(cohort.some(b => b.candidateId === excluded.replacementCandidateId));
+  }
+  for (const book of cohort) {
+    assert.equal(book.isbn13, sourceFacts.get(book.candidateId)?.isbn13);
+    assert.equal(book.title, sourceFacts.get(book.candidateId)?.title);
+    assert.equal(book.author, sourceFacts.get(book.candidateId)?.author);
+  }
+});
+
+for (const [index, fact] of facts.entries()) {
   if (roleHolds.has(fact.candidateId) || fact.author.includes(' / ')) {
     test(fact.title + ': unresolved credits block import, no combined Person acceptance', () => {
       assert.ok(roleHolds.has(fact.candidateId), 'An unresolved joint/role credit needs an explicit source hold');

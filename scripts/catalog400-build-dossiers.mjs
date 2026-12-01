@@ -5,6 +5,7 @@ import { descriptionSource, editionIsbns, releaseBlockers, reviewedEditionField,
 import { singleEditionLanguage } from '../lib/catalog/import-integrity.ts';
 import { publicCatalogIndex, reviewCandidate } from './catalog400-review-register.mjs';
 import { applyBoundReview, bindHostedProof } from './catalog400-acceptance-binding.mjs';
+import { activeResearchDrafts } from './catalog400-selection.mjs';
 const root = 'outputs/catalog-400-20261130/';
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -33,7 +34,9 @@ for (const b of read('catalog/catalog-400-20261130/editorial-dossiers.json').boo
   draftSource: 'catalog/catalog-400-20261130/editorial-dossiers.json',
   draftSourceSha256: hash(fs.readFileSync('catalog/catalog-400-20261130/editorial-dossiers.json')), draftDate: b.reviewDate,
 });
-const books = [...byId.values()].map(text => {
+const exclusionsPath = 'catalog/catalog-400-20261130/selection-exclusions.json';
+const selection = activeResearchDrafts([...byId.values()], fs.existsSync(exclusionsPath) ? read(exclusionsPath).exclusions : []);
+const books = selection.map(text => {
   const c = candidates.get(text.candidateId);
   if (!c || c.decision !== 'unmatched_requires_substantive_review') throw Error('Editorial source needs current identity reconciliation');
   const fact = facts.get(c.candidateId);
