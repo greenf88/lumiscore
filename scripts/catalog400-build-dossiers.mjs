@@ -6,6 +6,7 @@ import { singleEditionLanguage } from '../lib/catalog/import-integrity.ts';
 import { publicCatalogIndex, reviewCandidate } from './catalog400-review-register.mjs';
 import { applyBoundReview, bindHostedProof } from './catalog400-acceptance-binding.mjs';
 import { activeResearchDrafts } from './catalog400-selection.mjs';
+import { reviewedAuthorSource } from './catalog400-author-identity.mjs';
 const root = 'outputs/catalog-400-20261130/';
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -41,6 +42,7 @@ const books = selection.map(text => {
   const c = candidates.get(text.candidateId);
   if (!c || c.decision !== 'unmatched_requires_substantive_review') throw Error('Editorial source needs current identity reconciliation');
   const fact = facts.get(c.candidateId);
+  const identitySource = reviewedAuthorSource(c.source, fact);
   const expectedIsbn = fact?.isbn13 ?? text.edition?.isbn13 ?? text.isbn13;
   const chosen = c.source.editionCandidates.find(e => singleEditionLanguage((e.record.languages ?? []).map(l => l.key?.split('/').at(-1) ?? '')) === singleEditionLanguage([text.group]) && (!expectedIsbn || editionIsbns(e.record, expectedIsbn).isbn13 === expectedIsbn) && (!fact?.editionSourceId || e.record.key?.split('/').at(-1) === fact.editionSourceId));
   if (!chosen) throw Error('No matching exact edition in assigned group: ' + c.candidateId);
@@ -55,7 +57,7 @@ const books = selection.map(text => {
   const sourceLanguageConflict = (languages.length > 0 && !languages.includes(text.group)) || (lcLanguages.length > 0 && !lcLanguages.includes(expectedLanguage));
   // Repeat matching with source-reviewed spellings, contributors and exact ISBN.
   // A correction must not bypass the original register's duplicate guards.
-  const correctedIdentity = reviewCandidate({ ...c.source,
+  const correctedIdentity = reviewCandidate({ ...identitySource,
     title: fact?.title ?? text.title ?? record.title,
     author: fact?.author ?? text.author ?? c.author,
     originalTitle: text.originalTitle ?? c.title,
@@ -69,7 +71,8 @@ const books = selection.map(text => {
     title: fact?.title ?? text.title ?? record.title, originalTitle: text.originalTitle ?? c.title,
     ...(aliases.length ? { aliases } : {}),
     author: fact?.author ?? text.author ?? c.author,
-    authorSourceAuthorities: c.facts.authorKeys,
+    authorSourceAuthorities: fact?.primaryAuthorAuthority
+      ? [...new Set(identitySource.sourceAuthorFacts.map(a => a.key.split('/').at(-1)))] : c.facts.authorKeys,
     authorReviewed: !!fact && !text.authorRoleHold, identityReviewedNew: false, reviewedWorkIdentity: null,
     unresolvedWorkIdentity: text.identityHold ?? fact?.identityHold ?? null,
     reviewNotes: [text.authorRoleHold, text.identityHold, text.sourceNote, fact?.editionIdentityHold].filter(Boolean),

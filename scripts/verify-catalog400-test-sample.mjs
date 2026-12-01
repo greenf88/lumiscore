@@ -7,9 +7,9 @@ import taxonomy from '../lib/catalog/categories.json' with { type: 'json' };
 const root = 'outputs/catalog-400-20261130/';
 const read = p => JSON.parse(fs.readFileSync(root + p, 'utf8'));
 const sample = process.argv[2] ?? '001';
-if (!['001','002','003','004'].includes(sample)) throw Error('Unreviewed sample');
+if (!['001','002','003','004','005'].includes(sample)) throw Error('Unreviewed sample');
 const folder = 'test-sample-' + sample + '/';
-const count = { '001':5, '002':6, '003':20, '004':40 }[sample];
+const count = { '001':5, '002':6, '003':20, '004':40, '005':40 }[sample];
 const plan = read(folder + 'plan.json'), before = read(sample === '001' ? 'first-six-test-preflight.json' : 'test-sample-'+sample+'-preflight.json');
 if (plan.summary.target !== 'hlvujbrmfdlrfxdjwsmb' || plan.summary.books !== count) throw Error('Wrong sample target');
 const db = new PGlite();
@@ -77,4 +77,8 @@ try {
   const proof = { at: new Date().toISOString(), environment: 'Local PGlite; actual proposed bibliographic/description records, selected existing public test author corpora only; no private data', books: count, committedActions: first.rows.length, exactActionReadback: readback.length, replayChanges: 0, committedRestore: true, repeatRestore: true, stopsOnLaterDependency:true, stopsOnLaterRowChange:true, existingPublicRowsPreserved: true, ordinaryIdentityGeneration: true, sequenceReset: false, hostedAccepted: false, productionWrites: 0 };
   fs.writeFileSync(root + folder + 'local-proof.json', JSON.stringify(proof, null, 2));
   console.log(JSON.stringify(proof));
+} catch (error) {
+  // Keep failed tests nonzero without dumping the entire SQL/catalog payload.
+  console.error(JSON.stringify({message:error.message,code:error.code,detail:error.detail,where:error.where}));
+  process.exitCode = 1;
 } finally { await db.close(); }

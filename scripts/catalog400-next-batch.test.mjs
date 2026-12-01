@@ -36,6 +36,8 @@ test('all twenty-five credit dossiers remain auditable after local role correcti
   const resolved=read('COAUTEURCONTROLE-053.json');
   const local=new Set([...resolved.changes,...resolved.distinctNonAuthorRoles].map(b=>b.candidateId));
   assert.equal(local.size,14);
+  for(const entry of read('AUTEURCONTROLE-055.json').changes)local.add(entry.id);
+  assert.equal(local.size,22);
   assert.deepEqual(contributors.filter(b=>!local.has(b.candidateId)).map(b=>b.candidateId).sort(),cohort.filter(b=>b.remaining.includes('author_roles')).map(b=>b.candidateId).sort());
   for(const b of contributors){
     assert.equal(b.isbn13,cohort.find(c=>c.candidateId===b.candidateId).isbn13);
@@ -55,4 +57,23 @@ test('known contributor traps remain explicit and cannot silently become ordinar
   assert.equal(get('OL34818291W').otherContributors.find(c=>c.name==='Lieve Blancquaert').role,'photographer');
   assert.equal(get('OL514628W').otherContributors.find(c=>c.name==='Ralph Leighton').role,'compiler_collaborator');
   assert.equal(get('OL6030812W').authors.length,4);
+});
+
+test('fifth batch preserves forty distinct reviewed editions without weak covers or previous test-book reuse',()=>{
+  const next=read('test-sample-005-selection.json');
+  const previous=new Set(['test-sample-002-selection.json','test-sample-003-selection.json','test-sample-004-selection.json'].flatMap(f=>read(f).books.map(b=>b.candidateId)));
+  const pending=['actual_book_hosted_evidence','search','visible_description_source','empty_score','seo_and_breadcrumbs','actual_browser_cover_variants','import_and_restore'];
+  assert.equal(next.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(next.books.length,40);
+  assert.equal(new Set(next.books.map(b=>b.candidateId)).size,40);assert.equal(new Set(next.books.map(b=>b.isbn13)).size,40);
+  assert.equal(next.books.filter(b=>b.locale==='nl').length,21);assert.equal(next.books.filter(b=>b.locale==='en').length,19);
+  for(const entry of next.books){
+    const b=cohort.find(b=>b.candidateId===entry.candidateId);
+    assert.ok(b&&!previous.has(b.candidateId));assert.equal(b.hostedPresentationObserved,false);
+    assert.equal(entry.isbn13,b.isbn13);assert.equal(entry.locale,b.locale);
+    assert.ok(b.remaining.every(e=>pending.includes(e)));assert.equal(entry.hostedAccepted,false);
+    assert.deepEqual(entry.sourceCoverProof.map(p=>p.variant),['M','L']);
+    assert.ok(entry.sourceCoverProof.every(p=>p.bytes>0&&p.bytes<=300000&&/^[a-f0-9]{64}$/.test(p.bodySha256)));
+  }
+  // The newly identified interior scan cannot enter a ready import sample.
+  assert.ok(!next.books.some(b=>b.candidateId==='ol:OL6283899W'));
 });

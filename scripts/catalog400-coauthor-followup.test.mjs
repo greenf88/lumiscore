@@ -14,6 +14,11 @@ const cases=[
  ['The Rise and Fall of D.O.D.O.','9780008132569','Neal Stephenson',['Nicole Galland'],'en'],
  ['Belgarath the Sorcerer','9780345403957','David Eddings',['Leigh Eddings'],'en'],
  ['The Phoenix Project','9781942788294','Gene Kim',['Kevin Behr','George Spafford'],'en'],
+ ['Design Patterns','9789043002172','Erich Gamma',['Richard Helm','Ralph Johnson','John Vlissides'],'nl'],
+ ['The Guernsey Literary and Potato Peel Pie Society','9780385340991','Mary Ann Shaffer',['Annie Barrows'],'en'],
+ ['Factfulness','9781473637467','Hans Rosling',['Ola Rosling','Anna Rosling Rönnlund'],'en'],
+ ['Modern Romance','9781594206276','Aziz Ansari',['Eric Klinenberg'],'en'],
+ ['The Millionaire Next Door','9780743420372','Thomas J. Stanley',['William D. Danko'],'en'],
 ];
 for(const [i,[title,isbn13,author,coauthors,locale]]of cases.entries()){
  test(title+': separate source-confirmed authors in byline, search and Book/Person schema',()=>{

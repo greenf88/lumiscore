@@ -14,6 +14,46 @@ type ReviewedCoauthor = {
 export const REVIEWED_COAUTHORS: readonly ReviewedCoauthor[] = [
   // Exact editions in the catalog400 proposal. No production Work IDs assumed.
   {
+    primaryAuthor: 'Erich Gamma', isbn: '9789043002172',
+    name: 'Richard Helm', slug: 'richard-helm',
+    source: 'https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610',
+  },
+  {
+    primaryAuthor: 'Erich Gamma', isbn: '9789043002172',
+    name: 'Ralph Johnson', slug: 'ralph-johnson',
+    source: 'https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610',
+  },
+  {
+    primaryAuthor: 'Erich Gamma', isbn: '9789043002172',
+    name: 'John Vlissides', slug: 'john-vlissides',
+    source: 'https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610',
+  },
+  {
+    primaryAuthor: 'Mary Ann Shaffer', isbn: '9780385340991',
+    name: 'Annie Barrows', slug: 'annie-barrows',
+    source: 'https://www.penguinrandomhouse.com/books/164594/the-guernsey-literary-and-potato-peel-pie-society-by-mary-ann-shaffer-and-annie-barrows/',
+  },
+  {
+    primaryAuthor: 'Hans Rosling', isbn: '9781473637467',
+    name: 'Ola Rosling', slug: 'ola-rosling',
+    source: 'https://us.macmillan.com/books/9781250107817/factfulness/',
+  },
+  {
+    primaryAuthor: 'Hans Rosling', isbn: '9781473637467',
+    name: 'Anna Rosling Rönnlund', slug: 'anna-rosling-ronnlund',
+    source: 'https://us.macmillan.com/books/9781250107817/factfulness/',
+  },
+  {
+    primaryAuthor: 'Aziz Ansari', isbn: '9781594206276',
+    name: 'Eric Klinenberg', slug: 'eric-klinenberg',
+    source: 'https://www.penguinrandomhouse.com/books/317123/modern-romance-by-aziz-ansari-with-eric-klinenberg/',
+  },
+  {
+    primaryAuthor: 'Thomas J. Stanley', isbn: '9780743420372',
+    name: 'William D. Danko', slug: 'william-d-danko',
+    source: 'https://www.simonandschuster.com/books/The-Millionaire-Next-Door/Thomas-J-Stanley/9781589795471',
+  },
+  {
     primaryAuthor: 'Jan Terlouw', isbn: '9789046805817',
     name: 'Sanne Terlouw', slug: 'sanne-terlouw',
     source: 'https://rozet.nl/catalogus/752937/',
