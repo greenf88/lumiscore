@@ -1,6 +1,6 @@
 # Presentatieproef003 — twintig echte voorgestelde boeken
 
-Status: **lokaal getest, nog niet op hosted test geïmporteerd**. Uitsluitend testproject hlvujbrmfdlrfxdjwsmb. Geen productie- of releaseakkoord.
+Status: **hosted presentatie geslaagd; gecommitteerd hosted herstel nog open**. Uitsluitend testproject hlvujbrmfdlrfxdjwsmb. Geen productie- of releaseakkoord.
 
 Basis van het onderzoek: main975b9dc749862f0f8e441e934ce805eb8743184e. Onderzoekshead c79898d85b48a6453056ee8f86d2d743444e7eb4 heeft groene CI46693473983 en Ready Preview dpl_3SVTSRCgokRKHDVQ6JYm5qz6KW6d (https://lumiscore-k102ctphf-rgkgroeneveld-9102.vercel.app). Deze nieuwe proefbestanden vragen eigen CI. Runtimecode ongewijzigd.
 
@@ -18,7 +18,9 @@ De keizer van Gladness is buiten deze batch gehouden om geen nieuwe afhankelijkh
 -40werkelijke M/L-bronresponses: bytes, hash, decode en visuele broncontrole eerder vastgelegd; hergebruikt via de exact-ISBN-gebonden selectie. Dit zijn geen40hosted applicatievarianten en geen aanvullende rechtenverklaring.
 - Lokale PostgreSQL-proef:113gecommitteerde acties,113/113velden en rijen exact teruggelezen, herhaalimport0.
 - Gecommitteerd lokaal herstel en herhaald herstel geslaagd; bestaande publieke rijen behouden. Herstel stopt bij een latere rijwijziging én bij een nieuwe FK-afhankelijkheid.
-- Hosted import, echte zoek-/kaart-/detailweergave, alle aangeboden covers en hosted gecommitteerd herstel: **niet uitgevoerd**. Geen van deze20als volledig geaccepteerd geteld.
+- Hosted import op 1 december 17:21:01 UTC:113 acties. Exacte teruglezing113/113, herhaalimport0; eerste receipt SHA256 8cf26284aca27e7b9fc95807a2a5bfbcd22f9d67ee8292cc5d40eb135d441698.
+- Exacte Preview-head aaea56f7b3e2bdd4e3b99488eae41c9466356188:120/120 oorspronkelijke-HTML/zoekcontroles; alle20 echte kaart/detailcovers en herladen samenvattingen/bronnen zichtbaar.160 aangeboden beeldresponses daadwerkelijk gemeten en gedecodeerd, maximaal70.690bytes;20 juiste sitemap-URL’s,geen verkeerde taalvariant. NL/EN, Paper/Ink,320px/desktop en zoeken-terug representatief gecontroleerd. Preview-noindex afzonderlijk.
+- Gecommitteerd hosted herstel: **niet uitgevoerd**; bevestiging verlopen.113 eigen rijen staan nog op test. Geen van deze20als volledig geaccepteerd geteld. Zie HOSTED-PROEF003.json voor exacte bewijsbinding.
 
 ## Exacte proefselectie
 

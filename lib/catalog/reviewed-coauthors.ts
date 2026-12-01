@@ -12,6 +12,27 @@ type ReviewedCoauthor = {
 };
 
 export const REVIEWED_COAUTHORS: readonly ReviewedCoauthor[] = [
+  // Exact editions in the catalog400 proposal. No production Work IDs assumed.
+  {
+    primaryAuthor: 'P. C. Cast', isbn: '9789022558959',
+    name: 'Kristin Cast', slug: 'kristin-cast',
+    source: 'https://us.macmillan.com/books/9781427295125/marked/',
+  },
+  {
+    primaryAuthor: 'Raymond E. Feist', isbn: '9789029057455',
+    name: 'Janny Wurts', slug: 'janny-wurts',
+    source: 'https://www.paravia.com/JannyWurts/books/empire-01-daughter.php',
+  },
+  {
+    primaryAuthor: 'William Gibson', isbn: '9780553294613',
+    name: 'Bruce Sterling', slug: 'bruce-sterling',
+    source: 'https://www.hachette.co.uk/titles/william-gibson/the-difference-engine/9780575099401/',
+  },
+  {
+    primaryAuthor: 'John Green', isbn: '9780141346113',
+    name: 'David Levithan', slug: 'david-levithan',
+    source: 'https://www.penguin.co.uk/books/188466/will-grayson-will-grayson-by-john-green-and-david-levithan/9780141346113',
+  },
   {
     primaryAuthor: 'Ronald Giphart', isbn: '9781472139702',
     name: 'Mark van Vugt', slug: 'mark-van-vugt',
