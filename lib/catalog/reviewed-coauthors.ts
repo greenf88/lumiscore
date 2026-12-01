@@ -14,6 +14,56 @@ type ReviewedCoauthor = {
 export const REVIEWED_COAUTHORS: readonly ReviewedCoauthor[] = [
   // Exact editions in the catalog400 proposal. No production Work IDs assumed.
   {
+    primaryAuthor: 'Jan Terlouw', isbn: '9789046805817',
+    name: 'Sanne Terlouw', slug: 'sanne-terlouw',
+    source: 'https://rozet.nl/catalogus/752937/',
+  },
+  {
+    primaryAuthor: 'Jan Terlouw', isbn: '9789046809679',
+    name: 'Sanne Terlouw', slug: 'sanne-terlouw',
+    source: 'https://metadata.isbn.nl/75767/hellehonden.html',
+  },
+  {
+    primaryAuthor: 'Jan Terlouw', isbn: '9789046805626',
+    name: 'Sanne Terlouw', slug: 'sanne-terlouw',
+    source: 'https://rozet.nl/catalogus/743480/',
+  },
+  {
+    primaryAuthor: 'Christien Brinkgreve', isbn: '9789462983861',
+    name: 'Sanne Bloemink', slug: 'sanne-bloemink',
+    source: 'https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html',
+  },
+  {
+    primaryAuthor: 'Christien Brinkgreve', isbn: '9789462983861',
+    name: 'Eric Koenen', slug: 'eric-koenen',
+    source: 'https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html',
+  },
+  {
+    primaryAuthor: 'Richard H. Thaler', isbn: '9780143137009',
+    name: 'Cass R. Sunstein', slug: 'cass-r-sunstein',
+    source: 'https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein/',
+  },
+  {
+    primaryAuthor: 'Neal Stephenson', isbn: '9780008132569',
+    name: 'Nicole Galland', slug: 'nicole-galland',
+    source: 'https://www.boroughpress.co.uk/products/the-rise-and-fall-of-dodo-the-rise-and-fall-of-dodo-book-1-neal-stephensonnicole-galland-9780008132569/',
+  },
+  {
+    primaryAuthor: 'David Eddings', isbn: '9780345403957',
+    name: 'Leigh Eddings', slug: 'leigh-eddings',
+    source: 'https://www.penguinrandomhouse.com/books/44928/belgarath-the-sorcerer-by-david-eddings-leigh-eddings/',
+  },
+  {
+    primaryAuthor: 'Gene Kim', isbn: '9781942788294',
+    name: 'Kevin Behr', slug: 'kevin-behr',
+    source: 'https://itrevolution.com/product/the-phoenix-project/',
+  },
+  {
+    primaryAuthor: 'Gene Kim', isbn: '9781942788294',
+    name: 'George Spafford', slug: 'george-spafford',
+    source: 'https://itrevolution.com/product/the-phoenix-project/',
+  },
+  {
     primaryAuthor: 'P. C. Cast', isbn: '9789022558959',
     name: 'Kristin Cast', slug: 'kristin-cast',
     source: 'https://us.macmillan.com/books/9781427295125/marked/',

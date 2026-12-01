@@ -31,8 +31,12 @@ test('next twenty-book batch contains exact cohort editions and has no editorial
   assert.ok(!sample.books.some(b=>b.candidateId==='ol:OL46395W'));
 });
 
-test('all twenty-five author-role holds have separate source-bound credit dossiers without false acceptance',()=>{
-  assert.deepEqual(contributors.map(b=>b.candidateId).sort(),cohort.filter(b=>b.remaining.includes('author_roles')).map(b=>b.candidateId).sort());
+test('all twenty-five credit dossiers remain auditable after local role corrections without false hosted acceptance',()=>{
+  assert.equal(contributors.length,25);
+  const resolved=read('COAUTEURCONTROLE-053.json');
+  const local=new Set([...resolved.changes,...resolved.distinctNonAuthorRoles].map(b=>b.candidateId));
+  assert.equal(local.size,14);
+  assert.deepEqual(contributors.filter(b=>!local.has(b.candidateId)).map(b=>b.candidateId).sort(),cohort.filter(b=>b.remaining.includes('author_roles')).map(b=>b.candidateId).sort());
   for(const b of contributors){
     assert.equal(b.isbn13,cohort.find(c=>c.candidateId===b.candidateId).isbn13);
     assert.equal(b.runtimeBindingAccepted,false);assert.equal(b.importApproved,false);assert.equal(b.hostedAccepted,false);
