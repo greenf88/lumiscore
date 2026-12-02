@@ -17,6 +17,48 @@ export function reviewFingerprint(book) {
   })).digest('hex');
 }
 
+// Review tooling only: a broad library series title can match another volume
+// by the same author. Resolve it only with exact, sourced edition comparisons.
+// This does not approve the series membership, import or hosted presentation.
+function distinctReviewedVolume(book, review) {
+  const context = book.libraryIdentityContext;
+  const signals = book.unresolvedLibraryIdentitySignals;
+  const volume = review?.volumeReview;
+  const normalize = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const evidence = value => Array.isArray(value) && value.length > 0 && value.every(safePublicSource);
+  if (review?.decision !== 'distinct_series_volume' || !review.reason?.trim() || !evidence(review.evidence)
+    || book.knownProductionMatch || book.identitySignals?.currentCatalogWorkIds?.length
+    || !signals?.length || !context?.works?.length || context.works.some(w => !w)
+    || JSON.stringify(context.signals) !== JSON.stringify(signals)
+    || !volume || volume.seriesName !== book.series?.name
+    || !Number.isSafeInteger(volume.candidatePosition) || volume.candidatePosition < 1
+    || volume.candidatePosition !== book.series.position
+    || volume.candidateIsbn !== book.edition?.isbn13 || !/^\d{13}$/.test(volume.candidateIsbn)
+    || normalize(book.title) !== normalize(volume.seriesName + volume.candidatePosition)
+    || !Array.isArray(volume.existingVolumes) || volume.existingVolumes.length !== context.works.length
+    || new Set(volume.existingVolumes.map(v => v.workId)).size !== context.works.length) return false;
+  const referenced = new Set(signals.flatMap(s => [...(s.matchedWorkIds ?? []), ...(s.titleOnlyWorkIds ?? [])]));
+  if (!referenced.size || referenced.size !== context.works.length
+    || signals.some(s => s.role !== 'edition_title')
+    || context.works.some(w => !referenced.has(w.id))) return false;
+  return context.works.every(w => {
+    const compared = volume.existingVolumes.find(v => v.workId === w.id);
+    if (!compared || compared.sourceWorkId !== w.open_library_id || w.open_library_id === book.candidateId.slice(3)
+      || !book.authorSourceAuthorities?.includes(w.author_open_library_id)
+      || !Number.isSafeInteger(compared.position) || compared.position < 1 || compared.position === volume.candidatePosition
+      || !w.editions?.length || !Array.isArray(compared.editions) || compared.editions.length !== w.editions.length
+      || new Set(compared.editions.map(e => e.id)).size !== w.editions.length) return false;
+    return w.editions.every(e => {
+      const checked = compared.editions.find(c => c.id === e.id);
+      return checked && checked.isbn13 === e.isbn_13 && /^\d{13}$/.test(checked.isbn13)
+        && checked.isbn13 !== book.edition.isbn13 && checked.title === e.title
+        && normalize(e.title) === normalize(volume.seriesName + compared.position)
+        && checked.sourceEditionId === e.open_library_edition_id && !!checked.sourceEditionId
+        && checked.sourceEditionId !== book.edition.sourceId && evidence(checked.evidence);
+    });
+  });
+}
+
 export function applyBoundReview(book, review) {
   if (!review || review.candidateId !== book.candidateId || review.fingerprint !== reviewFingerprint(book)) return book;
   const result = { ...book };
@@ -33,6 +75,7 @@ export function applyBoundReview(book, review) {
       && s.titleOnlyWorkIds?.length && s.titleOnlyWorkIds.every(id => context.works.some(w => w.id === id)))) {
     result.libraryIdentityReviewDecision = 'distinct_work';
   }
+  if (distinctReviewedVolume(book, libraryReview)) result.libraryIdentityReviewDecision = 'distinct_work';
   if (review.identity?.decision === 'distinct_new_work' && !book.knownProductionMatch && !book.unresolvedWorkIdentity && !book.identitySignals?.currentCatalogWorkIds?.length) {
     result.identityReviewedNew = true;
     result.reviewedWorkIdentity = review.identity.workIdentity;

@@ -1689,8 +1689,8 @@
     },
     {
       "candidateId": "ol:OL16806058W",
-      "fingerprint": "c17d582f17dfb1ab66f48a93a9999013a3f9d0464a7a85fa3740492126a082df",
-      "reviewDate": "2026-12-01",
+      "fingerprint": "6be62d50e15f895a36245c546ae80573e63698e10b3cbd013daf0fd3a70293a3",
+      "reviewDate": "2026-12-02",
       "identity": {
         "decision": "distinct_new_work",
         "workIdentity": "oek-de-jong::pier-en-oceaan",
@@ -1698,7 +1698,7 @@
           1067,
           1398
         ],
-        "reason": "Abel Roorda family novel distinct from Opwaaiende zomerjurken and Zwarte schuur. One Work despite original two-volume presentation; selected edition completeness remains a separate blocker."
+        "reason": "One complete Abel Roorda family novel, distinct from existing Oek de Jong Works. The selected816-page paperback and ISBN-linked rear/front photographs confirm completeness; original presentation in two volumes does not create two Works."
       },
       "descriptionReviewed": true,
       "seriesDecision": "no_series_relationship_to_import",
@@ -1708,7 +1708,8 @@
         "production-preflight-205-20261201.json",
         "https://www.atlascontact.nl/boek/pier-en-oceaan/",
         "https://metadata.isbn.nl/65588/pier-en-oceaan.html",
-        "https://openlibrary.org/books/OL25429733M"
+        "https://openlibrary.org/books/OL25429733M",
+        "catalog/catalog-400-20261130/EDITIECONTROLE-060.json"
       ],
       "limitation": "Identity and narrative decision only; remaining edition, role, category, cover, import/restore and hosted gates stay in force.",
       "publication": {
@@ -13391,8 +13392,8 @@
     },
     {
       "candidateId": "ol:OL792868W",
-      "fingerprint": "044c00b4ab9851cf0f1cc27d9f0034829380c4d693f88d2880112f0f550d699f",
-      "reviewDate": "2026-12-01",
+      "fingerprint": "b3c923c368b88c82ece78b15e073f49d7b7666e6890edbf2266b28d59b002b20",
+      "reviewDate": "2026-12-02",
       "identity": {
         "decision": "distinct_new_work",
         "workIdentity": "siebelink::overkant-rivier",
@@ -13426,7 +13427,8 @@
       "evidence": [
         "production-public-catalog.json",
         "https://jansiebelink.nl/boek/de-overkant-van-de-rivier/",
-        "https://openlibrary.org/books/OL28371218M"
+        "https://openlibrary.org/books/OL28371218M",
+        "catalog/catalog-400-20261130/EDITIECONTROLE-060.json"
       ],
       "limitation": "Identity/form/narrative review only. Printing, coauthor binding, cover and hosted proofs remain separate."
     },
@@ -18103,7 +18105,7 @@
     {
       "candidateId": "ol:OL34878632W",
       "fingerprint": "886c7c5f741819f2538a6d7af6abaaab3cba38d05cde64cfbc8c1e99219a7903",
-      "reviewDate": "2026-12-01",
+      "reviewDate": "2026-12-02",
       "identity": {
         "decision": "distinct_new_work",
         "workIdentity": "paul van loon::de griezelbus 2",
@@ -18116,7 +18118,40 @@
           1253,
           1636
         ],
-        "reason": "Part 2 is distinct from existing Work 1131 whose sole edition explicitly says De Griezelbus 7, ISBN 9789025852511. Exact part-2 edition ISBN 9789025872243 is in Rozet. The broad library-title signals remain blocked by the conservative acceptance guard pending a separate series-part binding review. No existing Work is changed."
+        "reason": "Part 2 is distinct from existing Work 1131 whose sole edition explicitly says De Griezelbus 7, ISBN 9789025852511. Exact part-2 edition ISBN 9789025872243 is in Rozet. The broad library-title signals remain blocked by the conservative acceptance guard pending a separate series-part binding review. No existing Work is changed.",
+        "libraryReview": {
+          "decision": "distinct_series_volume",
+          "reason": "The candidate is explicitly volume2 in the selected publisher colophon and public library record. ExistingWork1131 has one edition, explicitly volume7 with a different ISBN and source identity, rechecked read-only onproduction. Broad library heading omitted volume number; it does not establish a duplicate. NoexistingWorkchange.",
+          "evidence": [
+            "https://boekboek.s3.eu-central-003.backblazeb2.com/LELP/p/9789025872243/rea9789025872243.pdf",
+            "https://rozet.nl/catalogus/2019626/",
+            "https://metadata.isbn.nl/1414145/de-griezelbus.html"
+          ],
+          "volumeReview": {
+            "seriesName": "De Griezelbus",
+            "candidateIsbn": "9789025872243",
+            "candidatePosition": 2,
+            "existingVolumes": [
+              {
+                "workId": 1131,
+                "sourceWorkId": "OL26376875W",
+                "position": 7,
+                "editions": [
+                  {
+                    "id": 1131,
+                    "isbn13": "9789025852511",
+                    "title": "De Griezelbus 7",
+                    "sourceEditionId": "OL35615775M",
+                    "evidence": [
+                      "https://metadata.isbn.nl/1414145/de-griezelbus.html",
+                      "https://www.bibliotheek.nl/catalogus/titel.322278295.html/de-griezelbus/"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
       },
       "descriptionReviewed": true,
       "seriesDecision": "source_relation_verified_binding_pending",

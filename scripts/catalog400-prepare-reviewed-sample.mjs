@@ -8,7 +8,7 @@ import { safePublicSource } from '../lib/books/stored-presentation.ts';
 import { reviewedPrintFormat } from './nl-scale-print-format.mjs';
 import { reviewedAuthorSource } from './catalog400-author-identity.mjs';
 const sample=process.argv[2]??'002';
-const counts={ '002':6, '003':20, '004':40, '005':40, '006':37 };
+const counts={ '002':6, '003':20, '004':40, '005':40, '006':37, '007':11 };
 if(!Object.hasOwn(counts,sample))throw Error('Unreviewed sample');
 const count=counts[sample],batch='catalog400-presentation-sample-'+sample;
 const root='outputs/catalog-400-20261130/',folder=root+'test-sample-'+sample+'/';
@@ -51,7 +51,7 @@ for(const entry of selection.books){
  const language=b.group==='nl'?'nld':'eng';
  const format=reviewedPrintFormat(b.edition.format);
  if(!format)throw Error('Missing reviewed print format: '+entry.candidateId);
- const review={review_status:'approved',reviewed_at:['004','005'].includes(sample)?before.checked_at:sample==='002'?'2026-12-01T11:05:06.890560Z':'2026-12-01T16:50:07.981469Z',review_batch:selection.batch,evidence:[{url:b.description.sourceUrl,checkedAt:'2026-12-01',facts:'Original source-based narrative. Edition identity verified separately; current publisher reprint not substituted.',editionIsbn:b.edition.isbn13,editionSourceId:b.edition.sourceId,reviewFingerprint:entry.fingerprint}]};
+ const review={review_status:'approved',reviewed_at:['004','005','007'].includes(sample)?before.checked_at:sample==='002'?'2026-12-01T11:05:06.890560Z':'2026-12-01T16:50:07.981469Z',review_batch:selection.batch,evidence:[{url:b.description.sourceUrl,checkedAt:'2026-12-01',facts:'Original source-based narrative. Edition identity verified separately; current publisher reprint not substituted.',editionIsbn:b.edition.isbn13,editionSourceId:b.edition.sourceId,reviewFingerprint:entry.fingerprint}]};
  action('works',workRef,{open_library_id:b.candidateId.slice(3)},{title:b.originalTitle,author_id:authorId,first_publish_year:b.firstPublicationYear,open_library_id:b.candidateId.slice(3),native_identity_key:'catalog400:'+b.candidateId,source_type:'open_library',work_type:entry.workType,cover_id:null});
  action('editions',editionRef,{isbn_13:b.edition.isbn13},{work_id:'@'+workRef,title:b.title,language,open_library_edition_id:b.edition.sourceId,isbn_13:b.edition.isbn13,isbn_10:b.edition.isbn10,publisher:b.edition.publisher,publish_date:b.edition.editionPublished,cover_id:Number(cover[1]),preferred_for_catalog:true});
  action('catalog_work_descriptions','text:'+b.candidateId,{work_id:'@'+workRef,language:b.group},{...review,work_id:'@'+workRef,language:b.group,bound_author_id:authorId,text:b.description.text,source_type:entry.sourceType,source_name:entry.sourceName,source_url:b.description.sourceUrl,provenance:'original_source_reviewed_summary'});
