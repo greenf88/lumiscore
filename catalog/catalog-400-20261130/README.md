@@ -1,42 +1,43 @@
 # Catalogusuitbreiding: 200 NL + 200 andere EN Works
 
-**Draft PR167 — selectie en acceptatie in uitvoering, niet releaseklaar. Geen productie-import.**
+**Draft PR #167 — selectie en acceptatie in uitvoering. Geen productie-import of releaseakkoord.**
 
-Basis: `975b9dc749862f0f8e441e934ce805eb8743184e`. PR166 blijft apart aangehouden. Monitors blijven uit; geen GSC- of socialhandeling. Laatste beoordeling:1december2026.
+Bijgewerkt: 2 december 2026. Basis: `975b9dc749862f0f8e441e934ce805eb8743184e`. PR #166 blijft afzonderlijk. Monitors blijven uit; geen GSC- of socialhandeling.
 
 | Onderdeel | Aantal | Betekenis |
 |---|---:|---|
-| Conceptselectie |200NL+200andereEN|400verschillende kandidaat-Works; geen importakkoord|
-| Identiteit, oorspronkelijke samenvatting en bibliografische vorm beoordeeld|400|Dossiergebonden beoordeling; resterende editie-/rollenblokkades afzonderlijk|
-| Publieke bronvermelding beoordeeld|398|Twee concrete bronvragen blijven open|
-| Editie zonder vastgelegd bibliografisch conflict|350|Bindingsbevestiging; cover/druk/hosted acceptatie afzonderlijk|
-| Hosted presentatie|25|5eerder plus20extra echte voorgestelde boeken|
-| Hosted gecommitteerd herstel|0|Bevestigingen verliepen zonder uitvoering|
-| Volledig vrijgegeven|0/400|Geen gedeeltelijk bewijs als volledig geslaagd geteld|
+| Conceptselectie | 200 NL + 200 andere EN | 400 unieke kandidaat-Works |
+| Identiteit en oorspronkelijke tekst beoordeeld | 400 | Open editie-, rollen- en reeksbindingen blijven blokkades |
+| Publieke bronvermelding beoordeeld | 398 | Twee concrete bronvragen open |
+| Editie zonder vastgelegd bibliografisch conflict | 350 | Geen zelfstandige hosted acceptatie |
+| Volledig op test geaccepteerd | 111/400 | 57 NL + 54 EN, inclusief gecommitteerd herstel |
+| Productie-import / releasegoedkeuring | 0 | Alleen test uitgevoerd |
 
-[ACCEPTATIE-STATUS.json](ACCEPTATIE-STATUS.json) bevat per boek titel, ISBN, taal, bron en resterende voorwaarden. Voorraad:5.756 kandidaten. Vier onderbouwde vervangingen staan in [selection-exclusions.json](selection-exclusions.json); oorspronkelijke dossiers blijven behouden. Een vertaling, herdruk of omnibus is niet automatisch een nieuw Work.
+[ACCEPTATIE-STATUS.json](ACCEPTATIE-STATUS.json) bevat per boek titel, auteur, ISBN, taal, bron en resterende voorwaarden. De 289 overige boeken zijn niet volledig geaccepteerd. Blokkades overlappen.
 
-De volledige read-only productievergelijking van 1december16:29:05UTC vond nul exacte bron-Work-/ISBN-conflicten:10.465Works,11.321edities,5.770auteurs. Dit is geen HTTP-steekproef of zelfstandig bewijs dat alle mogelijke titelvarianten ontbreken.
+De volledige read-only productievergelijking van 1 december 16:29:05 UTC vond nul exacte bron-Work-/ISBN-conflicten bij 10.465 Works, 11.321 edities en 5.770 auteurs. Dit is geen HTTP-steekproef en bewijst niet zelfstandig dat alle mogelijke titelvarianten ontbreken. Een latere productie-import vereist verse voorcontrole.
 
-## Werkelijk uitgevoerd
+## Hosted bewijs en herstel
 
-Sample001:5boeken,29acties plus afzonderlijke2-rijige bronpatch;29/29teruglezing,herhaalimport0,30HTML-/zoekcontroles,40coverresponses tot44.643bytes, werkelijke browsercontrole. Herstel blijft open.
+| Proef | Boeken | Acties | HTML / zoeken | Gemeten, gedecodeerde coverbodies | Grootste body | Herstel op test |
+|---|---:|---:|---:|---:|---:|---|
+| 001 | 5 | 29 + afzonderlijke bronpatch van 2 | 30 | 40 | 44.643 bytes | Geslaagd, patch eerst |
+| 002 | 6 | 36 | 36 | 48 | 68.834 bytes | Geslaagd |
+| 003 | 20 | 113 | 120 | 160 | 70.690 bytes | Geslaagd |
+| 004 | 40 | 224 | 240 | 320 | 74.546 bytes | Geslaagd |
+| 005 | 40 | 227 | 240 + 8 coauteur-/aliascontroles | 320 | 96.554 bytes | Geslaagd |
 
-Sample003:20andereboeken(15NL/5EN),113acties. Hosted import,113/113exacte teruglezing en herhaalimport0geslaagd.60oorspronkelijke-HTMLcontroles(desktop,mobiel,gesimuleerdeGooglebot) plus60titel-/auteur-/ISBN-zoekcontroles slagen. Alle20kaarten/detailcovers en20herladen samenvattingen/bronnen werkelijk in Edge gecontroleerd.160verschillende aangeboden responsebodies gemeten,gedecodeerd en visueel beoordeeld,maximaal70.690bytes.20juiste TEST-sitemap-URL’s,geen ongeschikte andere taalvariant. Eén H1,canonical/robots/hreflang,Book/Person/WebPage en BreadcrumbList kloppen. Preview-headernoindex blijft apart van het applicatiebeleid. Geen fysieke-telefoon- of echteGooglebotclaim.
+Iedere proef: eerste volledige commitreceipt bewaard, alle acties exact teruggelezen, herhaalimport nul, daarna uitsluitend eigen rijen hersteld met volledige rijvergelijking en controle op latere afhankelijkheden. Alle vijf proeven zijn nu terug op hun uitgangsstaat. Bestaande auteurs en Works zijn behouden. Geen accounts, ratings, voortgang of automatische nummering gewijzigd.
 
-Exacte hosted bewijshead: `aaea56f7b3e2bdd4e3b99488eae41c9466356188`,[groene CI](https://github.com/greenf88/lumiscore/actions/runs/46700174795),[Ready TEST Preview](https://lumiscore-pmn59mre5-rgkgroeneveld-9102.vercel.app),deployment`dpl_3dXQg6wrP1VZnvFaAVVbFPmi97fg`. Zie [HOSTED-PROEF003.json](HOSTED-PROEF003.json) en [PRESENTATIEPROEF-003.md](PRESENTATIEPROEF-003.md). Latere wijzigingen vragen eigen CI en geraakte controles; deze links worden niet als bewijs van een latere head gebruikt.
+Alle 111 echte voorgestelde boeken zijn op kaart en detail in de hosted Preview bekeken; samenvatting en bron ook na herladen. Representatieve NL/EN-flows op 320 px en desktop, Paper/Ink, met zoeken en terugnavigatie. Viewporttests zijn geen fysieke telefoonproeven. Gesimuleerde Googlebot-UA's zijn geen echte Google-crawls.
 
-Sample002:6andereboeken/36acties uitsluitend lokaal geïmporteerd,teruggelezen,herhaald(0)en na commit hersteld. Geen hostedacceptatie voor deze zes.
+Proeven 002/004/005 zijn uitgevoerd op applicatiehead `48df86f1f1c0823f99f9c689b77157d8ed078a40`: [groene CI](https://github.com/greenf88/lumiscore/actions/runs/46751759595), [Ready TEST Preview](https://lumiscore-7v95fe52a-rgkgroeneveld-9102.vercel.app), deployment `dpl_9nMvWs1X8JCWfGX32MWzA7pjJboV`. Latere bewijscommits wijzigen de applicatie niet; CI voor de uiteindelijke PR-head wordt afzonderlijk vermeld.
 
-Sample004:40andereboeken/224acties lokaal geslaagd,224/224teruggelezen,herhaalimport0en gecommitteerd herstel.14bestaandeauteurs/35Worksbehouden. [Proef en uitvoeringsvolgorde](PRESENTATIEPROEF-004.md). **Nog geen hosted import.**
+Zie [herstel van 001 en 003](HERSTELBEWIJS-058.json), [proef 002](HOSTED-PROEF002.json), [proef 004](HOSTED-PROEF004.json) en [proef 005](HOSTED-PROEF005.json). Historische bewijsbestanden blijven behouden; oude vermeldingen 'herstel open' zijn opgevolgd door deze gedateerde terugleesbewijzen.
 
-Sample005:40andereboeken/227acties lokaal geslaagd,21NL/19EN.227/227teruggelezen,herhaalimport0,gecommitteerd en herhaald herstel.37bestaande publiekeWorks behouden. Een echte opslagformaatfout is hersteld via de bestaande formaatfunctie; proef004 bleef byte-identiek. [Proef en uitvoeringsvolgorde](PRESENTATIEPROEF-005.md). **Nog geen hosted import.**
+SEO-controles omvatten oorspronkelijke HTML, canonical in de head, robots, taalalternatieven, één H1, Book/Person/WebPage en BreadcrumbList, en correcte test-sitemapselectie. Preview-headernoindex blijft afzonderlijk van het applicatiebeleid. Proef 004 bewees selectie via een verse cachekey; verversen van de gewone sitemap-URL is daar niet geclaimd. Bij proef 005 is ook de gewone sitemap na cacheverversing gecontroleerd: 40 juiste URL's, nul ongewenste andere taalvarianten.
 
-Proef006: 37 andere boeken (26 NL/11 EN), 203 acties lokaal geslaagd. Exact teruggelezen, herhaalimport nul en gecommitteerd herstel; 15 bestaande auteurs en 27 publieke Works behouden. Samen 123 aanvullende boeken lokaal getest, naast de 25 met hosted presentatie. [Proef en uitvoeringsvolgorde](PRESENTATIEPROEF-006.md). **Geen hosted import voor deze 37.**
-
-Nieuwste bron-HTML-/zoeksteekproef: [head88ccd8e](HOSTED-HEAD-88CCD8E.json), [Ready Preview](https://lumiscore-ie4befwtq-rgkgroeneveld-9102.vercel.app). Twaalf controles op twee werkelijke testboeken slagen; Preview-noindex blijft apart van het applicatiebeleid. Dit is geen volledige acceptatie van 400 boeken. CI en definitieve head staan in de actuele PR-beschrijving.
-
-Eerdere headcontrole: [17dd4a3](HOSTED-HEAD-17DD4A3.json),[groeneCI](https://github.com/greenf88/lumiscore/actions/runs/46730192036),[ReadyPreview](https://lumiscore-apk0wsh8l-rgkgroeneveld-9102.vercel.app). Twee werkelijke boeken(NL/EN),6bron-HTMLcontroles met3UA’s en6titel-/auteur-/ISBN-zoekcontroles slagen. Geen herhaling van de eerder ongewijzigd bewezen20boeken. Deze12controles zijn een steekproef,geen400-acceptatie.
+Proef 006: 37 andere boeken (26 NL / 11 EN), 203 acties lokaal geslaagd, inclusief herhaalimport en gecommitteerd herstel. **Nog geen hosted import of acceptatie.** [Uitvoeringsvolgorde](PRESENTATIEPROEF-006.md).
 
 ## Nieuwe redactionele controle
 
@@ -60,6 +61,6 @@ De lokale SEO-projecties testen alle400 exactgekozen edities met het bestaande l
 
 ## Herstel en vervolg
 
-Uitsluitend TEST`hlvujbrmfdlrfxdjwsmb`; PROD`qvplwejffhjvxaypmjut`read-only. Sample003113eigenrijen en sample00129acties+2-rijigebronpatch staan nog optest. Officiële herstelbevestigingen verliepen zonder uitvoering. Bij nieuwe beschikbaarheidsbevestiging: actuele CAS/FK-vergelijking,exactgehashte restore met eerste volledige commitreceipt,teruglezing van uitgangsstaat. Voor001eerst de bronpatch herstellen,dan oorspronkelijke29. Stop bij later gewijzigde rijen of afhankelijkheden; geen gedeelde fixture-ouders,gebruikersdata of nummerreeksen wijzigen.
+Alleen testproject `hlvujbrmfdlrfxdjwsmb`. Productie `qvplwejffhjvxaypmjut` blijft read-only. Gebruik alleen de gehashte restore met het eerste volledige commitreceipt; stop bij latere wijzigingen of nieuwe afhankelijkheden. Geen gedeelde fixture-ouders of gebruikersgegevens opruimen.
 
-375boeken vereisen nog volledige hosted presentatie. Eerst resterende editie-/auteurs-/reeks-/covervragen afronden; gebruik de bestaande import-/receiptvoorziening voor volgende begrensde batches. Geen releaseakkoord gevraagd voor onvolledige acceptatie. Bewijs en hervatcheckpoint: `outputs/catalog-400-20261130/CHECKPOINT-056.json`. `sources/` ongewijzigd.
+Volgende stap: verse voorcontrole en hosted acceptatie van proef 006. Werk de overige editie-, reeks-, auteurs-, bron- en covervragen afzonderlijk af. Niet alle 400 zijn releaseklaar. [Hervatcheckpoint](CHECKPOINT-058.json). `sources/` is ongewijzigd.

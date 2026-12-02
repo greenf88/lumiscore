@@ -61,6 +61,12 @@ test('known contributor traps remain explicit and cannot silently become ordinar
 
 test('fifth batch preserves forty distinct reviewed editions without weak covers or previous test-book reuse',()=>{
   const next=read('test-sample-005-selection.json');
+  const hosted=read('HOSTED-PROEF005.json');
+  assert.equal(hosted.status,'presentation_and_committed_restoration_passed');
+  assert.equal(hosted.project,'hlvujbrmfdlrfxdjwsmb');
+  assert.equal(hosted.counts.replayChanges,0);
+  assert.equal(hosted.counts.decodedResponseBodies,320);
+  assert.ok(hosted.restore.committed&&hosted.restore.baselineMatched&&hosted.restore.existingDataPreserved);
   const previous=new Set(['test-sample-002-selection.json','test-sample-003-selection.json','test-sample-004-selection.json'].flatMap(f=>read(f).books.map(b=>b.candidateId)));
   const pending=['actual_book_hosted_evidence','search','visible_description_source','empty_score','seo_and_breadcrumbs','actual_browser_cover_variants','import_and_restore'];
   assert.equal(next.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(next.books.length,40);
@@ -68,7 +74,9 @@ test('fifth batch preserves forty distinct reviewed editions without weak covers
   assert.equal(next.books.filter(b=>b.locale==='nl').length,21);assert.equal(next.books.filter(b=>b.locale==='en').length,19);
   for(const entry of next.books){
     const b=cohort.find(b=>b.candidateId===entry.candidateId);
-    assert.ok(b&&!previous.has(b.candidateId));assert.equal(b.hostedPresentationObserved,false);
+    assert.ok(b&&!previous.has(b.candidateId));assert.equal(b.hostedPresentationObserved,true);
+    assert.ok(hosted.books.some(p=>p.candidateId===entry.candidateId&&p.fingerprint===entry.fingerprint&&p.isbn===entry.isbn13&&p.locale===entry.locale));
+    assert.equal(b.releaseApproved,false);
     assert.equal(entry.isbn13,b.isbn13);assert.equal(entry.locale,b.locale);
     assert.ok(b.remaining.every(e=>pending.includes(e)));assert.equal(entry.hostedAccepted,false);
     assert.deepEqual(entry.sourceCoverProof.map(p=>p.variant),['M','L']);

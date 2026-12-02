@@ -52,8 +52,16 @@ test('source-reviewed import dossiers use one real primary author and retain eve
   assert.equal(f.author,r.proposed.primary.name);assert.equal(b.author,f.author);
   assert.ok(!b.remaining.includes('author_roles'));
   assert.equal(bookAuthorByline({author:b.author,isbn13:b.isbn13},b.locale),r.proposed.byline);
-  assert.ok(b.remaining.includes('import_and_restore'));
-  assert.equal(b.hostedPresentationObserved,false);
+  if(b.hostedPresentationObserved){
+   const hosted=read('HOSTED-PROEF005.json');
+   assert.equal(hosted.status,'presentation_and_committed_restoration_passed');
+   assert.equal(hosted.project,'hlvujbrmfdlrfxdjwsmb');
+   assert.ok(hosted.restore.committed&&hosted.restore.baselineMatched&&hosted.restore.existingDataPreserved);
+   assert.ok(hosted.books.some(p=>p.candidateId===b.candidateId&&p.isbn===b.isbn13&&p.locale===b.locale));
+   assert.ok(!b.remaining.includes('import_and_restore'));
+  }else{
+   assert.ok(b.remaining.includes('import_and_restore'));
+  }
   assert.equal(b.releaseApproved,false);
  }
 });
