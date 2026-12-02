@@ -7,6 +7,22 @@ const cohort=read('ACCEPTATIE-STATUS.json').books;
 const contributors=read('contributor-review.json').books;
 const sample=read('test-sample-003-selection.json');
 
+test('two mixed provider records retain only their publisher-verified paperback identities and reviewed covers',()=>{
+  const proof=read('EDITIECONTROLE-063.json'),facts=read('primary-edition-facts.json').books;
+  assert.equal(proof.changes.length,2);assert.equal(proof.productionWrites,0);
+  const expected=[['ol:OL30599825W','9789025313357','2021-05-20',13011058],['ol:OL42429981W','9789062225545','2025-07-15',15135672]];
+  for(const[id,isbn,date,cover]of expected){
+    const b=facts.find(x=>x.candidateId===id),change=proof.changes.find(x=>x.candidateId===id),status=cohort.find(x=>x.candidateId===id);
+    assert.equal(b.isbn13,isbn);assert.equal(b.editionPublished,date);assert.equal(b.format,'paperback');assert.equal(b.preferredCoverId,cover);
+    assert.ok(change.before.editionIdentityHold);assert.equal(b.editionIdentityHold,null);assert.equal(change.before.isbn13,isbn);
+    assert.ok(b.editionCoverReview.publisherCoverUrl.includes(isbn));assert.equal(b.editionCoverReview.hostedAccepted,false);
+    assert.deepEqual(b.editionCoverReview.sourceCoverBodies.map(x=>x.variant),['M','L']);
+    assert.ok(b.editionCoverReview.sourceCoverBodies.every(x=>x.decoded&&x.visibleExactEditionMatch&&x.bytes>0&&x.bytes<=300000));
+    assert.equal(status.hostedPresentationObserved,false);assert.equal(status.fullyAcceptedOnTest,false);
+    assert.ok(!status.remaining.includes('unresolved_edition_source_conflict'));
+  }
+});
+
 test('eighth local sample excludes cohort duplicates and still-restorable own authors without claiming hosted acceptance',()=>{
   const sample=read('test-sample-008-selection.json'),proof=read('LOKALE-PROEF-008.json');
   assert.equal(sample.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(sample.books.length,14);
