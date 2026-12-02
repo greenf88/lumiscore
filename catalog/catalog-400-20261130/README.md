@@ -6,10 +6,10 @@ Bijgewerkt: 2 december 2026. Basis: `975b9dc749862f0f8e441e934ce805eb8743184e`. 
 
 | Onderdeel | Aantal | Betekenis |
 |---|---:|---|
-| Conceptselectie | 200 NL + 200 andere EN | 400 unieke kandidaat-Works |
-| Identiteit en oorspronkelijke tekst beoordeeld | 400 | Open editie-, rollen- en reeksbindingen blijven blokkades |
+| Conceptselectie | 200 NL + 200 EN dossiers | Eén dubbel voorstel is nog aangehouden; geen claim van 400 unieke Works |
+| Identiteit en oorspronkelijke tekst beoordeeld | 399 | Open editie-, rollen- en reeksbindingen blijven blokkades |
 | Publieke bronvermelding beoordeeld | 398 | Twee concrete bronvragen open |
-| Editie zonder vastgelegd bibliografisch conflict | 351 | Geen zelfstandige hosted acceptatie |
+| Editie zonder vastgelegd bibliografisch conflict | 352 | Geen zelfstandige hosted acceptatie |
 | Volledig op test geaccepteerd | 148/400 | 83 NL + 65 EN, inclusief gecommitteerd herstel |
 | Hosted presentatie gecontroleerd | 159/400 | Elf aanvullende boeken wachten nog op gericht herstel |
 | Productie-import / releasegoedkeuring | 0 | Alleen test uitgevoerd |
@@ -57,7 +57,7 @@ Broncovers018–021:79 boeken,158 responsebodies daadwerkelijk gemeten,gedecodee
 
 [COVERCONTROLE-056.json](COVERCONTROLE-056.json): zes alternatieve bronresponses van twee exacte edities geladen, gedecodeerd en visueel beoordeeld. The Untethered Soul gebruikt nu een leesbare grotere broncover (333×500, 16.433 bytes), met kleinere kaartvariant. Fenrir blijft afgekeurd: ook het alternatief is een binnenpagina. Geen hosted- of rechtenclaim.
 
-132reeksdossiers vereisen gerichte binding,geen automatische nieuwe indexeerbare hubs.62bestaande collecties/328koppelingen zijn read-only geïnventariseerd. Publicatievolgorde,verhaalchronologie,universum en uitgeversreeks blijven onderscheiden.50verschillende dossiers hebben nog editie-/drukonzekerheid;28 coverkwaliteitsvragen,2bronvragen blijven open. Het ene brede bibliografische titelconflict is met exacte editie- en deelbewijzen opgelost; de reeksbinding blijft afzonderlijk open. Blokkades kunnen overlappen.
+132 reeksdossiers vereisen gerichte binding, geen automatische nieuwe indexeerbare hubs. 62 bestaande collecties/328 koppelingen zijn read-only geïnventariseerd. Publicatievolgorde, verhaalchronologie, universum en uitgeversreeks blijven onderscheiden. Na de nieuwste selectie blijven 48 editie-/drukconflicten, 15 aanvullende editiebevestigingen, 28 coverkwaliteitsvragen en twee bronvragen open. Het ene brede bibliografische titelconflict is met exacte editie- en deelbewijzen opgelost; de reeksbinding blijft afzonderlijk open. Blokkades kunnen overlappen.
 
 De lokale SEO-projecties testen alle400 exactgekozen edities met het bestaande lifecyclebeleid,correcte entiteits-ID’s en broodkruimels. Dit is geen400HTTP-/browseracceptatie en geen Google-indexering. Broncoversproeven012–016 blijven herbruikbaar waarISBN en bronbinding ongewijzigd zijn; geen nieuwe rechtenverklaring of proxy.
 
@@ -70,3 +70,13 @@ Proef 007: 63 acties teruggelezen; herhaalimport nul. 66 HTML-/zoekcontroles, el
 [IDENTITEITSCONTROLE-059.json](IDENTITEITSCONTROLE-059.json): De Griezelbus 2 is met het primaire colofon van ISBN 9789025872243 onderscheiden van bestaand Work 1131 (deel 7, ISBN 9789025852511). Een nieuwe exacte, brongebonden guard weigert onder meer ontbrekende edities, ISBN-collisies en catalogusdrift. Geen wijziging aan Work 1131, geen automatische reeksgoedkeuring.
 
 [EDITIECONTROLE-060.json](EDITIECONTROLE-060.json): de volledige paperback *Pier en oceaan* (9789025440930) is bevestigd met ISBN-registratie, een exact boekhandelsrecord van 816 pagina's en visueel vergeleken voor-/achterkant met barcode. Geen twee afzonderlijke Works voor de oorspronkelijke twee delen. Bij *De overkant van de rivier* (9789023418733) is paperback bevestigd; drukdatum en cover blijven open. Daarmee blijven 49 editieconflicten en 15 aanvullende editiebevestigingen over. Dit levert geen extra hosted acceptatie op. Nieuwste [hervatcheckpoint](CHECKPOINT-060.json).
+
+## Aanvullende identiteitscontrole en proef 008
+
+[IDENTITEITSCONTROLE-061.json](IDENTITEITSCONTROLE-061.json) legt twee dubbele voorstellen vast die verschillende bron-Work-ID's hadden: *Insjallah, mevrouw* met hetzelfde ISBN en een latere druk van *Gekaapt!*. Alleen de nog niet geïmporteerde voorstellen zijn geblokkeerd; de eerder hosted gecontroleerde tegenhangers blijven behouden. De importvoorbereiding vergelijkt nu ook onderlinge ISBN's en titel-/auteuridentiteiten. Verschillende vrije reviewlabels zijn geen bewijs van verschillende Works. De 154 bestaande auteursbindingen in proefpakketten 002–007 zijn ongewijzigd.
+
+Eén vervanging is inhoudelijk voorbereid: [*Overdag bang en ’s avonds dronken*, Sylvia Witteman](VERVANGING-061.json), Nederlandse paperback ISBN 9789038809564. Bibliotheek, uitgever en gedateerde Bestseller 60-bron onderscheiden deze columnbundel; verse read-only productiecontrole vond geen bestaand record. De nieuw geschreven samenvatting gebruikt bronvermelding. De twee broncovers zijn gedecodeerd en bekeken (15.854 en 34.622 bytes), maar nog niet in de app geaccepteerd. Directe winkelresponses met 403/429 zijn als beperking vastgelegd; geïndexeerde bibliografische records zijn daarvan afzonderlijk beschreven. Het eerste Work-jaar blijft onbekend. Het dubbele *Gekaapt!*-voorstel wacht nog op een tweede Nederlandse vervanger.
+
+[LOKALE-PROEF-008.json](LOKALE-PROEF-008.json): veertien andere boeken (12 NL, 2 EN), 76 voorbereide acties. Lokale terugleescontrole, herhaalimport nul, gecommitteerd herstel, herhaald herstel en blokkering bij gewijzigde rijen/afhankelijkheden geslaagd. Nog niet hosted geïmporteerd. De proef behoudt gedeelde TEST-auteurs; ontbrekende/dubbelzinnige auteursautoriteiten en afhankelijkheid van eigen proef-007-rijen zijn uitgesloten. Voor uitvoering opnieuw controleren op drift.
+
+616 gerichte lokale tests slagen, inclusief SEO-/Breadcrumb-projecties van de actuele selectie. Typecheck en lint slagen (12 bestaande waarschuwingen, nul fouten). Dit is geen groene CI-claim voor een nog niet geteste nieuwe PR-head. Alle applicatiebestanden zijn ongewijzigd ten opzichte van de geteste applicatiehead. Actueel [hervatcheckpoint](CHECKPOINT-061.json); 148 volledig geaccepteerd, 159 met hosted presentatiebewijs, 63 eigen proef-007-rijen nog op test. Geen productie- of `sources/`-wijzigingen.

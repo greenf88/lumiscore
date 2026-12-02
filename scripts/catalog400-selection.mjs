@@ -13,9 +13,17 @@ export function activeResearchDrafts(drafts, exclusions = []) {
     if (!old || !replacement || old.candidateId === replacement.candidateId
       || old.group !== replacement.group || excluded.has(old.candidateId)
       || replacements.has(replacement.candidateId)
-      || !['existing_work', 'identity_uncertain', 'existing_collection_overlap'].includes(decision.reasonCode)
+      || !['existing_work', 'identity_uncertain', 'existing_collection_overlap', 'cohort_duplicate'].includes(decision.reasonCode)
       || !decision.reason?.trim() || !decision.evidence?.length
       || !decision.evidence.every(safePublicSource)) throw Error('Invalid reviewed selection replacement');
+    if (decision.reasonCode === 'cohort_duplicate') {
+      const retained = byId.get(decision.retainedCandidateId);
+      if (!retained || retained.group !== old.group
+        || [old.candidateId, replacement.candidateId].includes(retained.candidateId)
+        || exclusions.some(item => item.candidateId === retained.candidateId)) {
+        throw Error('Duplicate selection replacement must preserve its reviewed counterpart');
+      }
+    }
     excluded.add(old.candidateId);
     replacements.add(replacement.candidateId);
   }

@@ -1,23 +1,25 @@
 {
-  "at": "2026-12-02T17:18:43.829Z",
+  "at": "2026-12-02T17:49:18.853Z",
   "base": "975b9dc749862f0f8e441e934ce805eb8743184e",
   "scope": "Selection and acceptance preparation only. No production changes. Identity reviews are not full release acceptance.",
   "counts": {
     "drafts": 400,
     "nlDrafts": 200,
     "enDrafts": 200,
-    "identityAndNarrativeReviewed": 400,
+    "identityAndNarrativeReviewed": 399,
     "formReviewed": 400,
     "sourceAttributionReviewed": 398,
-    "editionFactEntries": 402,
+    "editionFactEntries": 403,
     "selectedEditionFactEntries": 400,
-    "editionWithoutRecordedConflict": 351,
+    "editionWithoutRecordedConflict": 352,
     "hostedPresentationBooks": 159,
     "hostedCommittedRestoreBooks": 148,
     "releaseApproved": 0,
     "fullyAcceptedOnTest": 148,
     "acceptedNL": 83,
-    "acceptedEN": 65
+    "acceptedEN": 65,
+    "heldCohortDuplicates": 1,
+    "replacementsNeededNL": 1
   },
   "productionPreflight": {
     "scope": "Read-only exact source Work/ISBN comparison for 400 concepts; not final identity approval",
@@ -72,6 +74,18 @@
       "reason": "The Lorax is included in existing Dr. Seuss’s Fabulous Fables. The standalone component may warrant separate modelling, but is conservatively excluded from the 400-new-Work count; this is not a declaration that all component Works equal their omnibus.",
       "evidence": [
         "https://www.harperreach.com/wp-content/uploads/sites/70/2025/04/HCCB_Stocklist_2025-website.pdf"
+      ]
+    },
+    {
+      "candidateId": "ol:OL34818292W",
+      "retainedCandidateId": "ol:OL34818291W",
+      "replacementCandidateId": "ol:OL33776145W",
+      "reasonCode": "cohort_duplicate",
+      "reason": "Duplicate Annemie Struyf source Work with the same ISBN9789054665151. Keep the already hosted-reviewed counterpart. Replace only this unimported proposal with a separately researched Sylvia Witteman collection; no existing rows or receipt changed.",
+      "evidence": [
+        "https://rozet.nl/catalogus/614142/",
+        "https://rozet.nl/catalogus/1999066/",
+        "https://www.singeluitgeverijen.nl/nijgh-van-ditmar/boek/overdag-bang-en-s-avonds-dronken/"
       ]
     }
   ],
@@ -2481,31 +2495,6 @@
       "fullyAcceptedOnTest": false
     },
     {
-      "candidateId": "ol:OL34818292W",
-      "locale": "nl",
-      "title": "Insjallah, mevrouw",
-      "author": "Annemie Struyf",
-      "isbn13": "9789054665151",
-      "editionSourceId": "OL47171590M",
-      "sourceUrl": "https://www.lieveblancquaert.be/portfolio/insjallah-mevrouw-insjallah-ms/185",
-      "identityReviewed": true,
-      "formReviewed": true,
-      "sourceAttributionReviewed": true,
-      "hostedPresentationObserved": false,
-      "releaseApproved": false,
-      "remaining": [
-        "unresolved_edition_source_conflict",
-        "actual_book_hosted_evidence",
-        "search",
-        "visible_description_source",
-        "empty_score",
-        "seo_and_breadcrumbs",
-        "actual_browser_cover_variants",
-        "import_and_restore"
-      ],
-      "fullyAcceptedOnTest": false
-    },
-    {
       "candidateId": "ol:OL42445468W",
       "locale": "nl",
       "title": "Brimstone",
@@ -2538,12 +2527,15 @@
       "isbn13": "9789056376932",
       "editionSourceId": "OL59107583M",
       "sourceUrl": "https://metadata.isbn.nl/232998/gekaapt.html",
-      "identityReviewed": true,
+      "identityReviewed": false,
       "formReviewed": true,
       "sourceAttributionReviewed": true,
       "hostedPresentationObserved": false,
       "releaseApproved": false,
       "remaining": [
+        "new_work_review",
+        "unresolved_work_identity",
+        "reviewed_work_identity",
         "actual_book_hosted_evidence",
         "search",
         "visible_description_source",
@@ -4229,6 +4221,30 @@
       "isbn13": "9789029541930",
       "editionSourceId": "OL42506731M",
       "sourceUrl": "https://singeluitgeverijen.nl/de-arbeiderspers/boek/de-stem/",
+      "identityReviewed": true,
+      "formReviewed": true,
+      "sourceAttributionReviewed": true,
+      "hostedPresentationObserved": false,
+      "releaseApproved": false,
+      "remaining": [
+        "actual_book_hosted_evidence",
+        "search",
+        "visible_description_source",
+        "empty_score",
+        "seo_and_breadcrumbs",
+        "actual_browser_cover_variants",
+        "import_and_restore"
+      ],
+      "fullyAcceptedOnTest": false
+    },
+    {
+      "candidateId": "ol:OL33776145W",
+      "locale": "nl",
+      "title": "Overdag bang en 's avonds dronken",
+      "author": "Sylvia Witteman",
+      "isbn13": "9789038809564",
+      "editionSourceId": "OL61270338M",
+      "sourceUrl": "https://rozet.nl/catalogus/1999066/",
       "identityReviewed": true,
       "formReviewed": true,
       "sourceAttributionReviewed": true,
@@ -8665,9 +8681,12 @@
     "import_and_restore": 252,
     "unresolved_cover_quality": 28,
     "edition_corroboration": 15,
-    "unresolved_edition_source_conflict": 49,
+    "unresolved_edition_source_conflict": 48,
     "source_attribution_review": 2,
-    "author_roles": 3
+    "author_roles": 3,
+    "new_work_review": 1,
+    "unresolved_work_identity": 1,
+    "reviewed_work_identity": 1
   },
   "limitations": [
     "Test acceptance is not production authorization.",

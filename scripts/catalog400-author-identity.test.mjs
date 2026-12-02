@@ -1,11 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reviewedAuthorSource} from './catalog400-author-identity.mjs';
+import {reviewedAuthorSource,selectedReviewedPrimaryAuthor} from './catalog400-author-identity.mjs';
 import {candidateFacts,publicCatalogIndex,reviewCandidate} from './catalog400-review-register.mjs';
 import {reviewedCoauthors} from '../lib/catalog/reviewed-coauthors.ts';
 const read=name=>JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/'+name,import.meta.url)));
 const facts=read('primary-edition-facts.json').books;
+test('reviewed edition author resolves a recorded romanisation or middle initial without creating a second authority',()=>{
+ for(const [id,key,name,alias] of [
+  ['ol:OL2625443W','OL382524A','村上春樹','Haruki Murakami'],
+  ['ol:OL42908586W','OL57450A','Astrid Roemer','Astrid H. Roemer'],
+ ]){
+  const fact=facts.find(f=>f.candidateId===id),source={candidateId:id,sourceAuthorFacts:[{key:'/authors/'+key,name,aliases:[alias]}]},before=structuredClone(source);
+  assert.notEqual(name,fact.author);
+  const chosen=selectedReviewedPrimaryAuthor(source,fact,fact.author);
+  assert.equal(chosen.key,'/authors/'+key);assert.equal(chosen.name,name);assert.deepEqual(source,before);
+  assert.throws(()=>selectedReviewedPrimaryAuthor({...source,sourceAuthorFacts:[{...chosen,aliases:[]}]},fact,fact.author),/missing/);
+  assert.throws(()=>selectedReviewedPrimaryAuthor({...source,sourceAuthorFacts:[chosen,{...chosen,key:'/authors/OL999A'}]},fact,fact.author),/Ambiguous/);
+  assert.throws(()=>selectedReviewedPrimaryAuthor(source,{...fact,candidateId:'ol:OL999W'},fact.author),/review/);
+  assert.throws(()=>selectedReviewedPrimaryAuthor(source,fact,'Other author'),/review/);
+ }
+});
+
+test('primary-author selection rejects initials-only, partial, missing and malformed authority matches',()=>{
+ const fact={candidateId:'ol:OL1W',isbn13:'9780306406157',author:'A Full Name'},source={candidateId:fact.candidateId,sourceAuthorFacts:[{key:'/authors/OL1A',name:'A Full Name',aliases:['A. F. N.']}]};
+ assert.equal(selectedReviewedPrimaryAuthor(source,fact,fact.author).key,'/authors/OL1A');
+ for(const author of ['Full Name','A Name','Name',''])assert.throws(()=>selectedReviewedPrimaryAuthor(source,{...fact,author},author),/missing|Missing/);
+ for(const key of ['', '/works/OL1W','https://example.com/author'])assert.throws(()=>selectedReviewedPrimaryAuthor({...source,sourceAuthorFacts:[{...source.sourceAuthorFacts[0],key}]},fact,fact.author),/missing/);
+ assert.throws(()=>selectedReviewedPrimaryAuthor(source,{...fact,isbn13:null},fact.author),/review/);
+});
 for(const id of ['ol:OL3913006W','ol:OL9334371W','ol:OL17877260W','ol:OL17366804W']){
  test(id+': explicit source-confirmed primary identity survives missing/wrong provider author and duplicate review',()=>{
   const f=facts.find(f=>f.candidateId===id),b=f.primaryAuthorAuthority;

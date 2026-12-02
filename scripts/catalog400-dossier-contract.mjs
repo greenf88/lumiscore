@@ -1,5 +1,5 @@
 import { validIsbn } from './catalog-selection-core.mjs';
-import { equivalentIsbn } from './catalog400-review-register.mjs';
+import { equivalentIsbn, publicCatalogIndex, reviewCandidate } from './catalog400-review-register.mjs';
 import model from '../lib/catalog/categories.json' with { type: 'json' };
 import { safePublicSource } from '../lib/books/stored-presentation.ts';
 
@@ -110,4 +110,35 @@ export function assertDistinctReviewedWorks(books) {
     if (identities.has(book.reviewedWorkIdentity)) throw Error('Same Work appears through different editions or provider IDs');
     identities.add(book.reviewedWorkIdentity);
   }
+  if (cohortIdentityCollisions(books).length) throw Error('Proposed Works share an ISBN or title/author identity; review before import');
+}
+
+// Reuse the catalog matcher across the proposed cohort, not just production.
+// Different provider Work IDs or free-form review labels cannot establish that
+// two editions are different books. These are review signals, never auto-merges.
+export function cohortIdentityCollisions(books) {
+  const index = publicCatalogIndex(books.map((book, i) => ({
+    id: i + 1, open_library_id: book.candidateId?.replace(/^ol:/, ''),
+    title: book.title, aliases: [book.originalTitle, ...(book.aliases ?? [])].filter(Boolean),
+    author_name: book.author, author_open_library_id: book.authorSourceAuthorities?.[0],
+    editions: [{ title: book.edition?.title, isbn_13: book.edition?.isbn13, isbn_10: book.edition?.isbn10 }],
+  })));
+  const pairs = new Map();
+  books.forEach((book, i) => {
+    const result = reviewCandidate({
+      candidateId: book.candidateId, title: book.title, originalTitle: book.originalTitle,
+      aliases: book.aliases, author: book.author,
+      sourceAuthorFacts: (book.authorSourceAuthorities ?? []).map(key => ({ key, name: book.author })),
+      editionCandidates: [{ record: { title: book.edition?.title,
+        isbn_13: [book.edition?.isbn13].filter(Boolean), isbn_10: [book.edition?.isbn10].filter(Boolean) } }],
+    }, index);
+    for (const id of result.matchedWorkIds.filter(id => id !== i + 1)) {
+      const positions = [i, id - 1].sort((a, b) => a - b), key = positions.join(':');
+      const reasons = ['source', 'isbn', 'titleAuthor'].filter(reason => result.matchReasons[reason].includes(id));
+      const previous = pairs.get(key);
+      pairs.set(key, { candidates: positions.map(p => books[p].candidateId),
+        reasons: [...new Set([...(previous?.reasons ?? []), ...reasons])] });
+    }
+  });
+  return [...pairs.values()];
 }

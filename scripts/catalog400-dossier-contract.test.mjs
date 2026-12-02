@@ -1,7 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { descriptionSource, editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks, reviewedEditionField, reviewedSourceCoverId, reviewedFirstPublicationYear } from './catalog400-dossier-contract.mjs';
+import { descriptionSource, editionIsbns, releaseBlockers, assertReleaseCohort, assertDistinctReviewedWorks, cohortIdentityCollisions, reviewedEditionField, reviewedSourceCoverId, reviewedFirstPublicationYear } from './catalog400-dossier-contract.mjs';
+
+test('different provider IDs, edition ISBNs and hand-written identity labels do not duplicate Gekaapt', () => {
+  const books = [
+    { candidateId: 'ol:OL43397296W', title: 'Gekaapt!', author: 'Thea Beckman', reviewedWorkIdentity: 'thea-beckman|gekaapt|standalone-work', edition: { isbn13: '9789056376932' } },
+    { candidateId: 'ol:OL34874330W', title: 'Gekaapt!', author: 'Thea Beckman', reviewedWorkIdentity: 'thea-beckman::gekaapt', edition: { isbn13: '9789056375164' } },
+  ];
+  const before = structuredClone(books);
+  assert.deepEqual(cohortIdentityCollisions(books), [{ candidates: books.map(b => b.candidateId), reasons: ['titleAuthor'] }]);
+  assert.throws(() => assertDistinctReviewedWorks(books), /share an ISBN or title\/author/);
+  assert.deepEqual(books, before);
+});
+
+test('cohort matching preserves original titles, aliases and ISBN equivalence without merging homonyms or separate volumes', () => {
+  const book = { candidateId: 'ol:OL1W', title: 'Dutch title', originalTitle: 'Original title', author: 'A Name', reviewedWorkIdentity: 'one', edition: { isbn13: '9780306406157' } };
+  const translated = { candidateId: 'ol:OL2W', title: 'Original title', author: 'A Name', reviewedWorkIdentity: 'two' };
+  assert.equal(cohortIdentityCollisions([book, translated]).length, 1);
+  assert.equal(cohortIdentityCollisions([book, { ...translated, author: 'Other Author', title: 'Different title', edition: { isbn10: '0306406152' } }])[0].reasons[0], 'isbn');
+  assert.deepEqual(cohortIdentityCollisions([book, { ...translated, author: 'Other Author' }]), []);
+  assert.deepEqual(cohortIdentityCollisions([{ ...book, title: 'Series 1', originalTitle: null }, { ...translated, title: 'Series 2' }]), []);
+  assert.equal(cohortIdentityCollisions([book, { ...translated, title: 'Unrelated', aliases: ['Dutch title'] }]).length, 1);
+});
 
 test('a later Bomarzo edition is not the first Work year; independent Work evidence is required', () => {
   assert.equal(reviewedFirstPublicationYear({ editionPublished: '1972' }), null);

@@ -19,3 +19,18 @@ export function reviewedAuthorSource(candidate, fact) {
   work:{...candidate.work,primaryAuthor:{name:binding.name,sourceAuthorId:binding.sourceId}},
   sourceAuthorFacts:[primary,...(candidate.sourceAuthorFacts??[]).filter(a=>a.key!==primary.key&&!excluded.has(a.key.split('/').at(-1)))]};
 }
+
+// Select an existing source authority, including its recorded spelling aliases.
+// A reviewed edition must name that author; aliases cannot invent another author
+// or choose between two authorities. Provider records are never rewritten.
+export function selectedReviewedPrimaryAuthor(candidate, fact, name) {
+ if(!fact || fact.candidateId!==candidate.candidateId || fact.author!==name
+  || !/^\d{13}$/.test(fact.isbn13??''))throw Error('Missing exact edition-author review');
+ const normalize=value=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ const key=normalize(name);if(!key)throw Error('Missing reviewed author name');
+ const source=reviewedAuthorSource(candidate,fact);
+ const matches=(source.sourceAuthorFacts??[]).filter(a=>/^\/authors\/OL\d+A$/.test(a.key??'')
+  && [a.name,...(Array.isArray(a.aliases)?a.aliases:[])].some(n=>typeof n==='string'&&normalize(n)===key));
+ if(matches.length!==1)throw Error('Ambiguous or missing reviewed primary author');
+ return matches[0];
+}

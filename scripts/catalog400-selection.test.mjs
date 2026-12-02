@@ -31,3 +31,15 @@ test('duplicate and chained decisions fail closed', () => {
   assert.throws(() => activeResearchDrafts([...drafts, { candidateId: 'last', group: 'nl' }], [decision, { ...decision, candidateId: 'new', replacementCandidateId: 'last' }]));
   assert.throws(() => activeResearchDrafts([...drafts, drafts[0]], []));
 });
+
+test('a cohort duplicate can be replaced only while its separate reviewed counterpart is retained', () => {
+  const all = [...drafts, { candidateId: 'retained', group: 'nl' }];
+  const replacement = { ...decision, reasonCode: 'cohort_duplicate', retainedCandidateId: 'retained' };
+  assert.deepEqual(activeResearchDrafts(all, [replacement]).map(b => b.candidateId), ['new', 'other', 'retained']);
+  for (const id of [undefined, 'unknown', 'old', 'new', 'other']) {
+    assert.throws(() => activeResearchDrafts(all, [{ ...replacement, retainedCandidateId: id }]), /counterpart/);
+  }
+  assert.throws(() => activeResearchDrafts([...all, { candidateId: 'last', group: 'nl' }], [replacement,
+    { ...decision, candidateId: 'retained', replacementCandidateId: 'last' },
+  ]), /counterpart/);
+});
