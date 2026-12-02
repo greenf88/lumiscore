@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-02T17:49:18.853Z",
+  "at": "2026-12-02T18:02:17.942Z",
   "base": "975b9dc749862f0f8e441e934ce805eb8743184e",
   "scope": "Selection and acceptance preparation only. No production changes. Identity reviews are not full release acceptance.",
   "counts": {
     "drafts": 400,
     "nlDrafts": 200,
     "enDrafts": 200,
-    "identityAndNarrativeReviewed": 399,
+    "identityAndNarrativeReviewed": 400,
     "formReviewed": 400,
     "sourceAttributionReviewed": 398,
-    "editionFactEntries": 403,
+    "editionFactEntries": 404,
     "selectedEditionFactEntries": 400,
     "editionWithoutRecordedConflict": 352,
     "hostedPresentationBooks": 159,
@@ -18,8 +18,8 @@
     "fullyAcceptedOnTest": 148,
     "acceptedNL": 83,
     "acceptedEN": 65,
-    "heldCohortDuplicates": 1,
-    "replacementsNeededNL": 1
+    "heldCohortDuplicates": 0,
+    "replacementsNeededNL": 0
   },
   "productionPreflight": {
     "scope": "Read-only exact source Work/ISBN comparison for 400 concepts; not final identity approval",
@@ -86,6 +86,18 @@
         "https://rozet.nl/catalogus/614142/",
         "https://rozet.nl/catalogus/1999066/",
         "https://www.singeluitgeverijen.nl/nijgh-van-ditmar/boek/overdag-bang-en-s-avonds-dronken/"
+      ]
+    },
+    {
+      "candidateId": "ol:OL43397296W",
+      "retainedCandidateId": "ol:OL34874330W",
+      "replacementCandidateId": "ol:OL17687739W",
+      "reasonCode": "cohort_duplicate",
+      "reason": "The2005Gekaapt! edition is the same Gerlof pirate novel as the already hosted-reviewed2003edition. Preserve that counterpart and all historical research; replace only the unimported duplicate proposal with this independently reviewed nonfiction Work.",
+      "evidence": [
+        "https://metadata.isbn.nl/232998/gekaapt.html",
+        "https://metadata.isbn.nl/454818/het-dovemansorendieet.html",
+        "https://www.singeluitgeverijen.nl/de-arbeiderspers/boek/het-dovemansorendieet/"
       ]
     }
   ],
@@ -2520,33 +2532,6 @@
       "fullyAcceptedOnTest": false
     },
     {
-      "candidateId": "ol:OL43397296W",
-      "locale": "nl",
-      "title": "Gekaapt!",
-      "author": "Thea Beckman",
-      "isbn13": "9789056376932",
-      "editionSourceId": "OL59107583M",
-      "sourceUrl": "https://metadata.isbn.nl/232998/gekaapt.html",
-      "identityReviewed": false,
-      "formReviewed": true,
-      "sourceAttributionReviewed": true,
-      "hostedPresentationObserved": false,
-      "releaseApproved": false,
-      "remaining": [
-        "new_work_review",
-        "unresolved_work_identity",
-        "reviewed_work_identity",
-        "actual_book_hosted_evidence",
-        "search",
-        "visible_description_source",
-        "empty_score",
-        "seo_and_breadcrumbs",
-        "actual_browser_cover_variants",
-        "import_and_restore"
-      ],
-      "fullyAcceptedOnTest": false
-    },
-    {
       "candidateId": "ol:OL16795049W",
       "locale": "nl",
       "title": "De donkere kant van de maan",
@@ -4245,6 +4230,30 @@
       "isbn13": "9789038809564",
       "editionSourceId": "OL61270338M",
       "sourceUrl": "https://rozet.nl/catalogus/1999066/",
+      "identityReviewed": true,
+      "formReviewed": true,
+      "sourceAttributionReviewed": true,
+      "hostedPresentationObserved": false,
+      "releaseApproved": false,
+      "remaining": [
+        "actual_book_hosted_evidence",
+        "search",
+        "visible_description_source",
+        "empty_score",
+        "seo_and_breadcrumbs",
+        "actual_browser_cover_variants",
+        "import_and_restore"
+      ],
+      "fullyAcceptedOnTest": false
+    },
+    {
+      "candidateId": "ol:OL17687739W",
+      "locale": "nl",
+      "title": "Het dovemansorendieet",
+      "author": "Maarten 't Hart",
+      "isbn13": "9789029586122",
+      "editionSourceId": "OL26290626M",
+      "sourceUrl": "https://www.singeluitgeverijen.nl/de-arbeiderspers/boek/het-dovemansorendieet/",
       "identityReviewed": true,
       "formReviewed": true,
       "sourceAttributionReviewed": true,
@@ -8683,10 +8692,7 @@
     "edition_corroboration": 15,
     "unresolved_edition_source_conflict": 48,
     "source_attribution_review": 2,
-    "author_roles": 3,
-    "new_work_review": 1,
-    "unresolved_work_identity": 1,
-    "reviewed_work_identity": 1
+    "author_roles": 3
   },
   "limitations": [
     "Test acceptance is not production authorization.",

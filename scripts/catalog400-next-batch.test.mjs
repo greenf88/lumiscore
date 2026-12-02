@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
+import {TASTE_CONTENT_POLICY} from '../lib/taste-test/content-policy.ts';
 const read=name=>JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/'+name,import.meta.url)));
 const cohort=read('ACCEPTATIE-STATUS.json').books;
 const contributors=read('contributor-review.json').books;
@@ -47,6 +48,18 @@ test('one duplicate proposal is replaced without discarding research or claiming
   assert.equal(replacement.popularity.year,2020);assert.equal(replacement.popularity.currentPopularity,false);
   assert.equal(replacement.bibliography.firstWorkYear,null);
   assert.equal(replacement.sourceCoverChecks.length,2);
+  assert.ok(replacement.sourceCoverChecks.every(c=>c.decoded&&c.visualTitleAuthorMatch&&c.responseBodyBytes<=300000&&!c.hostedAccepted));
+  assert.ok(b.remaining.includes('actual_browser_cover_variants'));assert.ok(b.remaining.includes('import_and_restore'));
+});
+
+test('second replacement retains exact food-nonfiction classification and cannot acquire hosted approval from source-cover probes',()=>{
+  const replacement=read('VERVANGING-062.json'),b=cohort.find(b=>b.candidateId===replacement.candidateId);
+  assert.equal(b.isbn13,'9789029586122');assert.equal(b.identityReviewed,true);assert.equal(b.hostedPresentationObserved,false);assert.equal(b.fullyAcceptedOnTest,false);
+  const facts=read('primary-edition-facts.json').books.find(f=>f.candidateId===b.candidateId),decision=read('review-decisions.json').books.find(r=>r.candidateId===b.candidateId);
+  assert.equal(facts.format,'Paperback');assert.equal(facts.editionPublished,'2013-01-08');
+  assert.equal(facts.category,TASTE_CONTENT_POLICY.cookingCategory);assert.equal(decision.publication.form.workType,null);
+  assert.equal(replacement.registeredCover.decodedAndVisuallyCompared,true);assert.equal(replacement.selectionCheck.remainingCohortCollisionSignals,0);
+  assert.deepEqual(replacement.productionCheck.matches,[]);assert.equal(replacement.productionWrites,0);
   assert.ok(replacement.sourceCoverChecks.every(c=>c.decoded&&c.visualTitleAuthorMatch&&c.responseBodyBytes<=300000&&!c.hostedAccepted));
   assert.ok(b.remaining.includes('actual_browser_cover_variants'));assert.ok(b.remaining.includes('import_and_restore'));
 });
