@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-01T21:13:10.919Z",
+  "scope": "Local preparation only; no runtime or schema change.",
+  "before": "Local committed-import test rejected mass_market_paperback with existing catalog_edition_metadata_format_check(23514). No hosted write attempted.",
+  "after": "Reuse existing reviewedPrintFormat; explicit mass_market_paperback maps to paperback. Original exact edition label remains in dossier and fingerprint. Unknown/digital formats never default to paper.",
+  "tests": {
+    "red": "outputs/catalog-400-20261130/format-before-054.log",
+    "green": "outputs/catalog-400-20261130/format-after-054.log",
+    "localCommittedImport": {
+      "at": "2026-12-01T21:11:45.029Z",
+      "environment": "Local PGlite; actual proposed bibliographic/description records, selected existing public test author corpora only; no private data",
+      "books": 40,
+      "committedActions": 227,
+      "exactActionReadback": 227,
+      "replayChanges": 0,
+      "committedRestore": true,
+      "repeatRestore": true,
+      "stopsOnLaterDependency": true,
+      "stopsOnLaterRowChange": true,
+      "existingPublicRowsPreserved": true,
+      "ordinaryIdentityGeneration": true,
+      "sequenceReset": false,
+      "hostedAccepted": false,
+      "productionWrites": 0
+    }
+  },
+  "unchanged004": {
+    "manifestSha256": "ee18bea19878ac2a847d3fc0f97dcdc484cdc142a99c5f0c5bde8a0668fc6996",
+    "files": {
+      "plan.json": "38c0bcd25ad7617fd12b4aac872cd2c07f8f671d063c0b0f0aca866933ec0567",
+      "apply.sql": "fd8d8e17b7f2971afad403cc2649c1d39ee738b36c1a1102d867dc1bd0b336c5",
+      "dry-run.sql": "e7336268024790918092e1393d5ac3bbda8bb9ce9b9f18e03b98175d5e65fcb4",
+      "restore.sql": "153484ff1cc3a35544364b581c99cb745a3517f9c082375f8d0b177c9585236c"
+    }
+  },
+  "preflightAdjustments": [
+    {
+      "candidateId": "ol:OL27252W",
+      "title": "The Difference Engine",
+      "reason": "Ambiguous/missing TEST authority key; preserve shared fixtures.",
+      "replacementCandidate": "ol:OL56910W"
+    },
+    {
+      "candidateId": "ol:OL675834W",
+      "title": "Alias Grace",
+      "reason": "Ambiguous/missing TEST authority key; preserve shared fixtures.",
+      "replacementCandidate": "ol:OL59858W"
+    },
+    {
+      "candidateId": "ol:OL34958278W",
+      "title": "Oomen stroomt over",
+      "reason": "Ambiguous/missing TEST authority key; preserve shared fixtures.",
+      "replacementCandidate": "ol:OL45869W"
+    },
+    {
+      "candidateId": "ol:OL453807W",
+      "title": "Nation",
+      "reason": "Ambiguous/missing TEST authority key; preserve shared fixtures.",
+      "replacementCandidate": "ol:OL891923W"
+    },
+    {
+      "candidateId": "ol:OL46395W",
+      "title": "The Gods Themselves",
+      "reason": "Ambiguous/missing TEST authority key; preserve shared fixtures.",
+      "replacementCandidate": "ol:OL483350W"
+    },
+    {
+      "candidateId": "ol:OL34747021W",
+      "title": "Het wonder van Frieswijck",
+      "reason": "Would depend on still-restorable own earlier test Work; preserve independent receipts.",
+      "replacementCandidate": "ol:OL1925470W"
+    },
+    {
+      "candidateId": "ol:OL35411089W",
+      "title": "Gevaarlijke tijden voor katten",
+      "reason": "Ambiguous/missing TEST authority key; preserve shared fixtures.",
+      "replacementCandidate": "ol:OL471948W"
+    },
+    {
+      "candidateId": "ol:OL59858W",
+      "reason": "Shared TEST Le Guin authority has no source key; no mutation or blind replacement. Remains in400.",
+      "replacementCandidate": "ol:OL16058948W"
+    }
+  ],
+  "productionWrites": 0
+}

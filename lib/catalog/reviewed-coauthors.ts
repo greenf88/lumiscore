@@ -12,6 +12,117 @@ type ReviewedCoauthor = {
 };
 
 export const REVIEWED_COAUTHORS: readonly ReviewedCoauthor[] = [
+  // Exact editions in the catalog400 proposal. No production Work IDs assumed.
+  {
+    primaryAuthor: 'Erich Gamma', isbn: '9789043002172',
+    name: 'Richard Helm', slug: 'richard-helm',
+    source: 'https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610',
+  },
+  {
+    primaryAuthor: 'Erich Gamma', isbn: '9789043002172',
+    name: 'Ralph Johnson', slug: 'ralph-johnson',
+    source: 'https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610',
+  },
+  {
+    primaryAuthor: 'Erich Gamma', isbn: '9789043002172',
+    name: 'John Vlissides', slug: 'john-vlissides',
+    source: 'https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610',
+  },
+  {
+    primaryAuthor: 'Mary Ann Shaffer', isbn: '9780385340991',
+    name: 'Annie Barrows', slug: 'annie-barrows',
+    source: 'https://www.penguinrandomhouse.com/books/164594/the-guernsey-literary-and-potato-peel-pie-society-by-mary-ann-shaffer-and-annie-barrows/',
+  },
+  {
+    primaryAuthor: 'Hans Rosling', isbn: '9781473637467',
+    name: 'Ola Rosling', slug: 'ola-rosling',
+    source: 'https://us.macmillan.com/books/9781250107817/factfulness/',
+  },
+  {
+    primaryAuthor: 'Hans Rosling', isbn: '9781473637467',
+    name: 'Anna Rosling Rönnlund', slug: 'anna-rosling-ronnlund',
+    source: 'https://us.macmillan.com/books/9781250107817/factfulness/',
+  },
+  {
+    primaryAuthor: 'Aziz Ansari', isbn: '9781594206276',
+    name: 'Eric Klinenberg', slug: 'eric-klinenberg',
+    source: 'https://www.penguinrandomhouse.com/books/317123/modern-romance-by-aziz-ansari-with-eric-klinenberg/',
+  },
+  {
+    primaryAuthor: 'Thomas J. Stanley', isbn: '9780743420372',
+    name: 'William D. Danko', slug: 'william-d-danko',
+    source: 'https://www.simonandschuster.com/books/The-Millionaire-Next-Door/Thomas-J-Stanley/9781589795471',
+  },
+  {
+    primaryAuthor: 'Jan Terlouw', isbn: '9789046805817',
+    name: 'Sanne Terlouw', slug: 'sanne-terlouw',
+    source: 'https://rozet.nl/catalogus/752937/',
+  },
+  {
+    primaryAuthor: 'Jan Terlouw', isbn: '9789046809679',
+    name: 'Sanne Terlouw', slug: 'sanne-terlouw',
+    source: 'https://metadata.isbn.nl/75767/hellehonden.html',
+  },
+  {
+    primaryAuthor: 'Jan Terlouw', isbn: '9789046805626',
+    name: 'Sanne Terlouw', slug: 'sanne-terlouw',
+    source: 'https://rozet.nl/catalogus/743480/',
+  },
+  {
+    primaryAuthor: 'Christien Brinkgreve', isbn: '9789462983861',
+    name: 'Sanne Bloemink', slug: 'sanne-bloemink',
+    source: 'https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html',
+  },
+  {
+    primaryAuthor: 'Christien Brinkgreve', isbn: '9789462983861',
+    name: 'Eric Koenen', slug: 'eric-koenen',
+    source: 'https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html',
+  },
+  {
+    primaryAuthor: 'Richard H. Thaler', isbn: '9780143137009',
+    name: 'Cass R. Sunstein', slug: 'cass-r-sunstein',
+    source: 'https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein/',
+  },
+  {
+    primaryAuthor: 'Neal Stephenson', isbn: '9780008132569',
+    name: 'Nicole Galland', slug: 'nicole-galland',
+    source: 'https://www.boroughpress.co.uk/products/the-rise-and-fall-of-dodo-the-rise-and-fall-of-dodo-book-1-neal-stephensonnicole-galland-9780008132569/',
+  },
+  {
+    primaryAuthor: 'David Eddings', isbn: '9780345403957',
+    name: 'Leigh Eddings', slug: 'leigh-eddings',
+    source: 'https://www.penguinrandomhouse.com/books/44928/belgarath-the-sorcerer-by-david-eddings-leigh-eddings/',
+  },
+  {
+    primaryAuthor: 'Gene Kim', isbn: '9781942788294',
+    name: 'Kevin Behr', slug: 'kevin-behr',
+    source: 'https://itrevolution.com/product/the-phoenix-project/',
+  },
+  {
+    primaryAuthor: 'Gene Kim', isbn: '9781942788294',
+    name: 'George Spafford', slug: 'george-spafford',
+    source: 'https://itrevolution.com/product/the-phoenix-project/',
+  },
+  {
+    primaryAuthor: 'P. C. Cast', isbn: '9789022558959',
+    name: 'Kristin Cast', slug: 'kristin-cast',
+    source: 'https://us.macmillan.com/books/9781427295125/marked/',
+  },
+  {
+    primaryAuthor: 'Raymond E. Feist', isbn: '9789029057455',
+    name: 'Janny Wurts', slug: 'janny-wurts',
+    source: 'https://www.paravia.com/JannyWurts/books/empire-01-daughter.php',
+  },
+  {
+    primaryAuthor: 'William Gibson', isbn: '9780553294613',
+    name: 'Bruce Sterling', slug: 'bruce-sterling',
+    source: 'https://www.hachette.co.uk/titles/william-gibson/the-difference-engine/9780575099401/',
+  },
+  {
+    primaryAuthor: 'John Green', isbn: '9780141346113',
+    name: 'David Levithan', slug: 'david-levithan',
+    source: 'https://www.penguin.co.uk/books/188466/will-grayson-will-grayson-by-john-green-and-david-levithan/9780141346113',
+  },
   {
     primaryAuthor: 'Ronald Giphart', isbn: '9781472139702',
     name: 'Mark van Vugt', slug: 'mark-van-vugt',

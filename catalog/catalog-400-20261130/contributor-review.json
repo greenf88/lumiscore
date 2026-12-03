@@ -1,0 +1,1841 @@
+{
+  "at": "2026-12-01T16:52:31.307Z",
+  "scope": "25 source-role dossiers only; no runtime binding, no author inserts, no release acceptance. Existing central coauthor facility must be reused.",
+  "books": [
+    {
+      "candidateId": "ol:OL5805254W",
+      "isbn13": "9789022558959",
+      "locale": "nl",
+      "title": "Verkozen",
+      "fingerprint": "2807154111a03889d891432cb2b7eca589de9f5327d4e0e6da2ca4c8bafea412",
+      "authors": [
+        {
+          "name": "P. C. Cast",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL7213954A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 5747,
+              "name": "P. C. Cast",
+              "source": "OL7213954A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Kristin Cast",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL4135199A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [
+        {
+          "name": "Henny van Gulik",
+          "role": "translator",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://us.macmillan.com/books/9781427295125/marked/",
+        "https://www.nl.fnac.be/a8380702/Het-Huis-Van-De-Nacht-Deel-1-Verkozen-P-C-Cast",
+        "http://data.bibliotheken.nl/id/nbt/p32933123X"
+      ],
+      "reviewNotes": [
+        "Two novelist authorities P.C.Cast/KristinCast must bind separately in existing model; translator excluded.",
+        "Marked/Verkozen is HouseOfNight1, not existing Hunted10358 or Untamed10359. P.C.Cast and KristinCast both authors; HennyvanGulik translates. Publisher audio page is narrative evidence only, not the selected print edition."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "currentDossierFingerprint": "fee23e9da9294efa4781da48170b739b2aca49808e23c40b6ad314b87668c56a",
+      "preparedBinding": {
+        "primaryAuthor": "P. C. Cast",
+        "coauthor": "Kristin Cast",
+        "isbn13": "9789022558959",
+        "centralRegistry": "lib/catalog/reviewed-coauthors.ts",
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localTests": {
+          "before": "4 failing new tests",
+          "after": "24/24 directed checks passed",
+          "evidence": "outputs/catalog-400-20261130/coauthors-after-050.log"
+        },
+        "hostedTested": false,
+        "importApproved": false,
+        "primary": {
+          "name": "P. C. Cast",
+          "providerAuthority": "/authors/OL7213954A"
+        },
+        "coauthors": [
+          {
+            "name": "Kristin Cast",
+            "slug": "kristin-cast",
+            "source": "https://us.macmillan.com/books/9781427295125/marked/"
+          }
+        ],
+        "byline": "P. C. Cast en Kristin Cast",
+        "sourceReceipt": null,
+        "sourceEvidence": [
+          "https://us.macmillan.com/books/9781427295125/marked/",
+          "https://www.nl.fnac.be/a8380702/Het-Huis-Van-De-Nacht-Deel-1-Verkozen-P-C-Cast",
+          "http://data.bibliotheken.nl/id/nbt/p32933123X"
+        ],
+        "localProjectionTested": true
+      }
+    },
+    {
+      "candidateId": "ol:OL6030812W",
+      "isbn13": "9789043002172",
+      "locale": "nl",
+      "title": "Design Patterns",
+      "fingerprint": "b472abb29341cb720a3e8c3446f11633c72b46cda99326130988c91f69440ef2",
+      "authors": [
+        {
+          "name": "Erich Gamma",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL1515521A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Richard Helm",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL1289741A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Ralph Johnson",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL2670757A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "John Vlissides",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL225901A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [
+        {
+          "name": "Wim Zefat",
+          "role": "translator",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610",
+        "https://www.fr.fnac.be/a8500759/Gamma-Design-Patterns-de-Nederlandse-editie",
+        "http://data.bibliotheken.nl/id/nbt/p197494617"
+      ],
+      "reviewNotes": [
+        "Bind Gamma,Helm,Johnson,Vlissides separately; no translator organization author.",
+        "Technical nonfiction23patterns. Allfour authors verified by publisher; translationorganization Ottenhof and WimZefat are not Work authors. No existing author corpus. NL language verified by KB despite wrongbooksellerEnglish label. Binding conflicting.",
+        "Paperback/hardcover conflict across exactISBN sources; verify actualprinting before import.",
+        "Two Ralph Johnson provider authorities remain an explicit authority ambiguity; never create both as different contributors."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Erich Gamma",
+        "reason": "Four publisher-confirmed authors. Only Gamma has a database FK; additional named Person credits use existing exact-ISBN registry. No choice or duplicate insertion of ambiguous Ralph Johnson provider authorities.",
+        "byline": "Erich Gamma, Richard Helm, Ralph Johnson en John Vlissides",
+        "otherRoleVisibleInSynopsis": null,
+        "evidence": [
+          "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610",
+          "https://www.fr.fnac.be/a8500759/Gamma-Design-Patterns-de-Nederlandse-editie",
+          "http://data.bibliotheken.nl/id/nbt/p197494617"
+        ],
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "7193b73942ecfe69ddde88bd67bdb108f0a7a9129c5318b82b073fed27466430"
+    },
+    {
+      "candidateId": "ol:OL554742W",
+      "isbn13": "9789029057455",
+      "locale": "nl",
+      "title": "Dochter van het Keizerrijk",
+      "fingerprint": "c655a67ab46ca7f21291e957c013f657e711b6311c7bc73fb0f2e09b51f1a0ad",
+      "authors": [
+        {
+          "name": "Raymond E. Feist",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL40784A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 1549,
+              "name": "Raymond E. Feist",
+              "source": "OL40784A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Janny Wurts",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL24470A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [
+        {
+          "name": "Richard Heufkens",
+          "role": "translator",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.crydee.com/raymond-feist/book-synopsis/daughter-of-the-empire",
+        "https://www.abebooks.com/9789029057455/Dochter-het-Keizerrijk-Keizerrijk-trilogie-Feist-9029057459/plp"
+      ],
+      "reviewNotes": [
+        "Feist and JannyWurts separate novelist bindings, RichardHeufkens translation credit only.",
+        "MaraAcoma/Empire1 distinct from existingServant10364/Mistress10357. Feist ANDJannyWurts authors; RichardHeufkens translator, not thirdauthor despite retailer display."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "currentDossierFingerprint": "c1817791ecec975674e8dad87158c8a30e5e42a42f12b6d4b0d53403dda93228",
+      "preparedBinding": {
+        "primaryAuthor": "Raymond E. Feist",
+        "coauthor": "Janny Wurts",
+        "isbn13": "9789029057455",
+        "centralRegistry": "lib/catalog/reviewed-coauthors.ts",
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localTests": {
+          "before": "4 failing new tests",
+          "after": "24/24 directed checks passed",
+          "evidence": "outputs/catalog-400-20261130/coauthors-after-050.log"
+        },
+        "hostedTested": false,
+        "importApproved": false,
+        "primary": {
+          "name": "Raymond E. Feist",
+          "providerAuthority": "/authors/OL40784A"
+        },
+        "coauthors": [
+          {
+            "name": "Janny Wurts",
+            "slug": "janny-wurts",
+            "source": "https://www.paravia.com/JannyWurts/books/empire-01-daughter.php"
+          }
+        ],
+        "byline": "Raymond E. Feist en Janny Wurts",
+        "sourceReceipt": null,
+        "sourceEvidence": [
+          "https://www.crydee.com/raymond-feist/book-synopsis/daughter-of-the-empire",
+          "https://www.abebooks.com/9789029057455/Dochter-het-Keizerrijk-Keizerrijk-trilogie-Feist-9029057459/plp"
+        ],
+        "localProjectionTested": true
+      }
+    },
+    {
+      "candidateId": "ol:OL28165939W",
+      "isbn13": "9789046805817",
+      "locale": "nl",
+      "title": "De charmeur",
+      "fingerprint": "db194ac6f6d945b3350b6daba474f1ab0219aee50c3f32b8dc97b9ae7a4922ce",
+      "authors": [
+        {
+          "name": "Jan Terlouw",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL636019A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 670,
+              "name": "Jan Terlouw",
+              "source": "OL636019A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Sanne Terlouw",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL5152952A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.uitgeverijdekring.nl/sanne-terlouw",
+        "https://www.martsmeets.nl/node/695",
+        "https://rozet.nl/catalogus/752937/"
+      ],
+      "reviewNotes": [
+        "JanTerlouw andSanneTerlouw separate novelistbindings required.",
+        "Job/Leonie/Brandenburg Reders1, distinct from existingTerlouw nineWorks including Venijn10291 andVuurtoren10290; bothJan/Sanne novelists, no combinedauthorrecord."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primary": {
+          "name": "Jan Terlouw",
+          "providerAuthority": "/authors/OL636019A"
+        },
+        "coauthors": [
+          {
+            "name": "Sanne Terlouw",
+            "slug": "sanne-terlouw",
+            "source": "https://rozet.nl/catalogus/752937/"
+          }
+        ],
+        "byline": "Jan Terlouw en Sanne Terlouw",
+        "sourceReceipt": {
+          "name": "charmeur",
+          "url": "https://rozet.nl/catalogus/752937/",
+          "finalUrl": "https://rozet.nl/catalogus/752937/",
+          "at": "2026-12-01T20:46:19.370Z",
+          "status": 200,
+          "bytes": 178640,
+          "sha256": "2e0e113bea00c862b0bd911dc32ae52c3d8b2f2388bff4d99f479e349c97c913",
+          "file": "outputs/catalog-400-20261130/source-review-053/charmeur.html"
+        },
+        "sourceEvidence": [
+          "https://www.uitgeverijdekring.nl/sanne-terlouw",
+          "https://www.martsmeets.nl/node/695",
+          "https://rozet.nl/catalogus/752937/"
+        ],
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "39c99aaded1dc69a8d0c0639ee3e7fc27c5fa43fb189373c982bc7c4271de747"
+    },
+    {
+      "candidateId": "ol:OL36487661W",
+      "isbn13": "9789492538727",
+      "locale": "nl",
+      "title": "Taalkracht",
+      "fingerprint": "20c4854d2c29bbaa3e59cda53ecd0e1bfd359bad9155495767f02606b880e5e8",
+      "authors": [],
+      "otherContributors": [
+        {
+          "name": "Christien Brinkgreve",
+          "role": "editor",
+          "providerAuthorityCandidates": [
+            "OL732678A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 820,
+              "name": "Christien Brinkgreve",
+              "source": "OL732678A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Eric Koenen",
+          "role": "editor",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Sanne Bloemink",
+          "role": "editor",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://isvw.nl/product/taalkracht/",
+        "https://isvw.nl/wp-content/uploads/2020/04/INTRO.TAALKRACHT.pdf",
+        "https://biblio.ugent.be/publication/8691111",
+        "https://rozet.nl/catalogus/1991431/",
+        "https://metadata.isbn.nl/1299659/taalkracht.html"
+      ],
+      "reviewNotes": [
+        "Three creditededitors andindividualessaycontributors need existingmodelrolebinding; no fictitioussinglecombinedauthor.",
+        "Multi-author philosophicalessaycollection aboutlanguage acrosscare/education/culture, not a single-author novel. ThreeeditorsBloemink/Brinkgreve/Koenen; do not treatredactie as partofpersonalname or suppresscontributorroles.",
+        "The publisher identifies editors of a multi-author essay collection. Existing one-primary-author representation needs a separate role-preserving decision; do not make a combined Person."
+      ],
+      "implementation": "Preserve role-qualified visible credit using existing presentation; do not treat editors, illustrators, translators or original-idea contributors as ordinary novelists.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false
+    },
+    {
+      "candidateId": "ol:OL34902997W",
+      "isbn13": "9789046809679",
+      "locale": "nl",
+      "title": "Hellehonden",
+      "fingerprint": "2570f9570949729841b8645d5beff14cea3ea7ed6f5a3d946dcef7d9426c5a02",
+      "authors": [
+        {
+          "name": "Jan Terlouw",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL636019A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 670,
+              "name": "Jan Terlouw",
+              "source": "OL636019A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Sanne Terlouw",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL5152952A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://metadata.isbn.nl/75767/hellehonden.html",
+        "https://rozet.nl/catalogus/891855/",
+        "https://www.lannoo.com/nl-nl/literatuur-romans/hellehonden-9789046810446"
+      ],
+      "reviewNotes": [
+        "Two confirmed authors; prepare existing coauthor binding and exact ISBN author-search proof before acceptance.",
+        "Both authors and Reders & Reders6 confirmed. Existing coauthor presentation/search mechanism must be prepared and tested before import; never create a combined Person."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primary": {
+          "name": "Jan Terlouw",
+          "providerAuthority": "/authors/OL636019A"
+        },
+        "coauthors": [
+          {
+            "name": "Sanne Terlouw",
+            "slug": "sanne-terlouw",
+            "source": "https://metadata.isbn.nl/75767/hellehonden.html"
+          }
+        ],
+        "byline": "Jan Terlouw en Sanne Terlouw",
+        "sourceReceipt": {
+          "name": "hellehonden",
+          "url": "https://metadata.isbn.nl/75767/hellehonden.html",
+          "finalUrl": "https://metadata.isbn.nl/75767/hellehonden.html",
+          "at": "2026-12-01T20:46:19.423Z",
+          "status": 200,
+          "bytes": 89240,
+          "sha256": "4e812dc1ea248ee8b2bfbe42b9075bfe339622b61856f99744dde9a16c35c1ae",
+          "file": "outputs/catalog-400-20261130/source-review-053/hellehonden.html"
+        },
+        "sourceEvidence": [
+          "https://metadata.isbn.nl/75767/hellehonden.html",
+          "https://rozet.nl/catalogus/891855/",
+          "https://www.lannoo.com/nl-nl/literatuur-romans/hellehonden-9789046810446"
+        ],
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "0b9d1c5782b643b6e4e97a2efb01e44cad9cc9ea3b08b4dca79ae6000f9ff55e"
+    },
+    {
+      "candidateId": "ol:OL34818291W",
+      "isbn13": "9789054665151",
+      "locale": "nl",
+      "title": "Insjallah, mevrouw",
+      "fingerprint": "8ab4ab2cfb6b7895e00de84918ff18c37495252f4b478cdb08d556e8d507a1bf",
+      "authors": [
+        {
+          "name": "Annemie Struyf",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL6618585A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 3048,
+              "name": "Annemie Struyf",
+              "source": "OL6618585A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [
+        {
+          "name": "Lieve Blancquaert",
+          "role": "photographer",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://annemiestruyf.be/boeken/",
+        "https://fondspascaldecroos.org/nl/insjallah-mevrouw",
+        "https://www.deslegte.com/amsterdam/insjallah-mevrouw-109463/"
+      ],
+      "reviewNotes": [
+        "Preserve Lieve Blancquaert photographer credit; do not silently flatten or omit contributor role.",
+        "Annemie Struyf writes; Lieve Blancquaert photographs. Exact2004Globeedition, month differs publication/presentation; year only. Visual contributor attribution remains reviewable.",
+        "Photographer already explicitly named in the proposed visible synopsis; do not relabel as novelist."
+      ],
+      "implementation": "Preserve role-qualified visible credit using existing presentation; do not treat editors, illustrators, translators or original-idea contributors as ordinary novelists.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Annemie Struyf",
+        "otherRoleVisibleInSynopsis": "fotografe Lieve Blancquaert",
+        "reason": "Author and photographer are already differentiated in the source-reviewed visible synopsis. Preserve Blancquaert as photographer, not a fictional second novelist.",
+        "source": "https://annemiestruyf.be/boeken/",
+        "localRoleReviewAccepted": true,
+        "hostedTested": false,
+        "importApproved": false
+      }
+    },
+    {
+      "candidateId": "ol:OL41064408W",
+      "isbn13": "9789024418596",
+      "locale": "nl",
+      "title": "De winst van verschil",
+      "fingerprint": "88208e78a7dbb62bccbe47cc1aad490e7bd8d82ee50a40dbbfc2a3fe7ed693cb",
+      "authors": [
+        {
+          "name": "Eric Koenen",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Christien Brinkgreve",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL732678A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 820,
+              "name": "Christien Brinkgreve",
+              "source": "OL732678A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.boom.nl/management/leiderschap/100-6102_De-winst-van-verschil",
+        "http://data.bibliotheken.nl/id/nbt/p326689354"
+      ],
+      "reviewNotes": [
+        "Eric Koenen and Christien Brinkgreve both require correct existing coauthor display/search; no combined artificial Person.",
+        "Publisher names BOTH authors and paperback, unlike frozenprovideroneauthor/hardcover. Existing coauthor/search facility required; physical printing conflict remains flagged.",
+        "Publisher currently labels paperback; historic selected cover/printing listed hardcover by other records. Verify physical binding before import."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false
+    },
+    {
+      "candidateId": "ol:OL28909339W",
+      "isbn13": "9789462983861",
+      "locale": "nl",
+      "title": "Weten vraagt meer dan meten",
+      "fingerprint": "a99dda37ff45b2a61c9240a8b397d8f725714c91bfb7ef7cf47d186905e25bad",
+      "authors": [
+        {
+          "name": "Christien Brinkgreve",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL732678A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 820,
+              "name": "Christien Brinkgreve",
+              "source": "OL732678A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Sanne Bloemink",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Eric Koenen",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html",
+        "https://www.bibliotheek.nl/catalogus/titel.408527412.html/weten-vraagt-meer-dan-meten/"
+      ],
+      "reviewNotes": [
+        "Three separate author identities require existing display/search binding; never create a combined Person.",
+        "Three authors independently confirmed by national library; interview subjects are not automatically coauthors."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primary": {
+          "name": "Christien Brinkgreve",
+          "providerAuthority": "/authors/OL732678A"
+        },
+        "coauthors": [
+          {
+            "name": "Sanne Bloemink",
+            "slug": "sanne-bloemink",
+            "source": "https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html"
+          },
+          {
+            "name": "Eric Koenen",
+            "slug": "eric-koenen",
+            "source": "https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html"
+          }
+        ],
+        "byline": "Christien Brinkgreve, Sanne Bloemink en Eric Koenen",
+        "sourceReceipt": {
+          "name": "weten-meten",
+          "url": "https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html",
+          "finalUrl": "https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html",
+          "at": "2026-12-01T20:46:21.472Z",
+          "status": 200,
+          "bytes": 100751,
+          "sha256": "aed0f99a942e2cb0672af5c9f0bc820db484d86db862ebadb36a49c0fab94456",
+          "file": "outputs/catalog-400-20261130/source-review-053/weten-meten.html"
+        },
+        "sourceEvidence": [
+          "https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html",
+          "https://www.bibliotheek.nl/catalogus/titel.408527412.html/weten-vraagt-meer-dan-meten/"
+        ],
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "5f7d5a5342b62ea77e0ae4309a4182bca77d6472ec9598f3367ec02e0c3cc91e"
+    },
+    {
+      "candidateId": "ol:OL34867824W",
+      "isbn13": "9789046805626",
+      "locale": "nl",
+      "title": "De blauwe tweeling",
+      "fingerprint": "7c87e005fd3a2b9ec0bf2ef656596b30e23022f00357e7ab50924491a2534fc6",
+      "authors": [
+        {
+          "name": "Jan Terlouw",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL636019A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 670,
+              "name": "Jan Terlouw",
+              "source": "OL636019A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Sanne Terlouw",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL5152952A"
+          ],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://rozet.nl/catalogus/743480/",
+        "https://data.bibliotheken.nl/id/nbt/p318213990"
+      ],
+      "reviewNotes": [
+        "Jan Terlouw and Sanne Terlouw require separate reviewed bindings.",
+        "Two separateauthors. FourthRedersReders verified library; no fabricated additionalseries."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primary": {
+          "name": "Jan Terlouw",
+          "providerAuthority": "/authors/OL636019A"
+        },
+        "coauthors": [
+          {
+            "name": "Sanne Terlouw",
+            "slug": "sanne-terlouw",
+            "source": "https://rozet.nl/catalogus/743480/"
+          }
+        ],
+        "byline": "Jan Terlouw en Sanne Terlouw",
+        "sourceReceipt": {
+          "name": "blauwe-tweeling",
+          "url": "https://rozet.nl/catalogus/743480/",
+          "finalUrl": "https://rozet.nl/catalogus/743480/",
+          "at": "2026-12-01T20:46:21.470Z",
+          "status": 200,
+          "bytes": 178171,
+          "sha256": "9102d90c0ed27d754904ddce642be2e191f56e27f641e1ca60294494e70582f0",
+          "file": "outputs/catalog-400-20261130/source-review-053/blauwe-tweeling.html"
+        },
+        "sourceEvidence": [
+          "https://rozet.nl/catalogus/743480/",
+          "https://data.bibliotheken.nl/id/nbt/p318213990"
+        ],
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "0f00f6182473818170f9080b93e229d3cabbb8f2b1efe54a6e9c2fc1ea476be7"
+    },
+    {
+      "candidateId": "ol:OL9334371W",
+      "isbn13": "9780385340991",
+      "locale": "en",
+      "title": "The Guernsey Literary and Potato Peel Pie Society",
+      "fingerprint": "9c587caeebb092fd683b09f83dd3a6b1ba9613d6c18aad150f5dfde815d387b6",
+      "authors": [
+        {
+          "name": "Mary Ann Shaffer",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Annie Barrows",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL1429574A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 5318,
+              "name": "Annie Barrows",
+              "source": "OL1429574A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/164594/the-guernsey-literary-and-potato-peel-pie-society-by-mary-ann-shaffer-and-annie-barrows/",
+        "https://catalog.freelibrary.org/Record/1643940"
+      ],
+      "reviewNotes": [
+        "PublishercreditsBOTHMaryAnnShafferandAnnieBarrows. ProviderhasonlyAnnie. Bothauthoritiesandjointcreditmustbereconciled; no single-authorimport.",
+        "CurrentpublisherdefaultpaperbackISBN9780385341004 differsfromselectedhardcover9780385340991; Worknarrativeonlyuntilspecificformatverified. Lettersarefictional,notarchivalprimarydocuments.",
+        "Provider only resolves Annie Barrows. Mary Ann Shaffer requires a separately verified primary authority; no automatic reuse of Barrows as sole author."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Mary Ann Shaffer",
+        "reason": "Separate verified Shaffer primary authority and Annie Barrows coauthor; provider initially returned only Barrows.",
+        "byline": "Mary Ann Shaffer and Annie Barrows",
+        "otherRoleVisibleInSynopsis": null,
+        "evidence": [
+          "https://www.penguinrandomhouse.com/books/164594/the-guernsey-literary-and-potato-peel-pie-society-by-mary-ann-shaffer-and-annie-barrows/",
+          "https://catalog.freelibrary.org/Record/1643940"
+        ],
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "e90b008966fdb24b47ee65258da5f54f2bf55b0a1852052527dc169f9e083e9d"
+    },
+    {
+      "candidateId": "ol:OL16341254W",
+      "isbn13": "9781406361803",
+      "locale": "en",
+      "title": "A Monster Calls",
+      "fingerprint": "82008e5da8d300713180b1421ee66990da3432d8aeacd80b22be2237db2907c8",
+      "authors": [
+        {
+          "name": "Patrick Ness",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL1538986A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 181,
+              "name": "Patrick Ness",
+              "source": "OL1538986A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [
+        {
+          "name": "Siobhan Dowd",
+          "role": "original_idea",
+          "providerAuthorityCandidates": [
+            "OL2678472A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 5231,
+              "name": "Siobhan Dowd",
+              "source": "OL2678472A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.walker.co.uk/9781406361803/a-monster-calls/",
+        "https://d3kr0g7umcubly.cloudfront.net/walker-books-uk/pdfs/discussion-guide/9781406361803-dguide-1.pdf",
+        "https://secure.combinedbook.com/a-monster-calls_171722_784.html"
+      ],
+      "reviewNotes": [
+        "Patrick Ness wrote the novel from Siobhan Dowd original idea. Preserve that distinct credit in the existing model; JimKayillustrator is not novelist and not proven part of selected non-illustratededition.",
+        "ExactWalkerISBN9781406361803 paperback7May2015. Publisher2018backlist distinguishes non-illustrated240p edition from JimKay illustratedISBN9781406339345 and movieISBN9781406376524; no automatic illustration/movie binding.",
+        "Exact Walker page credits both names in its byline and explains Dowd supplied the original idea. Preserve that distinction and visible credit; do not silently make this a sole-credit book. Jim Kay illustration belongs to a different edition."
+      ],
+      "implementation": "Preserve role-qualified visible credit using existing presentation; do not treat editors, illustrators, translators or original-idea contributors as ordinary novelists.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Patrick Ness",
+        "otherRoleVisibleInSynopsis": "Patrick Ness develops Siobhan Dowd's original idea",
+        "reason": "Ness writes the novel; Dowd supplied its original idea. That credit is already visible. The exact selected non-illustrated edition must not inherit Jim Kay illustration credits from another ISBN.",
+        "source": "https://www.walker.co.uk/9781406361803/a-monster-calls/",
+        "localRoleReviewAccepted": true,
+        "hostedTested": false,
+        "importApproved": false
+      }
+    },
+    {
+      "candidateId": "ol:OL17877260W",
+      "isbn13": "9781473637467",
+      "locale": "en",
+      "title": "Factfulness",
+      "fingerprint": "135fa81fae090310dc9a7b3a10262625c6a68669a8243435359520aa562dfeb2",
+      "authors": [
+        {
+          "name": "Hans Rosling",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Ola Rosling",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Anna Rosling Rönnlund",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.hachette.com.au/download/publicity/HachettePubCat_April2018.pdf",
+        "https://us.macmillan.com/books/9781250107817/factfulness/"
+      ],
+      "reviewNotes": [
+        "All THREE contributors credited as authors bypublisher/Gapminder. Currentcandidate unresolvedauthors; existingauthoritiesandjointauthorship needreview. Noautomaticnewpersonfrommissingcache.",
+        "UKhardbackISBNinHachetteApr2018catalog; USMacmillanISBNdifferent supportsWorknarrativeonly. Statistical/historicalargument isauthors'presentation,notaguaranteeorcurrentdatavalidity.",
+        "All three confirmed by publisher; provider authority array is empty. Do not invent IDs or collapse the names."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Hans Rosling",
+        "reason": "Publisher confirms Hans Rosling with Ola Rosling and Anna Rosling Rönnlund. Preserve selected Sceptre ISBN; US publisher page is contributor evidence, not edition substitution.",
+        "byline": "Hans Rosling, Ola Rosling and Anna Rosling Rönnlund",
+        "otherRoleVisibleInSynopsis": null,
+        "evidence": [
+          "https://www.hachette.com.au/download/publicity/HachettePubCat_April2018.pdf",
+          "https://us.macmillan.com/books/9781250107817/factfulness/"
+        ],
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "73e29f06df7bde6345bfeb5c08394981321c034dd2a265eae34e7e0fda0d2052"
+    },
+    {
+      "candidateId": "ol:OL3913006W",
+      "isbn13": "9780140067477",
+      "locale": "en",
+      "title": "The Tao of Pooh",
+      "fingerprint": "ff7f83599b6b20d389a85f546b512fc297b8c94d006f5a43100165ccc5115ff0",
+      "authors": [
+        {
+          "name": "Benjamin Hoff",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [
+        {
+          "name": "Ernest H. Shepard",
+          "role": "illustrator",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "A. A. Milne",
+          "role": "character_creator",
+          "providerAuthorityCandidates": [
+            "OL29881A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 301,
+              "name": "A. A. Milne",
+              "source": "OL29881A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [
+        "OL29881A"
+      ],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.simonandschuster.com/books/The-Tao-of-Pooh/Benjamin-Hoff/9781668259665",
+        "https://books.google.com/books/about/The_Tao_of_Pooh.html?id=lpeeDgAAQBAJ",
+        "https://obnb.uk/p10130871-the-tao-of-pooh",
+        "https://lx2.loc.gov/sru/lcdb?version=1.1&operation=searchRetrieve&query=bath.isbn%3D%229780679764861%22+or+bath.isbn%3D%229780345376596%22+or+bath.isbn%3D%229780525244585%22+or+bath.isbn%3D%229780140067477%22+or+bath.isbn%3D%229780552131056%22+or+bath.isbn%3D%229780552166614%22+or+bath.isbn%3D%229781856953870%22+or+bath.isbn%3D%229780553299496%22+or+bath.isbn%3D%229780345315717%22+or+bath.isbn%3D%229780385184007%22&maximumRecords=50&recordSchema=marcxml"
+      ],
+      "reviewNotes": [
+        "ProviderWorkincorrectlyattributesbooktoA.A.Milne. BenjaminHoff author, E.H.Shepardillustrator, Milnecreatedcharacters. ReconcileexistingHoffWork/authority beforeanyimport. Explicitidentityhold.",
+        "Currentpublisher2026ebook isWorkcontentonly,notselectedoldPenguinpaperback. OldISBNindependentbibliographyconfirmed; date/bindingprintingpending. NeverimportcurrentebookISBNorquoteextensiveMilnetext.",
+        "LC exact selected ISBN names Hoff and illustrator Shepard. Provider incorrectly assigns Milne. Milne authority must never become the primary Work author."
+      ],
+      "implementation": "Preserve role-qualified visible credit using existing presentation; do not treat editors, illustrators, translators or original-idea contributors as ordinary novelists.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Benjamin Hoff",
+        "reason": "Publisher and exact LC edition credit Benjamin Hoff. Milne created the characters but did not author this separate Work; exclude that wrong provider authority. Shepard remains an illustrator, not a second novelist.",
+        "byline": "Benjamin Hoff",
+        "otherRoleVisibleInSynopsis": null,
+        "evidence": [
+          "https://www.simonandschuster.com/books/The-Tao-of-Pooh/Benjamin-Hoff/9781668259665",
+          "https://books.google.com/books/about/The_Tao_of_Pooh.html?id=lpeeDgAAQBAJ",
+          "https://obnb.uk/p10130871-the-tao-of-pooh",
+          "https://lx2.loc.gov/sru/lcdb?version=1.1&operation=searchRetrieve&query=bath.isbn%3D%229780679764861%22+or+bath.isbn%3D%229780345376596%22+or+bath.isbn%3D%229780525244585%22+or+bath.isbn%3D%229780140067477%22+or+bath.isbn%3D%229780552131056%22+or+bath.isbn%3D%229780552166614%22+or+bath.isbn%3D%229781856953870%22+or+bath.isbn%3D%229780553299496%22+or+bath.isbn%3D%229780345315717%22+or+bath.isbn%3D%229780385184007%22&maximumRecords=50&recordSchema=marcxml"
+        ],
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "ff7f83599b6b20d389a85f546b512fc297b8c94d006f5a43100165ccc5115ff0"
+    },
+    {
+      "candidateId": "ol:OL17366804W",
+      "isbn13": "9781594206276",
+      "locale": "en",
+      "title": "Modern Romance",
+      "fingerprint": "fc52193961e9958b6bf087873f119c41d0ca49840c8b10462b1041af758c2661",
+      "authors": [
+        {
+          "name": "Aziz Ansari",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Eric Klinenberg",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL2816363A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 3782,
+              "name": "Eric Klinenberg",
+              "source": "OL2816363A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/317123/modern-romance-by-aziz-ansari-with-eric-klinenberg/",
+        "https://legacy.winnipeg.ca/finance/findata/matmgt/documents/2015/811-2015/811-2015_Bid_Opportunity_Appendix_1_MARC_Record_Samples.pdf",
+        "https://lx2.loc.gov/sru/lcdb?version=1.1&operation=searchRetrieve&query=bath.isbn%3D%229781410491176%22+or+bath.isbn%3D%229781400065677%22+or+bath.isbn%3D%229780451452733%22+or+bath.isbn%3D%229781568653068%22+or+bath.isbn%3D%229780090015306%22+or+bath.isbn%3D%229780451089977%22+or+bath.isbn%3D%229781594206276%22+or+bath.isbn%3D%229780345227508%22+or+bath.isbn%3D%229780345243447%22+or+bath.isbn%3D%229780345258069%22&maximumRecords=50&recordSchema=marcxml"
+      ],
+      "reviewNotes": [
+        "PublisherexplicitAzizAnsariANDcoauthorEricKlinenberg. ProvideronlyEric. Bothestablishedauthorities/creditsmustbereconciledbeforeimport.",
+        "OfficialcurrentpaperbackISBN9780143109259 supportsWorkonly. MunicipalMARCsampleidentifiesexactselected2015PenguinPresshardcoverISBN9781594206276. Noassumptionthatprovider16Juldateisrelease16June.",
+        "Provider only resolves Klinenberg; primary Ansari authority remains to resolve."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Aziz Ansari",
+        "reason": "Publisher and exact LC hardcover identify Aziz Ansari with Eric Klinenberg. Existing provider response omitted the primary author.",
+        "byline": "Aziz Ansari and Eric Klinenberg",
+        "otherRoleVisibleInSynopsis": null,
+        "evidence": [
+          "https://www.penguinrandomhouse.com/books/317123/modern-romance-by-aziz-ansari-with-eric-klinenberg/",
+          "https://legacy.winnipeg.ca/finance/findata/matmgt/documents/2015/811-2015/811-2015_Bid_Opportunity_Appendix_1_MARC_Record_Samples.pdf",
+          "https://lx2.loc.gov/sru/lcdb?version=1.1&operation=searchRetrieve&query=bath.isbn%3D%229781410491176%22+or+bath.isbn%3D%229781400065677%22+or+bath.isbn%3D%229780451452733%22+or+bath.isbn%3D%229781568653068%22+or+bath.isbn%3D%229780090015306%22+or+bath.isbn%3D%229780451089977%22+or+bath.isbn%3D%229781594206276%22+or+bath.isbn%3D%229780345227508%22+or+bath.isbn%3D%229780345243447%22+or+bath.isbn%3D%229780345258069%22&maximumRecords=50&recordSchema=marcxml"
+        ],
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "4392c0535840085573fd6dc91fff6026c1e1c0a3f9ad92487bb73c27f2f4e299"
+    },
+    {
+      "candidateId": "ol:OL11374780W",
+      "isbn13": "9780345403957",
+      "locale": "en",
+      "title": "Belgarath the Sorcerer",
+      "fingerprint": "2b66ef631aeb51d33a3d84f4597e65b54a985c942dc3feae211a128549672171",
+      "authors": [
+        {
+          "name": "David Eddings",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL230514A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 2256,
+              "name": "David Eddings",
+              "source": "OL230514A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Leigh Eddings",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/44928/belgarath-the-sorcerer-by-david-eddings-leigh-eddings/",
+        "https://ci.nii.ac.jp/ncid/BA42304388"
+      ],
+      "reviewNotes": [
+        "Official publisher and NII library confirm BOTH David and Leigh Eddings. Provider Work only identifies David. Resolve existing Leigh authority and existing joint-author storage before import; do not make a single-author record.",
+        "Publisher confirms exact Del Rey 1996 mass-market paperback and a prequel relationship to the Belgariad/Malloreon world. Publication order and story chronology differ; no inferred series number."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primary": {
+          "name": "David Eddings",
+          "providerAuthority": "/authors/OL230514A"
+        },
+        "coauthors": [
+          {
+            "name": "Leigh Eddings",
+            "slug": "leigh-eddings",
+            "source": "https://www.penguinrandomhouse.com/books/44928/belgarath-the-sorcerer-by-david-eddings-leigh-eddings/"
+          }
+        ],
+        "byline": "David Eddings and Leigh Eddings",
+        "sourceReceipt": {
+          "name": "belgarath",
+          "url": "https://www.penguinrandomhouse.com/books/44928/belgarath-the-sorcerer-by-david-eddings-leigh-eddings/",
+          "finalUrl": "https://www.penguinrandomhouse.com/books/44928/belgarath-the-sorcerer-by-david-eddings-leigh-eddings/",
+          "at": "2026-12-01T20:46:24.916Z",
+          "status": 200,
+          "bytes": 216980,
+          "sha256": "d962dd5130eeb59fbf7fc8270f94922209743ddf03640c71d520fdbd964b358b",
+          "file": "outputs/catalog-400-20261130/source-review-053/belgarath.html"
+        },
+        "sourceEvidence": [
+          "https://www.penguinrandomhouse.com/books/44928/belgarath-the-sorcerer-by-david-eddings-leigh-eddings/",
+          "https://ci.nii.ac.jp/ncid/BA42304388"
+        ],
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "60773c1d20c9a495b5cd8008ecc914e03c7e70d488726b9fa33bc344544ceada"
+    },
+    {
+      "candidateId": "ol:OL2950948W",
+      "isbn13": "9780679764861",
+      "locale": "en",
+      "title": "Pale Blue Dot",
+      "fingerprint": "ad5c1ce93bfc7d6d99ddf53172d1fa8d659295a82df4dec3f023776883417904",
+      "authors": [
+        {
+          "name": "Carl Sagan",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL450295A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 1170,
+              "name": "Carl Sagan",
+              "source": "OL450295A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [
+        "Ann Druyan"
+      ],
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/159735/pale-blue-dot-by-carl-sagan/",
+        "https://www.alibris.com/search/books/isbn/9780679764861"
+      ],
+      "reviewNotes": [
+        "Verify whether any AnnDruyan credit belongs to selected1990sprinting; do not copy currenteditionadditionalcredit.",
+        "Space-exploration nonfiction distinct from Contact2383,Cosmos2398,Demon2405,Billions6942,Broca8042. Currentedition AnnDruyan additional credit must not be copied as novelist/coauthor of selected1990sprinting.",
+        "Physicalcopies1994and1995 under sameISBN; exactprintingdate unknown.",
+        "Current edition additional credit is not evidence that the selected older printing contains that contribution. Keep printing-specific credit unresolved."
+      ],
+      "implementation": "Preserve role-qualified visible credit using existing presentation; do not treat editors, illustrators, translators or original-idea contributors as ordinary novelists.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false
+    },
+    {
+      "candidateId": "ol:OL27252W",
+      "isbn13": "9780553294613",
+      "locale": "en",
+      "title": "The Difference Engine",
+      "fingerprint": "396b2b279ce48bfae75c370d62f62d78381909ade516b7c5cb0edde1f890482b",
+      "authors": [
+        {
+          "name": "William Gibson",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL26283A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 15,
+              "name": "William Gibson",
+              "source": "OL26283A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Bruce Sterling",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL226057A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 5534,
+              "name": "Bruce Sterling",
+              "source": "OL226057A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [
+        "Cory Doctorow"
+      ],
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/59656/the-difference-engine-by-william-gibson-and-bruce-sterling/",
+        "https://www.campusbooks.com/books/9780553294613-the-difference-engine"
+      ],
+      "reviewNotes": [
+        "WilliamGibson andBruceSterling require separate authorbindings; noDoctorowintroductioncredit for1992.",
+        "Babbage1855/Sybil/Mallory/Oliphant novel jointly by Gibson/Sterling distinct from Neuromancer19,Peripheral2742,BurningChrome3377,Spook8121 and anthologyMirrorshades9782. No2011Doctorow introduction credit in1992edition.",
+        "Do not transfer a later-edition introduction to the selected 1992 printing."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "currentDossierFingerprint": "1f059753e59434880430f66a22c8ba434854ba397765ea9219bcd32ac4f2eca6",
+      "preparedBinding": {
+        "primaryAuthor": "William Gibson",
+        "coauthor": "Bruce Sterling",
+        "isbn13": "9780553294613",
+        "centralRegistry": "lib/catalog/reviewed-coauthors.ts",
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localTests": {
+          "before": "4 failing new tests",
+          "after": "24/24 directed checks passed",
+          "evidence": "outputs/catalog-400-20261130/coauthors-after-050.log"
+        },
+        "hostedTested": false,
+        "importApproved": false,
+        "primary": {
+          "name": "William Gibson",
+          "providerAuthority": "/authors/OL26283A"
+        },
+        "coauthors": [
+          {
+            "name": "Bruce Sterling",
+            "slug": "bruce-sterling",
+            "source": "https://www.hachette.co.uk/titles/william-gibson/the-difference-engine/9780575099401/"
+          }
+        ],
+        "byline": "William Gibson and Bruce Sterling",
+        "sourceReceipt": null,
+        "sourceEvidence": [
+          "https://www.penguinrandomhouse.com/books/59656/the-difference-engine-by-william-gibson-and-bruce-sterling/",
+          "https://www.campusbooks.com/books/9780553294613-the-difference-engine"
+        ],
+        "localProjectionTested": true
+      }
+    },
+    {
+      "candidateId": "ol:OL1986060W",
+      "isbn13": "9780743420372",
+      "locale": "en",
+      "title": "The Millionaire Next Door",
+      "fingerprint": "5c372170e4bb20609d3a2ce8955df3c7d6c1ce40061a9a74176027a140c98420",
+      "authors": [
+        {
+          "name": "Thomas J. Stanley",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL238956A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 2056,
+              "name": "Thomas J. Stanley",
+              "source": "OL238956A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "William D. Danko",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [
+        "Sarah Stanley Fallaw"
+      ],
+      "evidence": [
+        "https://www.simonandschuster.com/books/The-Millionaire-Next-Door/Thomas-J-Stanley/9781589795471"
+      ],
+      "reviewNotes": [
+        "Two originalauthors Stanley andDanko need separate authoritybindings. Do not copy anniversaryeditioncontributors.",
+        "Stanley ANDDanko research differs from StanleyMillionaireMind4030. Later2010foreword/2016SarahFallaw additions not automatically present in selectedPocket2000. Both originalauthors require separate authoritybindings.",
+        "Exact selected older ISBN format and printing still need independent corroboration.",
+        "Do not transfer anniversary-edition additions to the older selected ISBN."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Thomas J. Stanley",
+        "reason": "Two publisher-confirmed authors; existing primary authority preserved and Danko remains visible/searchable via exact ISBN. Edition/printing hold remains.",
+        "byline": "Thomas J. Stanley and William D. Danko",
+        "otherRoleVisibleInSynopsis": null,
+        "evidence": [
+          "https://www.simonandschuster.com/books/The-Millionaire-Next-Door/Thomas-J-Stanley/9781589795471"
+        ],
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "698892022d90ba7093d23b1e3cff1889f87d1271abd36c9f593caa62e6bdce67"
+    },
+    {
+      "candidateId": "ol:OL3936258W",
+      "isbn13": "9780143137009",
+      "locale": "en",
+      "title": "Nudge",
+      "fingerprint": "a5a8ba3ffe86dc6c51aa4181c2c0e0f16a382b510eaee962cb96f36591017fb3",
+      "authors": [
+        {
+          "name": "Richard H. Thaler",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL717241A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 2085,
+              "name": "Richard H. Thaler",
+              "source": "OL717241A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Cass R. Sunstein",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL234141A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 3696,
+              "name": "Cass R. Sunstein",
+              "source": "OL234141A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein/",
+        "https://lx2.loc.gov/sru/lcdb?version=1.1&operation=searchRetrieve&query=bath.isbn%3D%229780300122237%22+or+bath.isbn%3D%229780143115267%22+or+bath.isbn%3D%229780143137009%22+or+bath.isbn%3D%229781567230581%22+or+bath.isbn%3D%229780099429821%22+or+bath.isbn%3D%229780385074070%22+or+bath.isbn%3D%229781583415801%22+or+bath.isbn%3D%229781413000429%22+or+bath.isbn%3D%229781594561863%22+or+bath.isbn%3D%229780440952527%22&maximumRecords=50&recordSchema=marcxml"
+      ],
+      "reviewNotes": [
+        "Two confirmed authors; authoritative existing contributor relationship/import plan still needs review. Do not create a combined-name person.",
+        "Exact2021FinalEditionPB, revisedsameWork not newpublicationidentity. Bothauthorsmustuseexistingauthorrelationships. No promisesofmedical/financialoutcome."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primary": {
+          "name": "Richard H. Thaler",
+          "providerAuthority": "/authors/OL717241A"
+        },
+        "coauthors": [
+          {
+            "name": "Cass R. Sunstein",
+            "slug": "cass-r-sunstein",
+            "source": "https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein/"
+          }
+        ],
+        "byline": "Richard H. Thaler and Cass R. Sunstein",
+        "sourceReceipt": {
+          "name": "nudge",
+          "url": "https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein/",
+          "finalUrl": "https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein/",
+          "at": "2026-12-01T20:46:23.428Z",
+          "status": 200,
+          "bytes": 281337,
+          "sha256": "b064f9fd7b4455b8b18efe53cbadae38add840762b377658bc62ad537b7a26ed",
+          "file": "outputs/catalog-400-20261130/source-review-053/nudge.html"
+        },
+        "sourceEvidence": [
+          "https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein/",
+          "https://lx2.loc.gov/sru/lcdb?version=1.1&operation=searchRetrieve&query=bath.isbn%3D%229780300122237%22+or+bath.isbn%3D%229780143115267%22+or+bath.isbn%3D%229780143137009%22+or+bath.isbn%3D%229781567230581%22+or+bath.isbn%3D%229780099429821%22+or+bath.isbn%3D%229780385074070%22+or+bath.isbn%3D%229781583415801%22+or+bath.isbn%3D%229781413000429%22+or+bath.isbn%3D%229781594561863%22+or+bath.isbn%3D%229780440952527%22&maximumRecords=50&recordSchema=marcxml"
+        ],
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "30bb13fd473be624c8905e680bb81d10d85e58aa3fc9d750e599ba14ef56464a"
+    },
+    {
+      "candidateId": "ol:OL514628W",
+      "isbn13": "9780553347845",
+      "locale": "en",
+      "title": "What Do You Care What Other People Think?",
+      "fingerprint": "a4a0a565cedc2bcb4083604bf86ccf218090545cc436322ef13061a62576f8b5",
+      "authors": [
+        {
+          "name": "Richard P. Feynman",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL35793A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 544,
+              "name": "Richard Phillips Feynman",
+              "source": "OL35793A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [
+        {
+          "name": "Ralph Leighton",
+          "role": "compiler_collaborator",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.penguin.co.uk/books/56106/what-do-you-care-what-other-people-think-by-richard-p-feynman/9780141030883",
+        "https://books.google.je/books?id=NPdAAQAAIAAJ",
+        "https://www.abebooks.com/servlet/BookDetailsPL?bi=31708698834"
+      ],
+      "reviewNotes": [
+        "Ralph Leighton compilation/collaboration must be represented correctly using existing contributor facilities; not silently omitted.",
+        "Bantam1989edition separatelyverified. RalphLeightoncompiled/collaborated; rolebindingrequiresreview. Sourcepublisher2007edition supplies narrative, notselectededitiondate.",
+        "LC responsibility is as told to Ralph Leighton. Preserve the role, not a fictional second novelist."
+      ],
+      "implementation": "Preserve role-qualified visible credit using existing presentation; do not treat editors, illustrators, translators or original-idea contributors as ordinary novelists.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Richard Phillips Feynman",
+        "reason": "LC names Richard P. (Richard Phillips) Feynman, as told to Ralph Leighton. Use the existing full-name authority; keep Leighton’s collaborator/compiler role visible in the synopsis, not as an invented second author.",
+        "byline": "Richard Phillips Feynman",
+        "otherRoleVisibleInSynopsis": "These recollections were told to Ralph Leighton, whose contribution is distinct from Feynman’s authorship.",
+        "evidence": [
+          "https://www.penguin.co.uk/books/56106/what-do-you-care-what-other-people-think-by-richard-p-feynman/9780141030883",
+          "https://books.google.je/books?id=NPdAAQAAIAAJ",
+          "https://www.abebooks.com/servlet/BookDetailsPL?bi=31708698834"
+        ],
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "b76bddbca624f68ab4bb282b5446e1f0395d5d28bbea201e95e1ec3873f93627"
+    },
+    {
+      "candidateId": "ol:OL19330491W",
+      "isbn13": "9780008132569",
+      "locale": "en",
+      "title": "The Rise and Fall of D.O.D.O.",
+      "fingerprint": "edb3ca3a1e24cefe7c82fe228f24c6f5f32577819588e96a14931cb1e9b4ceb3",
+      "authors": [
+        {
+          "name": "Neal Stephenson",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL19430A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 16,
+              "name": "Neal Stephenson",
+              "source": "OL19430A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Nicole Galland",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.boroughpress.co.uk/products/the-rise-and-fall-of-dodo-the-rise-and-fall-of-dodo-book-1-neal-stephensonnicole-galland-9780008132569/"
+      ],
+      "reviewNotes": [
+        "All named authors require separate existing-author display/search binding; no combined artificial Person.",
+        "Exact Borough Press hardcover and both authors confirmed."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primary": {
+          "name": "Neal Stephenson",
+          "providerAuthority": "/authors/OL19430A"
+        },
+        "coauthors": [
+          {
+            "name": "Nicole Galland",
+            "slug": "nicole-galland",
+            "source": "https://www.boroughpress.co.uk/products/the-rise-and-fall-of-dodo-the-rise-and-fall-of-dodo-book-1-neal-stephensonnicole-galland-9780008132569/"
+          }
+        ],
+        "byline": "Neal Stephenson and Nicole Galland",
+        "sourceReceipt": {
+          "name": "dodo",
+          "url": "https://www.boroughpress.co.uk/products/the-rise-and-fall-of-dodo-the-rise-and-fall-of-dodo-book-1-neal-stephensonnicole-galland-9780008132569/",
+          "finalUrl": "https://www.boroughpress.co.uk/products/the-rise-and-fall-of-dodo-the-rise-and-fall-of-dodo-book-1-neal-stephensonnicole-galland-9780008132569/",
+          "at": "2026-12-01T20:46:23.430Z",
+          "status": 200,
+          "bytes": 206792,
+          "sha256": "d09fbdf89db12a4db49b6ec864daeddb22921e1623946869ff6bc0cb7a80b8c3",
+          "file": "outputs/catalog-400-20261130/source-review-053/dodo.html"
+        },
+        "sourceEvidence": [
+          "https://www.boroughpress.co.uk/products/the-rise-and-fall-of-dodo-the-rise-and-fall-of-dodo-book-1-neal-stephensonnicole-galland-9780008132569/"
+        ],
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "ad142bc9da232093830b2f9d4a5f22f4bcb291a4f5d421e794d782b63b176e92"
+    },
+    {
+      "candidateId": "ol:OL16806686W",
+      "isbn13": "9781942788294",
+      "locale": "en",
+      "title": "The Phoenix Project",
+      "fingerprint": "ea73b4be038519ae7217099550ca594aba460bb632e13c0bd5d2527d6ddaaea2",
+      "authors": [
+        {
+          "name": "Gene Kim",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL3030720A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 2551,
+              "name": "Gene Kim",
+              "source": "OL3030720A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "Kevin Behr",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        },
+        {
+          "name": "George Spafford",
+          "role": "author",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://itrevolution.com/product/the-phoenix-project/",
+        "https://www.vitalsource.com/products/the-phoenix-project-gene-kim-v9781942788300"
+      ],
+      "reviewNotes": [
+        "All named authors require separate existing-author display/search binding; no combined artificial Person.",
+        "Three-author business allegory; selected fifth-anniversary paperback is not current fourth edition."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primary": {
+          "name": "Gene Kim",
+          "providerAuthority": "/authors/OL3030720A"
+        },
+        "coauthors": [
+          {
+            "name": "Kevin Behr",
+            "slug": "kevin-behr",
+            "source": "https://itrevolution.com/product/the-phoenix-project/"
+          },
+          {
+            "name": "George Spafford",
+            "slug": "george-spafford",
+            "source": "https://itrevolution.com/product/the-phoenix-project/"
+          }
+        ],
+        "byline": "Gene Kim, Kevin Behr and George Spafford",
+        "sourceReceipt": {
+          "name": "phoenix",
+          "url": "https://itrevolution.com/product/the-phoenix-project/",
+          "finalUrl": "https://itrevolution.com/product/the-phoenix-project/",
+          "at": "2026-12-01T20:46:24.918Z",
+          "status": 200,
+          "bytes": 243648,
+          "sha256": "0c8292c66566154c26dc5a68b0eeb2d8d103c6733ea470e7f956fcbaade38859",
+          "file": "outputs/catalog-400-20261130/source-review-053/phoenix.html"
+        },
+        "sourceEvidence": [
+          "https://itrevolution.com/product/the-phoenix-project/",
+          "https://www.vitalsource.com/products/the-phoenix-project-gene-kim-v9781942788300"
+        ],
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "600946e5e88f262a6cbe69216dd7308ebd8fdf86a8263a30862ddf66548c4974"
+    },
+    {
+      "candidateId": "ol:OL11822691W",
+      "isbn13": "9780141346113",
+      "locale": "en",
+      "title": "Will Grayson, Will Grayson",
+      "fingerprint": "5193d8602051016a7c1cf57640ae3d883756671e8c4d4c599b9fcc4277d52adb",
+      "authors": [
+        {
+          "name": "John Green",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL5046634A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 57,
+              "name": "John Green",
+              "source": "OL5046634A"
+            }
+          ],
+          "authorityAccepted": false
+        },
+        {
+          "name": "David Levithan",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL1394624A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 1492,
+              "name": "David Levithan",
+              "source": "OL1394624A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.penguin.co.uk/books/188466/will-grayson-will-grayson-by-john-green-and-david-levithan/9780141346113",
+        "https://assets.penguinrandomhouse.com/book-resumes/Green_WillGraysonWill_20240711.pdf"
+      ],
+      "reviewNotes": [
+        "All named authors require separate existing-author display/search binding; no combined artificial Person.",
+        "Exact Penguin paperback; both authors, not audio narrators, retained."
+      ],
+      "implementation": "Extend the existing reviewed-coauthors registry only after authority/binding review; verify each named author in real search and Book/Person schema.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "currentDossierFingerprint": "9f32789843bdb691bba7d79e07eec753ecbd8270e1482714984120d8f6ca082b",
+      "preparedBinding": {
+        "primaryAuthor": "John Green",
+        "coauthor": "David Levithan",
+        "isbn13": "9780141346113",
+        "centralRegistry": "lib/catalog/reviewed-coauthors.ts",
+        "scope": "Use existing one-primary-author FK and exact-ISBN central reviewed-coauthors for visible/searchable credits and stable Person IDs. No combined author record; no new contributor schema or database authority IDs.",
+        "localTests": {
+          "before": "4 failing new tests",
+          "after": "24/24 directed checks passed",
+          "evidence": "outputs/catalog-400-20261130/coauthors-after-050.log"
+        },
+        "hostedTested": false,
+        "importApproved": false,
+        "primary": {
+          "name": "John Green",
+          "providerAuthority": "/authors/OL5046634A"
+        },
+        "coauthors": [
+          {
+            "name": "David Levithan",
+            "slug": "david-levithan",
+            "source": "https://www.penguin.co.uk/books/188466/will-grayson-will-grayson-by-john-green-and-david-levithan/9780141346113"
+          }
+        ],
+        "byline": "John Green and David Levithan",
+        "sourceReceipt": null,
+        "sourceEvidence": [
+          "https://www.penguin.co.uk/books/188466/will-grayson-will-grayson-by-john-green-and-david-levithan/9780141346113",
+          "https://assets.penguinrandomhouse.com/book-resumes/Green_WillGraysonWill_20240711.pdf"
+        ],
+        "localProjectionTested": true
+      }
+    },
+    {
+      "candidateId": "ol:OL159642W",
+      "isbn13": "9780425101070",
+      "locale": "en",
+      "title": "Red Storm Rising",
+      "fingerprint": "d25112d5ca7e09d2736fc2ac7fb7eca866c75b556dfa1f170cff163a30b3c423",
+      "authors": [
+        {
+          "name": "Tom Clancy",
+          "role": "author",
+          "providerAuthorityCandidates": [
+            "OL25277A"
+          ],
+          "currentPublicAuthorityCandidates": [
+            {
+              "id": 350,
+              "name": "Tom Clancy",
+              "source": "OL25277A"
+            }
+          ],
+          "authorityAccepted": false
+        }
+      ],
+      "otherContributors": [
+        {
+          "name": "Larry Bond",
+          "role": "collaborator",
+          "providerAuthorityCandidates": [],
+          "currentPublicAuthorityCandidates": [],
+          "authorityAccepted": false
+        }
+      ],
+      "excludeProviderAuthorities": [],
+      "unconfirmedEditionCredits": [],
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/290043/red-storm-rising-by-tom-clancy/9780425101070/",
+        "https://www.larry-bond.com/books.htm",
+        "https://books.google.com/books/about/Red_Storm_Rising.html?id=uUfbYl7DZmAC"
+      ],
+      "reviewNotes": [
+        "Tom Clancy and Larry Bond require separately reviewed author bindings.",
+        "LarryBond confirmscollaboration; preserve separateauthorship. ContemporarypublisherimprintchangedtoPutnam; selectedhistoricBerkleyprintingcorroboratedGooglecatalog.",
+        "Bond confirms collaboration but selected publisher credits Clancy. Preserve a role-qualified collaborator, not an unsupported identical title-page authorship claim."
+      ],
+      "implementation": "Preserve role-qualified visible credit using existing presentation; do not treat editors, illustrators, translators or original-idea contributors as ordinary novelists.",
+      "runtimeBindingAccepted": false,
+      "importApproved": false,
+      "hostedAccepted": false,
+      "preparedBinding": {
+        "primaryAuthor": "Tom Clancy",
+        "reason": "Exact publisher edition credits Clancy; Bond’s own bibliography confirms collaboration. Preserve a role-specific visible credit and the standalone status, not a Jack Ryan series binding.",
+        "byline": "Tom Clancy",
+        "otherRoleVisibleInSynopsis": "Tom Clancy wrote the novel in collaboration with Larry Bond.",
+        "evidence": [
+          "https://www.penguinrandomhouse.com/books/290043/red-storm-rising-by-tom-clancy/9780425101070/",
+          "https://www.larry-bond.com/books.htm",
+          "https://books.google.com/books/about/Red_Storm_Rising.html?id=uUfbYl7DZmAC"
+        ],
+        "localProjectionTested": true,
+        "hostedTested": false,
+        "importApproved": false
+      },
+      "currentDossierFingerprint": "a2569041c03b40fd35f43a8b7c024f17fe6f0265f6ddc7bfe4362634f3f548d6"
+    }
+  ]
+}

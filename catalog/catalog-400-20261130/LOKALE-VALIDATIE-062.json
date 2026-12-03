@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-02T18:04:39.737Z",
+  "scope": "Local review/test tooling; no application or hosted SQL changes",
+  "targeted": {
+    "tests": 617,
+    "passed": 617,
+    "failed": 0,
+    "log": "outputs/catalog-400-20261130/targeted-tests-062.log",
+    "sha256": "4734bae13ba3ace3eb89a405c3738bdc36c6fcd171d2d4ede3c9717b137d0431"
+  },
+  "broad": {
+    "tests": 4300,
+    "passed": 4274,
+    "failed": 4,
+    "skipped": 22,
+    "seconds": 664.414827,
+    "log": "outputs/catalog-400-20261130/unit-tests-061.log",
+    "sha256": "a303f19d8a808c7eb74bad16c34fad59db5d3bc270992604eaf625e9be0edcc1",
+    "testedReviewBase": "9e04ed2921be92369aaf7326a9cc1a2c3df86bcd",
+    "note": "Four failures caused solely by local CRLF checkout bytes in unchanged historical artifacts; not a new product regression."
+  },
+  "repair": {
+    "file": "outputs/catalog-400-20261130/local-byte-artifact-repair062.json",
+    "sha256": "4cd89ab92697d00ecf0e136273b7b7eac515595e1b64062a52e1d63542fed6a0",
+    "rerun": {
+      "tests": 4,
+      "passed": 4,
+      "log": "outputs/catalog-400-20261130/legacy-rerun-062.log",
+      "sha256": "d540ea735b5a760358fab1f191aff1224e95545b38875d4495f80683e37e5efa"
+    },
+    "noReleaseHashChanges": true,
+    "noHostedSqlExecution": true
+  },
+  "typecheck": {
+    "passed": true,
+    "log": "outputs/catalog-400-20261130/typecheck-061.log"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 12,
+    "log": "outputs/catalog-400-20261130/lint-061-final.log",
+    "sha256": "686df783fd13342fcda7dbea94d97e2478d3960c328ffcfb03e8e6b5846c24a5"
+  },
+  "clientSecrets": {
+    "passed": true,
+    "existingUnchangedApplicationBuild": true,
+    "scannedFiles": 117
+  },
+  "productionWrites": 0,
+  "finalHeadCI": "pending_not_claimed"
+}
