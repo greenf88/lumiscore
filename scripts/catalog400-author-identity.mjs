@@ -1,5 +1,17 @@
 import {safePublicSource} from '../lib/books/stored-presentation.ts';
 
+// The current sample importer writes one primary-author binding. A reviewed
+// coauthor list must not be silently reduced to its first name. Non-author
+// credits retain their reviewed role in the sourced presentation.
+export function assertPrimaryOnlyContributorImport(book, credit) {
+ if (!credit) return;
+ if (credit.candidateId!==book.candidateId || credit.isbn13!==book.edition.isbn13
+  || !Array.isArray(credit.authors) || credit.authors.length!==1
+  || credit.authors[0].role!=='author') {
+  throw Error('Contributor-binding actions required; primary-author-only sample cannot drop reviewed coauthors or substitute editors');
+ }
+}
+
 // Review tooling only. The edition-facts dossier remains the source of manual
 // corrections; provider records are preserved and never silently overwritten.
 export function reviewedAuthorSource(candidate, fact) {

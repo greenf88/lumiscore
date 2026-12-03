@@ -1,11 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reviewedAuthorSource,selectedReviewedPrimaryAuthor} from './catalog400-author-identity.mjs';
+import {reviewedAuthorSource,selectedReviewedPrimaryAuthor,assertPrimaryOnlyContributorImport} from './catalog400-author-identity.mjs';
 import {candidateFacts,publicCatalogIndex,reviewCandidate} from './catalog400-review-register.mjs';
 import {reviewedCoauthors} from '../lib/catalog/reviewed-coauthors.ts';
 const read=name=>JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/'+name,import.meta.url)));
 const facts=read('primary-edition-facts.json').books;
+test('import preparation preserves full author credits and rejects stale edition or editor substitution',()=>{
+ const reviews=read('contributor-review.json').books;
+ for(const id of ['ol:OL9334371W','ol:OL17877260W','ol:OL17366804W']){
+  const c=reviews.find(c=>c.candidateId===id),b={candidateId:id,edition:{isbn13:c.isbn13}};
+  assert.throws(()=>assertPrimaryOnlyContributorImport(b,c),/Contributor-binding/);
+ }
+ for(const id of ['ol:OL3913006W','ol:OL514628W','ol:OL159642W']){
+  const c=reviews.find(c=>c.candidateId===id),b={candidateId:id,edition:{isbn13:c.isbn13}};
+  assert.doesNotThrow(()=>assertPrimaryOnlyContributorImport(b,c));
+  assert.throws(()=>assertPrimaryOnlyContributorImport({...b,edition:{isbn13:'9780306406157'}},c),/Contributor-binding/);
+  assert.throws(()=>assertPrimaryOnlyContributorImport(b,{...c,authors:[{name:'Editor',role:'editor'}]}),/Contributor-binding/);
+ }
+});
 test('reviewed edition author resolves a recorded romanisation or middle initial without creating a second authority',()=>{
  for(const [id,key,name,alias] of [
   ['ol:OL2625443W','OL382524A','村上春樹','Haruki Murakami'],

@@ -7,15 +7,33 @@ const cohort=read('ACCEPTATIE-STATUS.json').books;
 const contributors=read('contributor-review.json').books;
 const sample=read('test-sample-003-selection.json');
 
-test('ninth local sample preserves shared author conflicts and cannot count as hosted acceptance',()=>{
-  const selection=read('test-sample-009-selection.json'),proof=read('LOKALE-PROEF-009.json');
+test('tenth sample keeps all verified credits and excludes the conflicting shared author',()=>{
+ const next=read('test-sample-010-selection.json'),local=read('LOKALE-PROEF-010.json');
+ assert.equal(next.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(next.books.length,13);
+ assert.equal(next.books.filter(b=>b.locale==='nl').length,8);assert.equal(next.books.filter(b=>b.locale==='en').length,5);
+ assert.equal(new Set(next.books.map(b=>b.isbn13)).size,13);
+ assert.deepEqual(next.preflightAdjustments.map(b=>b.candidateId),['ol:OL16806058W']);
+ for(const b of next.books){
+  assert.ok(!['ol:OL9334371W','ol:OL17877260W','ol:OL17366804W','ol:OL16806058W'].includes(b.candidateId));
+  assert.equal(cohort.find(c=>c.candidateId===b.candidateId).releaseApproved,false);
+  assert.ok(b.sourceCoverProof.every(p=>p.bytes>0&&p.bytes<=300000&&/^[a-f0-9]{64}$/.test(p.bodySha256)));
+  const credit=contributors.find(c=>c.candidateId===b.candidateId);if(credit)assert.equal(credit.authors.length,1);
+ }
+ assert.equal(local.manifest.actions,75);assert.equal(local.localProof.exactActionReadback,75);assert.equal(local.localProof.replayChanges,0);
+ assert.ok(local.localProof.committedRestore&&local.localProof.repeatRestore&&local.localProof.stopsOnLaterRowChange&&local.localProof.stopsOnLaterDependency);
+ assert.equal(local.localProof.hostedAccepted,false);assert.equal(local.productionWrites,0);
+});
+
+test('ninth sample preserves shared author conflicts and binds separate hosted restoration evidence',()=>{
+  const selection=read('test-sample-009-selection.json'),proof=read('LOKALE-PROEF-009.json'),hosted=read('HOSTED-PROEF009.json');
   assert.equal(selection.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(selection.books.length,3);
   assert.deepEqual(selection.books.map(b=>b.title),['De doge-ring van Venetië','Ik ben de regen','Pluto']);
   assert.equal(selection.preflightAdjustments.length,12);
   for(const entry of selection.books){
     const b=cohort.find(b=>b.candidateId===entry.candidateId);
     assert.ok(b);assert.equal(entry.isbn13,b.isbn13);assert.equal(entry.locale,'nl');
-    assert.equal(b.hostedPresentationObserved,false);assert.equal(b.fullyAcceptedOnTest,false);assert.equal(b.releaseApproved,false);
+    assert.equal(b.hostedPresentationObserved,true);assert.equal(b.fullyAcceptedOnTest,true);assert.equal(b.releaseApproved,false);
+    assert.ok(hosted.books.some(p=>p.candidateId===entry.candidateId&&p.fingerprint===entry.fingerprint&&p.isbn===entry.isbn13));
     assert.ok(b.remaining.every(e=>['actual_book_hosted_evidence','search','visible_description_source','empty_score','seo_and_breadcrumbs','actual_browser_cover_variants','import_and_restore'].includes(e)));
     assert.ok(entry.sourceCoverProof.every(p=>p.bytes>0&&p.bytes<=300000&&/^[a-f0-9]{64}$/.test(p.bodySha256)));
   }
@@ -24,6 +42,10 @@ test('ninth local sample preserves shared author conflicts and cannot count as h
   assert.equal(proof.localProof.exactActionReadback,18);assert.equal(proof.localProof.replayChanges,0);
   assert.ok(proof.localProof.committedRestore&&proof.localProof.repeatRestore&&proof.localProof.stopsOnLaterRowChange&&proof.localProof.stopsOnLaterDependency);
   assert.equal(proof.localProof.hostedAccepted,false);assert.equal(proof.productionWrites,0);
+  assert.equal(hosted.counts.exactReadback,18);assert.equal(hosted.counts.replayChanges,0);
+  assert.equal(hosted.counts.htmlChecks,9);assert.equal(hosted.counts.searchChecks,9);
+  assert.equal(hosted.counts.decodedResponseBodies,24);assert.equal(hosted.counts.maxResponseBodyBytes,60730);
+  assert.ok(hosted.restore.committed&&hosted.restore.baselineMatched&&hosted.restore.existingDataPreserved);
 });
 
 test('two mixed provider records retain only their publisher-verified paperback identities and reviewed covers',()=>{
