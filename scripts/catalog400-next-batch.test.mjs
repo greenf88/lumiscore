@@ -7,6 +7,25 @@ const cohort=read('ACCEPTATIE-STATUS.json').books;
 const contributors=read('contributor-review.json').books;
 const sample=read('test-sample-003-selection.json');
 
+test('ninth local sample preserves shared author conflicts and cannot count as hosted acceptance',()=>{
+  const selection=read('test-sample-009-selection.json'),proof=read('LOKALE-PROEF-009.json');
+  assert.equal(selection.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(selection.books.length,3);
+  assert.deepEqual(selection.books.map(b=>b.title),['De doge-ring van Venetië','Ik ben de regen','Pluto']);
+  assert.equal(selection.preflightAdjustments.length,12);
+  for(const entry of selection.books){
+    const b=cohort.find(b=>b.candidateId===entry.candidateId);
+    assert.ok(b);assert.equal(entry.isbn13,b.isbn13);assert.equal(entry.locale,'nl');
+    assert.equal(b.hostedPresentationObserved,false);assert.equal(b.fullyAcceptedOnTest,false);assert.equal(b.releaseApproved,false);
+    assert.ok(b.remaining.every(e=>['actual_book_hosted_evidence','search','visible_description_source','empty_score','seo_and_breadcrumbs','actual_browser_cover_variants','import_and_restore'].includes(e)));
+    assert.ok(entry.sourceCoverProof.every(p=>p.bytes>0&&p.bytes<=300000&&/^[a-f0-9]{64}$/.test(p.bodySha256)));
+  }
+  for(const held of selection.preflightAdjustments)assert.ok(!selection.books.some(b=>b.candidateId===held.candidateId));
+  assert.equal(proof.manifest.actions,18);assert.equal(proof.manifest.authorsInserted,2);assert.equal(proof.manifest.existingAuthorsPreserved,1);
+  assert.equal(proof.localProof.exactActionReadback,18);assert.equal(proof.localProof.replayChanges,0);
+  assert.ok(proof.localProof.committedRestore&&proof.localProof.repeatRestore&&proof.localProof.stopsOnLaterRowChange&&proof.localProof.stopsOnLaterDependency);
+  assert.equal(proof.localProof.hostedAccepted,false);assert.equal(proof.productionWrites,0);
+});
+
 test('two mixed provider records retain only their publisher-verified paperback identities and reviewed covers',()=>{
   const proof=read('EDITIECONTROLE-063.json'),facts=read('primary-edition-facts.json').books;
   assert.equal(proof.changes.length,2);assert.equal(proof.productionWrites,0);
@@ -23,16 +42,19 @@ test('two mixed provider records retain only their publisher-verified paperback 
   }
 });
 
-test('eighth local sample excludes cohort duplicates and still-restorable own authors without claiming hosted acceptance',()=>{
-  const sample=read('test-sample-008-selection.json'),proof=read('LOKALE-PROEF-008.json');
+test('eighth sample retains local proof and separately binds hosted acceptance with committed restoration',()=>{
+  const sample=read('test-sample-008-selection.json'),proof=read('LOKALE-PROEF-008.json'),hosted=read('HOSTED-PROEF008.json');
   assert.equal(sample.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(sample.books.length,14);
   assert.equal(sample.books.filter(b=>b.locale==='nl').length,12);assert.equal(sample.books.filter(b=>b.locale==='en').length,2);
   assert.equal(new Set(sample.books.map(b=>b.candidateId)).size,14);
   assert.equal(new Set(sample.books.map(b=>b.isbn13)).size,14);
   for(const entry of sample.books){
     const b=cohort.find(b=>b.candidateId===entry.candidateId);
-    assert.ok(b);assert.equal(entry.isbn13,b.isbn13);assert.equal(b.hostedPresentationObserved,false);
-    assert.equal(entry.hostedAccepted,false);assert.equal(b.fullyAcceptedOnTest,false);
+    assert.ok(b);assert.equal(entry.isbn13,b.isbn13);assert.equal(b.hostedPresentationObserved,true);
+    assert.equal(entry.hostedAccepted,false); // Historical local preparation is not upgraded into hosted evidence.
+    assert.equal(b.fullyAcceptedOnTest,hosted.restore.committed&&hosted.restore.baselineMatched&&hosted.restore.existingDataPreserved);
+    assert.ok(hosted.books.some(p=>p.candidateId===entry.candidateId&&p.fingerprint===entry.fingerprint&&p.isbn===entry.isbn13));
+    assert.equal(b.releaseApproved,false);
     assert.ok(b.remaining.every(e=>['actual_book_hosted_evidence','search','visible_description_source','empty_score','seo_and_breadcrumbs','actual_browser_cover_variants','import_and_restore'].includes(e)));
     assert.deepEqual(entry.sourceCoverProof.map(p=>p.variant),['M','L']);
     assert.ok(entry.sourceCoverProof.every(p=>p.bytes>0&&p.bytes<=300000&&/^[a-f0-9]{64}$/.test(p.bodySha256)));
@@ -41,6 +63,12 @@ test('eighth local sample excludes cohort duplicates and still-restorable own au
   assert.equal(proof.localProof.exactActionReadback,76);assert.equal(proof.localProof.replayChanges,0);
   assert.ok(proof.localProof.committedRestore&&proof.localProof.repeatRestore&&proof.localProof.stopsOnLaterRowChange&&proof.localProof.stopsOnLaterDependency);
   assert.equal(proof.localProof.hostedAccepted,false);assert.equal(proof.productionWrites,0);
+  assert.equal(hosted.project,'hlvujbrmfdlrfxdjwsmb');assert.equal(hosted.counts.exactReadback,76);assert.equal(hosted.counts.replayChanges,0);
+  assert.equal(hosted.counts.htmlChecks,42);assert.equal(hosted.counts.searchChecks,42);assert.equal(hosted.counts.actualCardAndDetailBooks,14);
+  assert.equal(hosted.counts.decodedResponseBodies,112);assert.ok(hosted.counts.maxResponseBodyBytes<=300000);
+  assert.equal(hosted.counts.sitemapIntended,14);assert.equal(hosted.counts.sitemapOtherLocale,0);
+  assert.ok(hosted.artifacts.some(a=>a.path.endsWith('RESTORE-SUCCESS-20261203.json')&&/^[a-f0-9]{64}$/.test(a.sha256)));
+  assert.equal(hosted.restore.firstReceiptSha256,'821cc612214b8bb63d61c5d79125bc1549161e42fcb5c39dea117119be4de620');
 });
 
 test('confirmed duplicate proposals remain held even though separate provider IDs were previously reviewed',()=>{
