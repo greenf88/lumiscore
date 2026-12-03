@@ -95,6 +95,12 @@ test('local author review does not clear unrelated edition, cover or hosted requ
    const hosted=read('HOSTED-PROEF010.json');
    assert.ok(hosted.books.some(p=>p.candidateId===b.candidateId&&p.isbn===b.isbn13));
    assert.ok(hosted.restore.committed&&hosted.restore.baselineMatched);assert.equal(b.fullyAcceptedOnTest,true);
+  }else if(['ol:OL9334371W','ol:OL17877260W','ol:OL17366804W'].includes(b.candidateId)){
+   const hosted=read('HOSTED-PROEF011.json');
+   assert.ok(hosted.books.some(p=>p.candidateId===b.candidateId&&p.isbn===b.isbn13));
+   assert.equal(b.hostedPresentationObserved,true);
+   assert.equal(b.fullyAcceptedOnTest,hosted.restore.committed&&hosted.restore.baselineMatched);
+   assert.equal(b.remaining.includes('import_and_restore'),!hosted.restore.committed);
   }else{assert.equal(b.hostedPresentationObserved,false);assert.ok(b.remaining.includes('import_and_restore'));}
  }
  for(const id of ['ol:OL6030812W','ol:OL1986060W'])assert.ok(status.find(b=>b.candidateId===id).remaining.includes('unresolved_edition_source_conflict'));

@@ -53,12 +53,14 @@ test('source-reviewed import dossiers use one real primary author and retain eve
   assert.ok(!b.remaining.includes('author_roles'));
   assert.equal(bookAuthorByline({author:b.author,isbn13:b.isbn13},b.locale),r.proposed.byline);
   if(b.hostedPresentationObserved){
-   const hosted=read('HOSTED-PROEF005.json');
-   assert.equal(hosted.status,'presentation_and_committed_restoration_passed');
+   const sample=['ol:OL9334371W','ol:OL17877260W','ol:OL17366804W'].includes(b.candidateId)?'011':'005';
+   const hosted=read('HOSTED-PROEF'+sample+'.json');
+   assert.ok(['presentation_and_committed_restoration_passed','presentation_passed_restoration_pending'].includes(hosted.status));
    assert.equal(hosted.project,'hlvujbrmfdlrfxdjwsmb');
-   assert.ok(hosted.restore.committed&&hosted.restore.baselineMatched&&hosted.restore.existingDataPreserved);
+   assert.equal(hosted.restore.committed,hosted.restore.baselineMatched);
+   assert.equal(hosted.restore.committed,hosted.restore.existingDataPreserved);
    assert.ok(hosted.books.some(p=>p.candidateId===b.candidateId&&p.isbn===b.isbn13&&p.locale===b.locale));
-   assert.ok(!b.remaining.includes('import_and_restore'));
+   assert.equal(b.remaining.includes('import_and_restore'),!hosted.restore.committed);
   }else{
    assert.ok(b.remaining.includes('import_and_restore'));
   }

@@ -86,6 +86,23 @@ export function applyBoundReview(book, review) {
     && book.series?.relationship === 'publisher_collection_not_proven_continuous_story'
     && book.series.position === null && review.seriesEvidence?.length
     && review.seriesEvidence.every(safePublicSource)) result.seriesReviewed = true;
+  // An explicit source-bound DB relationship is distinct from merely noticing
+  // a series title in a library record. Unknown chronology stays null.
+  const series = book.series, binding = series?.catalogBinding;
+  if (review.seriesDecision === 'reviewed_additive_collection_membership'
+    && binding?.reviewed === true && !series.conflict
+    && safePublicSource(series.source) && binding.evidence?.includes(series.source)
+    && binding.evidence.every(safePublicSource)
+    && binding.candidateId === book.candidateId && binding.isbn13 === book.edition?.isbn13
+    && binding.sourceName === series.name && binding.collectionType === 'series'
+    && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(binding.slug ?? '')
+    && Number.isSafeInteger(series.position) && series.position > 0
+    && binding.sequenceNumber === series.position
+    && binding.publicationOrder === null
+    && binding.orderMeaning === 'source_numbered_main_series'
+    && binding.reason?.trim()
+    && review.seriesEvidence?.includes(series.source)
+    && review.seriesEvidence.every(safePublicSource)) result.seriesReviewed = true;
   // Bibliographic form and source attribution are explicit human decisions,
   // independent of a provider's genre or a usable HTTPS URL. Reuse DB types.
   const form = review.publication?.form;

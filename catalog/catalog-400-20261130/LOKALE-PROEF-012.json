@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-03T15:34:29.149Z",
+  "status": "local_pass; hosted_import_not_started; fresh_preflight_required_before_hosted",
+  "manifest": {
+    "target": "hlvujbrmfdlrfxdjwsmb",
+    "batch": "catalog400-presentation-sample-012",
+    "scope": "Three exact Dutch books, one proposed source-confirmed Serpentwar membership. Local preparation only; wait for sample011 committed restore before any further hosted import. Does not approve a new collection landing page for release.",
+    "authorsInserted": 1,
+    "existingAuthorsPreserved": 2,
+    "actions": 18,
+    "selected": [
+      {
+        "candidateId": "ol:OL554692W",
+        "fingerprint": "55ca16a7facc440cf6ab5ddbb89cbc079f919aeeddece8ce8027b372b5d317d0",
+        "isbn": "9789029070867",
+        "locale": "nl"
+      },
+      {
+        "candidateId": "ol:OL2415113W",
+        "fingerprint": "a9fc22623fd37466946790080d79e6ea712e6a24d5f22ea188571ac9f2105628",
+        "isbn": "9789029057523",
+        "locale": "nl"
+      },
+      {
+        "candidateId": "ol:OL34816144W",
+        "fingerprint": "5cc3c4e0ed4adf4e191a421247f6edd1afa8bdbfa3b65790a654dd78a755e002",
+        "isbn": "9789085421245",
+        "locale": "nl"
+      }
+    ],
+    "files": {
+      "plan.json": "66040ddc76ed4242f39e61143c98feacc98067bde12fa32f508e87e7b3512ee7",
+      "apply.sql": "34ca820c175034aa25f1c48b3d4e2148549ce04aa2bcce13b180317b0b54d1db",
+      "dry-run.sql": "e2d4327efedebef66875bc6d3e759e7c91c774e775436276009c0aa4d4478e82",
+      "restore.sql": "68fd76bed25906e76473c0d8a251f569d8cb8d83ec5cc49c5605458d65150eb3"
+    }
+  },
+  "manifestSha256": "73eea77c0cc9e4efbac8d52b626b15a720166e395e76c97d7e83c261372e1d2b",
+  "localProof": {
+    "at": "2026-12-03T12:34:46.616Z",
+    "environment": "Local PGlite; actual proposed bibliographic/description records, selected existing public test author corpora only; no private data",
+    "books": 3,
+    "committedActions": 18,
+    "exactActionReadback": 18,
+    "replayChanges": 0,
+    "committedRestore": true,
+    "repeatRestore": true,
+    "stopsOnLaterDependency": true,
+    "stopsOnLaterRowChange": true,
+    "existingPublicRowsPreserved": true,
+    "ordinaryIdentityGeneration": true,
+    "sequenceReset": false,
+    "hostedAccepted": false,
+    "productionWrites": 0,
+    "seriesEvidence": {
+      "exactMembership": true,
+      "sequenceNumber": 1,
+      "publicationOrder": null,
+      "expectedMainSeriesTotal": 4,
+      "laterCascadeChildBlocksAtomicRestore": true
+    },
+    "unrelatedLocalCollectionPreserved": true
+  },
+  "artifacts": [
+    {
+      "path": "test-sample-012/manifest.json",
+      "sha256": "73eea77c0cc9e4efbac8d52b626b15a720166e395e76c97d7e83c261372e1d2b"
+    },
+    {
+      "path": "test-sample-012/plan.json",
+      "sha256": "66040ddc76ed4242f39e61143c98feacc98067bde12fa32f508e87e7b3512ee7"
+    },
+    {
+      "path": "test-sample-012/apply.sql",
+      "sha256": "34ca820c175034aa25f1c48b3d4e2148549ce04aa2bcce13b180317b0b54d1db"
+    },
+    {
+      "path": "test-sample-012/dry-run.sql",
+      "sha256": "e2d4327efedebef66875bc6d3e759e7c91c774e775436276009c0aa4d4478e82"
+    },
+    {
+      "path": "test-sample-012/restore.sql",
+      "sha256": "68fd76bed25906e76473c0d8a251f569d8cb8d83ec5cc49c5605458d65150eb3"
+    },
+    {
+      "path": "test-sample-012/local-proof.json",
+      "sha256": "eddfb635055dc116818c11843d7832535999df49de5842352c0f2809acd50026"
+    },
+    {
+      "path": "test-sample-012/local-first-commit-receipt.json",
+      "sha256": "0e5bd3a5197a9c7d685d519dfbcd2c4cc62a824a531092b7779d3c621da89d37"
+    },
+    {
+      "path": "test-sample-012/local-action-readback.json",
+      "sha256": "4c1c57ea33436a6ee1be0b88d5f5a4f71eef2cba63bb36c88550d3d626e8f233"
+    }
+  ],
+  "productionWrites": 0
+}
