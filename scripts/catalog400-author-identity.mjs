@@ -1,4 +1,6 @@
 import {safePublicSource} from '../lib/books/stored-presentation.ts';
+import {reviewedCoauthors} from '../lib/catalog/reviewed-coauthors.ts';
+import {reviewedCoauthorSearchKeys} from '../lib/books/catalog-search.ts';
 
 // The current sample importer writes one primary-author binding. A reviewed
 // coauthor list must not be silently reduced to its first name. Non-author
@@ -10,6 +12,29 @@ export function assertPrimaryOnlyContributorImport(book, credit) {
   || credit.authors[0].role!=='author') {
   throw Error('Contributor-binding actions required; primary-author-only sample cannot drop reviewed coauthors or substitute editors');
  }
+}
+
+// Reuse the application's exact ISBN + primary-author registry. A Work still
+// has one primary DB author; additional public credits are not extra Works or
+// newly invented author rows. Importing an edition must preserve every credit
+// in the byline, search and schema, not merely put names into a synopsis.
+export function assertReviewedContributorImport(book, credit) {
+ const isbn=book?.edition?.isbn13;
+ const extra=reviewedCoauthors({author:book?.author,isbn13:isbn});
+ if (!extra.length && (!credit || credit.authors?.length===1)) return assertPrimaryOnlyContributorImport(book,credit);
+ const names=[book?.author,...extra.map(a=>a.name)];
+ if(!credit || credit.candidateId!==book?.candidateId || credit.isbn13!==isbn
+  || credit.preparedBinding?.primaryAuthor!==book.author
+  || !credit.preparedBinding?.localProjectionTested
+  || !Array.isArray(credit.authors) || credit.authors.length<2
+  || credit.authors.some(a=>a.role!=='author')
+  || new Set(names).size!==names.length
+  || JSON.stringify(names)!==JSON.stringify(credit.authors.map(a=>a.name))
+  || extra.some(a=>!safePublicSource(a.source)||!credit.evidence?.includes(a.source)
+    || !reviewedCoauthorSearchKeys(a.name).editionIsbns.includes(isbn))) {
+  throw Error('Exact reviewed contributor registry, source and search binding required');
+ }
+ return {primaryAuthor:book.author,isbn13:isbn,authors:names,registry:'lib/catalog/reviewed-coauthors.ts'};
 }
 
 // Review tooling only. The edition-facts dossier remains the source of manual

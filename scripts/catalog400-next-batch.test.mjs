@@ -8,7 +8,7 @@ const contributors=read('contributor-review.json').books;
 const sample=read('test-sample-003-selection.json');
 
 test('tenth sample keeps all verified credits and excludes the conflicting shared author',()=>{
- const next=read('test-sample-010-selection.json'),local=read('LOKALE-PROEF-010.json');
+ const next=read('test-sample-010-selection.json'),local=read('LOKALE-PROEF-010.json'),hosted=read('HOSTED-PROEF010.json');
  assert.equal(next.target,'hlvujbrmfdlrfxdjwsmb');assert.equal(next.books.length,13);
  assert.equal(next.books.filter(b=>b.locale==='nl').length,8);assert.equal(next.books.filter(b=>b.locale==='en').length,5);
  assert.equal(new Set(next.books.map(b=>b.isbn13)).size,13);
@@ -16,12 +16,19 @@ test('tenth sample keeps all verified credits and excludes the conflicting share
  for(const b of next.books){
   assert.ok(!['ol:OL9334371W','ol:OL17877260W','ol:OL17366804W','ol:OL16806058W'].includes(b.candidateId));
   assert.equal(cohort.find(c=>c.candidateId===b.candidateId).releaseApproved,false);
+  assert.ok(hosted.books.some(p=>p.candidateId===b.candidateId&&p.fingerprint===b.fingerprint&&p.isbn===b.isbn13));
+  assert.equal(cohort.find(c=>c.candidateId===b.candidateId).fullyAcceptedOnTest,true);
   assert.ok(b.sourceCoverProof.every(p=>p.bytes>0&&p.bytes<=300000&&/^[a-f0-9]{64}$/.test(p.bodySha256)));
   const credit=contributors.find(c=>c.candidateId===b.candidateId);if(credit)assert.equal(credit.authors.length,1);
  }
  assert.equal(local.manifest.actions,75);assert.equal(local.localProof.exactActionReadback,75);assert.equal(local.localProof.replayChanges,0);
  assert.ok(local.localProof.committedRestore&&local.localProof.repeatRestore&&local.localProof.stopsOnLaterRowChange&&local.localProof.stopsOnLaterDependency);
  assert.equal(local.localProof.hostedAccepted,false);assert.equal(local.productionWrites,0);
+ assert.equal(hosted.counts.exactReadback,75);assert.equal(hosted.counts.replayChanges,0);
+ assert.equal(hosted.counts.htmlChecks,39);assert.equal(hosted.counts.searchChecks,39);
+ assert.equal(hosted.counts.decodedResponseBodies,104);assert.equal(hosted.counts.sitemapIntended,13);
+ assert.equal(hosted.counts.sitemapOtherLocale,0);assert.ok(hosted.counts.maxResponseBodyBytes<=300000);
+ assert.ok(hosted.restore.committed&&hosted.restore.baselineMatched&&hosted.restore.existingDataPreserved);
 });
 
 test('ninth sample preserves shared author conflicts and binds separate hosted restoration evidence',()=>{
@@ -59,7 +66,8 @@ test('two mixed provider records retain only their publisher-verified paperback 
     assert.ok(b.editionCoverReview.publisherCoverUrl.includes(isbn));assert.equal(b.editionCoverReview.hostedAccepted,false);
     assert.deepEqual(b.editionCoverReview.sourceCoverBodies.map(x=>x.variant),['M','L']);
     assert.ok(b.editionCoverReview.sourceCoverBodies.every(x=>x.decoded&&x.visibleExactEditionMatch&&x.bytes>0&&x.bytes<=300000));
-    assert.equal(status.hostedPresentationObserved,false);assert.equal(status.fullyAcceptedOnTest,false);
+    assert.ok(read('HOSTED-PROEF010.json').books.some(p=>p.candidateId===id&&p.isbn===isbn));
+    assert.equal(status.hostedPresentationObserved,true);assert.equal(status.fullyAcceptedOnTest,true);
     assert.ok(!status.remaining.includes('unresolved_edition_source_conflict'));
   }
 });
@@ -108,26 +116,28 @@ test('confirmed duplicate proposals remain held even though separate provider ID
 test('one duplicate proposal is replaced without discarding research or claiming hosted acceptance',()=>{
   const replacement=read('VERVANGING-061.json'),id=replacement.candidateId,b=cohort.find(b=>b.candidateId===id);
   assert.equal(id,'ol:OL33776145W');assert.equal(b.isbn13,'9789038809564');assert.equal(b.identityReviewed,true);
-  assert.equal(b.hostedPresentationObserved,false);assert.equal(b.fullyAcceptedOnTest,false);assert.equal(b.releaseApproved,false);
+  assert.ok(read('HOSTED-PROEF010.json').books.some(p=>p.candidateId===id&&p.isbn===b.isbn13));
+  assert.equal(b.hostedPresentationObserved,true);assert.equal(b.fullyAcceptedOnTest,true);assert.equal(b.releaseApproved,false);
   assert.equal(read('primary-edition-facts.json').books.find(f=>f.candidateId===replacement.replaces).cohortDuplicateOf,replacement.retains);
   assert.deepEqual(replacement.productionCheck.matches,[]);assert.equal(replacement.productionWrites,0);
   assert.equal(replacement.popularity.year,2020);assert.equal(replacement.popularity.currentPopularity,false);
   assert.equal(replacement.bibliography.firstWorkYear,null);
   assert.equal(replacement.sourceCoverChecks.length,2);
   assert.ok(replacement.sourceCoverChecks.every(c=>c.decoded&&c.visualTitleAuthorMatch&&c.responseBodyBytes<=300000&&!c.hostedAccepted));
-  assert.ok(b.remaining.includes('actual_browser_cover_variants'));assert.ok(b.remaining.includes('import_and_restore'));
+  assert.deepEqual(b.remaining,[]);
 });
 
 test('second replacement retains exact food-nonfiction classification and cannot acquire hosted approval from source-cover probes',()=>{
   const replacement=read('VERVANGING-062.json'),b=cohort.find(b=>b.candidateId===replacement.candidateId);
-  assert.equal(b.isbn13,'9789029586122');assert.equal(b.identityReviewed,true);assert.equal(b.hostedPresentationObserved,false);assert.equal(b.fullyAcceptedOnTest,false);
+  assert.equal(b.isbn13,'9789029586122');assert.equal(b.identityReviewed,true);assert.equal(b.hostedPresentationObserved,true);assert.equal(b.fullyAcceptedOnTest,true);
+  assert.ok(read('HOSTED-PROEF010.json').books.some(p=>p.candidateId===b.candidateId&&p.isbn===b.isbn13));
   const facts=read('primary-edition-facts.json').books.find(f=>f.candidateId===b.candidateId),decision=read('review-decisions.json').books.find(r=>r.candidateId===b.candidateId);
   assert.equal(facts.format,'Paperback');assert.equal(facts.editionPublished,'2013-01-08');
   assert.equal(facts.category,TASTE_CONTENT_POLICY.cookingCategory);assert.equal(decision.publication.form.workType,null);
   assert.equal(replacement.registeredCover.decodedAndVisuallyCompared,true);assert.equal(replacement.selectionCheck.remainingCohortCollisionSignals,0);
   assert.deepEqual(replacement.productionCheck.matches,[]);assert.equal(replacement.productionWrites,0);
   assert.ok(replacement.sourceCoverChecks.every(c=>c.decoded&&c.visualTitleAuthorMatch&&c.responseBodyBytes<=300000&&!c.hostedAccepted));
-  assert.ok(b.remaining.includes('actual_browser_cover_variants'));assert.ok(b.remaining.includes('import_and_restore'));
+  assert.deepEqual(b.remaining,[]);
 });
 
 test('next twenty-book batch contains exact cohort editions and has no editorial or role blocker',()=>{

@@ -1,11 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reviewedAuthorSource,selectedReviewedPrimaryAuthor,assertPrimaryOnlyContributorImport} from './catalog400-author-identity.mjs';
+import {reviewedAuthorSource,selectedReviewedPrimaryAuthor,assertPrimaryOnlyContributorImport,assertReviewedContributorImport} from './catalog400-author-identity.mjs';
 import {candidateFacts,publicCatalogIndex,reviewCandidate} from './catalog400-review-register.mjs';
 import {reviewedCoauthors} from '../lib/catalog/reviewed-coauthors.ts';
 const read=name=>JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/'+name,import.meta.url)));
 const facts=read('primary-edition-facts.json').books;
+
+test('joint-author import requires the exact existing runtime and search binding for every credit',()=>{
+ const reviews=read('contributor-review.json').books;
+ for(const id of ['ol:OL9334371W','ol:OL17877260W','ol:OL17366804W']){
+  const c=reviews.find(c=>c.candidateId===id),f=facts.find(f=>f.candidateId===id),b={candidateId:id,author:f.author,edition:{isbn13:c.isbn13}};
+  assert.deepEqual(assertReviewedContributorImport(b,c).authors,c.authors.map(a=>a.name));
+  for(const changed of [{...b,author:'Wrong primary'},{...b,candidateId:'ol:OL999W'},{...b,edition:{isbn13:'9780306406157'}}])assert.throws(()=>assertReviewedContributorImport(changed,c),/binding/);
+  for(const changed of [{...c,authors:c.authors.slice(1)},{...c,authors:[...c.authors,{name:'Extra name',role:'author'}]},{...c,evidence:[]},{...c,preparedBinding:{...c.preparedBinding,localProjectionTested:false}},{...c,authors:c.authors.map(a=>({...a,role:'editor'}))}])assert.throws(()=>assertReviewedContributorImport(b,changed),/binding|Contributor-binding/);
+ }
+});
 test('import preparation preserves full author credits and rejects stale edition or editor substitution',()=>{
  const reviews=read('contributor-review.json').books;
  for(const id of ['ol:OL9334371W','ol:OL17877260W','ol:OL17366804W']){
@@ -80,8 +90,12 @@ test('local author review does not clear unrelated edition, cover or hosted requ
  const status=read('ACCEPTATIE-STATUS.json').books;
  for(const ch of read('AUTEURCONTROLE-055.json').changes){
   const b=status.find(b=>b.candidateId===ch.id);
-  assert.equal(b.releaseApproved,false);assert.equal(b.hostedPresentationObserved,false);
-  assert.ok(!b.remaining.includes('author_roles'));assert.ok(b.remaining.includes('import_and_restore'));
+  assert.equal(b.releaseApproved,false);assert.ok(!b.remaining.includes('author_roles'));
+  if(['ol:OL3913006W','ol:OL514628W','ol:OL159642W'].includes(b.candidateId)){
+   const hosted=read('HOSTED-PROEF010.json');
+   assert.ok(hosted.books.some(p=>p.candidateId===b.candidateId&&p.isbn===b.isbn13));
+   assert.ok(hosted.restore.committed&&hosted.restore.baselineMatched);assert.equal(b.fullyAcceptedOnTest,true);
+  }else{assert.equal(b.hostedPresentationObserved,false);assert.ok(b.remaining.includes('import_and_restore'));}
  }
  for(const id of ['ol:OL6030812W','ol:OL1986060W'])assert.ok(status.find(b=>b.candidateId===id).remaining.includes('unresolved_edition_source_conflict'));
  for(const id of ['ol:OL36487661W','ol:OL41064408W','ol:OL2950948W'])assert.ok(status.find(b=>b.candidateId===id).remaining.includes('author_roles'));
