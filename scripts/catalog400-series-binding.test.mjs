@@ -21,3 +21,17 @@ test('a later relationship correction invalidates earlier evidence fingerprint',
  assert.notEqual(reviewFingerprint(book),reviewFingerprint(changed));
  assert.notEqual(applyBoundReview(changed,review(book)).seriesReviewed,true);
 });
+
+test('a source-reviewed shared universe preserves null sequence instead of inventing a volume',()=>{
+ const b={...book,series:{...book.series,position:null,relationship:'shared_universe',publicationOrder:2,
+  catalogBinding:{...book.series.catalogBinding,collectionType:'universe',sequenceNumber:null,publicationOrder:2,orderMeaning:'source_shared_universe'}}};
+ assert.equal(applyBoundReview(b,review(b)).seriesReviewed,true);
+ const unordered={...b,series:{...b.series,publicationOrder:null,catalogBinding:{...b.series.catalogBinding,publicationOrder:null}}};
+ assert.equal(applyBoundReview(unordered,review(unordered)).seriesReviewed,true);
+ for(const change of [{sequenceNumber:1},{collectionType:'series'},{publicationOrder:3},{orderMeaning:'inferred_chronology'}]){
+  const invalid={...b,series:{...b.series,catalogBinding:{...b.series.catalogBinding,...change}}};
+  assert.notEqual(applyBoundReview(invalid,review(invalid)).seriesReviewed,true);
+ }
+ const unknown={...b,series:{...b.series,relationship:'possible_same_author'}};
+ assert.notEqual(applyBoundReview(unknown,review(unknown)).seriesReviewed,true);
+});

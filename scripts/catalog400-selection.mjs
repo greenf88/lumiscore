@@ -13,7 +13,7 @@ export function activeResearchDrafts(drafts, exclusions = []) {
     if (!old || !replacement || old.candidateId === replacement.candidateId
       || old.group !== replacement.group || excluded.has(old.candidateId)
       || replacements.has(replacement.candidateId)
-      || !['existing_work', 'identity_uncertain', 'existing_collection_overlap', 'cohort_duplicate'].includes(decision.reasonCode)
+      || !['existing_work', 'identity_uncertain', 'existing_collection_overlap', 'cohort_duplicate', 'edition_or_cover_unverified'].includes(decision.reasonCode)
       || !decision.reason?.trim() || !decision.evidence?.length
       || !decision.evidence.every(safePublicSource)) throw Error('Invalid reviewed selection replacement');
     if (decision.reasonCode === 'cohort_duplicate') {
@@ -23,6 +23,13 @@ export function activeResearchDrafts(drafts, exclusions = []) {
         || exclusions.some(item => item.candidateId === retained.candidateId)) {
         throw Error('Duplicate selection replacement must preserve its reviewed counterpart');
       }
+    }
+    if (decision.reasonCode === 'edition_or_cover_unverified'
+      && (!Array.isArray(decision.unresolvedGates) || !decision.unresolvedGates.length
+        || decision.unresolvedGates.some(g => !['unresolved_cover_quality', 'edition_corroboration', 'unresolved_edition_source_conflict'].includes(g))
+        || !/^[a-f0-9]{64}$/.test(decision.excludedReviewFingerprint ?? '')
+        || !decision.reviewedAt)) {
+      throw Error('Edition/cover replacement requires a dated fingerprint-bound unresolved review');
     }
     excluded.add(old.candidateId);
     replacements.add(replacement.candidateId);

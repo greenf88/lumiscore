@@ -57,6 +57,19 @@ test('later membership edits and CASCADE dependencies block the whole series res
   assert.equal((await db.query('select * from collection_books')).rows.length,2,'Failed restore is atomic');
  }finally{await db.close();}
 });
+
+test('a known numbered volume does not invent the final length of an ongoing series',async()=>{
+ const db=await setup();try{
+  const p={...plan,actions:[{...plan.actions[0],after:{...collection,expected_main_series_total:null}},plan.actions[1]]};
+  const first=await receipt(db,p);
+  assert.equal(first.rows[0].after_row.expected_main_series_total,null);
+  assert.equal(first.rows[1].after_row.sequence_number,2);
+  assert.equal((await receipt(db,p)).rows.length,0);
+  await bind(db,first);await db.exec(renderRollback(p,options));
+  assert.equal((await db.query('select * from collections')).rows.length,0);
+  assert.deepEqual((await db.query('select * from private_progress')).rows,[{work_id:7,state:'read'}]);
+ }finally{await db.close();}
+});
 test('existing collection is guarded, never overwritten or removed by a new membership receipt',async()=>{
  const db=await setup();try{
   const c=(await db.query('insert into collections(slug,name,collection_type,description) values($1,$2,$3,$4) returning *',['existing','Existing','series','Keep existing context'])).rows[0];
@@ -67,5 +80,20 @@ test('existing collection is guarded, never overwritten or removed by a new memb
   await db.query('update collections set description=$1 where id=$2',['Later editorial change',c.id]);
   await assert.rejects(receipt(db,p),/Collection preflight drift/);await db.exec('rollback');
   assert.equal((await db.query('select * from collection_books')).rows.length,0);
+ }finally{await db.close();}
+});
+
+test('existing universe model preserves publication order without a false main-series position',async()=>{
+ const db=await setup();try{
+  const p={...plan,actions:[{...plan.actions[0],after:{...collection,collection_type:'universe',expected_main_series_total:null}},
+   {...plan.actions[1],after:{...plan.actions[1].after,sequence_number:null,publication_order:2}}]};
+  const first=await receipt(db,p);
+  assert.equal(first.rows[0].after_row.collection_type,'universe');
+  assert.equal(first.rows[1].after_row.sequence_number,null);
+  assert.equal(first.rows[1].after_row.publication_order,2);
+  assert.equal((await receipt(db,p)).rows.length,0);
+  await bind(db,first);await db.exec(renderRollback(p,options));
+  assert.equal((await db.query('select * from collections')).rows.length,0);
+  assert.deepEqual((await db.query('select * from private_progress')).rows,[{work_id:7,state:'read'}]);
  }finally{await db.close();}
 });

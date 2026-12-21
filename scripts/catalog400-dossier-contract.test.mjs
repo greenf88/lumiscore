@@ -43,10 +43,11 @@ test('clean alternate cover must come from the same exact edition, not an arbitr
   assert.equal(reviewedSourceCoverId(record, { preferredCoverId: null }), null);
 });
 
-test('a publisher ISBN list does not replace the actual Bone Clocks synopsis source', () => {
+test('a later exact edition source does not replace the actual Bone Clocks synopsis source', () => {
   const text = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/editorial-en-texts.json', import.meta.url))).books.find(b => b.candidateId === 'ol:OL17078738W');
   const fact = JSON.parse(readFileSync(new URL('../catalog/catalog-400-20261130/primary-edition-facts.json', import.meta.url))).books.find(b => b.candidateId === text.candidateId);
-  assert.ok(fact.source.endsWith('May2017FullRmAuction.pdf'));
+  assert.equal(fact.isbn13,'9780340921623');
+  assert.equal(fact.source,'https://www.hodder.co.uk/titles/david-mitchell-6/the-bone-clocks/9780340921623/');
   assert.equal(descriptionSource(text), 'https://www.penguinrandomhouse.com/books/208717/the-bone-clocks-by-david-mitchell/');
   assert.notEqual(descriptionSource(text), fact.source);
 });

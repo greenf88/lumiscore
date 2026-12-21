@@ -1,6 +1,6 @@
 {
-  "recordedAt": "2026-12-03T12:05:47.295Z",
-  "status": "presentation_passed_restoration_pending",
+  "recordedAt": "2026-12-21T13:28:30.119057+00:00",
+  "status": "presentation_and_committed_restoration_passed",
   "head": "1b1faa1eff6cfd26da9f89c16afba67ea05ea03c",
   "base": "975b9dc749862f0f8e441e934ce805eb8743184e",
   "preview": "https://lumiscore-gxd1370yj-rgkgroeneveld-9102.vercel.app",
@@ -21,7 +21,7 @@
     "maxResponseBodyBytes": 47893,
     "sitemapIntended": 3,
     "sitemapOtherLocale": 0,
-    "committedHostedRestore": 0
+    "committedHostedRestore": 1
   },
   "artifacts": [
     {
@@ -59,6 +59,10 @@
     {
       "path": "test-sample-011/browser-decoded.json",
       "sha256": "74a213ba5cd0e857f4e1b92556bf2c1837d340237adb7f8d45c3e8b339adce99"
+    },
+    {
+      "path": "test-sample-011/RESTORE-READBACK-20261221.json",
+      "sha256": "2910e73c493c99d3af3e181a5ae3d0afe3cdb83415a2a1b57a9f2970b16da658"
     }
   ],
   "books": [
@@ -96,9 +100,11 @@
     "environment": "hosted_test",
     "project": "hlvujbrmfdlrfxdjwsmb",
     "batch": "catalog400-presentation-sample-011",
-    "committed": false,
-    "baselineMatched": false,
-    "existingDataPreserved": false,
-    "status": "official_confirmation_expired_without_execution"
+    "committed": true,
+    "baselineMatched": true,
+    "existingDataPreserved": true,
+    "status": "committed_restore_verified",
+    "firstReceiptSha256": "b2b35b6b0fb48be5db9026d6b39b0332a19ab010142a4825264d96b56be3c3ba",
+    "verifiedAt": "2026-12-21T13:28:30.119057+00:00"
   }
 }

@@ -12,18 +12,25 @@ test('a proven ebook cover mismatch cannot return as the paperback default',()=>
  assert.ok(b.coverReviewHold.includes('9789054528852'));
  assert.equal(reviewedEditionField(b,'editionPublished','1997'),null);
 });
-test('contradictory Feist binding cannot be filled from the earlier provider date',()=>{
+test('reviewed Feist replacement cannot inherit the disputed earlier ISBN binding',()=>{
  const b=facts.find(b=>b.candidateId==='ol:OL554694W');
- assert.equal(b.isbn13,'9789089680891');assert.ok(b.editionIdentityHold);
- assert.equal(reviewedEditionField(b,'format','paperback'),null);
- assert.equal(reviewedEditionField(b,'editionPublished','2009-02-01'),null);
+ const change=read('edition-review-batch9-20261210.json').changes.find(c=>c.candidateId===b.candidateId);
+ assert.equal(change.before.edition.isbn13,'9789089680891');assert.ok(change.before.editionHold);
+ assert.equal(b.isbn13,'9789022546413');assert.equal(b.editionSourceId,'OL43007853M');
+ assert.equal(reviewedEditionField(b,'format','paperback'),'hardcover');
+ assert.equal(reviewedEditionField(b,'editionPublished','2009-02-01'),'2006');
+ assert.equal(b.seriesEvidence.catalogBinding.isbn13,b.isbn13);
+ assert.throws(()=>reviewedSourceCoverId({covers:[15167238]},b),/exact selected edition/);
+ assert.equal(change.evidence.hostedAccepted,false);
 });
-test('ordinary-paperback alternative does not reuse the large-print edition or its cover proof',()=>{
+test('reviewed Sedaris hardcover does not inherit large-print or unconfirmed paperback proof',()=>{
  const change=read('EDITIECONTROLE-070.json').changes.find(b=>b.candidateId==='ol:OL2693090W');
  assert.equal(change.before.isbn13,'9780316024594');assert.equal(change.after.isbn13,'9780316154680');
  const b=facts.find(b=>b.candidateId===change.candidateId);
- assert.equal(b.editionSourceId,'OL24087623M');assert.equal(b.format,'paperback');
- assert.ok(b.coverReviewHold); // Format corroboration does not approve an old cover design.
+ const next=read('edition-review-batch10-20261210.json').changes.find(x=>x.candidateId===b.candidateId);
+ assert.equal(next.before.edition.isbn13,'9780316154680');assert.ok(next.before.cover.reviewHold);
+ assert.equal(b.editionSourceId,'OL16480629M');assert.equal(b.isbn13,'9780316143479');assert.equal(b.format,'hardcover');
+ assert.equal(b.preferredCoverId,8345798);assert.equal(next.evidence.hostedAccepted,false);
  assert.throws(()=>reviewedSourceCoverId({covers:[8491053,8345377]},b),/exact selected edition/);
 });
 test('source-confirmed main-series position cannot silently become wider-universe ordering',()=>{

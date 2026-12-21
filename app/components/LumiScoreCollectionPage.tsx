@@ -12,6 +12,7 @@ import {
   type ReadingStatus,
 } from '@/lib/collections/model';
 import type { CollectionPageData } from '@/lib/supabase/collections';
+import type { CollectionIntroSource } from '@/lib/collections/reviewed-descriptions';
 import {
   canShowProgressDenominator,
   canShowSeriesDenominator,
@@ -40,7 +41,10 @@ const STATUS_KEYS: Record<ReadingStatus, 'collection.wantToRead' | 'collection.r
   dnf: 'collection.dnf',
 };
 
-export function LumiScoreCollectionPage({ data }: { data: CollectionPageData }) {
+export function LumiScoreCollectionPage({ data, introSources }: {
+  data: CollectionPageData;
+  introSources?: readonly CollectionIntroSource[];
+}) {
   const { collection, books, authenticated } = data;
   const { locale, t } = useLumiScoreLocale();
   const guide = getLandingGuide('/collection/' + collection.slug, locale);
@@ -280,6 +284,12 @@ export function LumiScoreCollectionPage({ data }: { data: CollectionPageData }) 
           ? `${books.length} van ${progressBooks.length} gekoppelde boeken beschikbaar in deze taal. Voor ${unavailableEditionCount} boeken ontbreekt een passende Nederlandse editie. Je leesvoortgang blijft behouden.`
           : `${books.length} of ${progressBooks.length} linked books available in this language. ${unavailableEditionCount} books have no suitable English edition. Your reading progress is retained.`}</p>}
         {guide ? guide.intro.map(p => <p key={p}>{p}</p>) : collection.description && <p>{collection.description}</p>}
+        {!guide && !!introSources?.length && <p className="collection-intro-sources">
+          {introSources.map((source, index) => <span key={source.url}>
+            {index > 0 && ' · '}
+            <a href={source.url}>{source.book ? `${source.title} over ${source.book}` : `Bron over de reeks op ${source.title}`}</a>
+          </span>)}
+        </p>}
         {authenticated ? (
           <>
             <div className="collection-progress" aria-label={progressLabel}>

@@ -193,7 +193,13 @@ test('all twenty-five credit dossiers remain auditable after local role correcti
   assert.equal(local.size,22);
   assert.deepEqual(contributors.filter(b=>!local.has(b.candidateId)).map(b=>b.candidateId).sort(),cohort.filter(b=>b.remaining.includes('author_roles')).map(b=>b.candidateId).sort());
   for(const b of contributors){
-    assert.equal(b.isbn13,cohort.find(c=>c.candidateId===b.candidateId).isbn13);
+    const active=cohort.find(c=>c.candidateId===b.candidateId);
+    if(active)assert.equal(b.isbn13,active.isbn13);
+    else {
+      const deferred=read('selection-exclusions.json').exclusions.find(e=>e.candidateId===b.candidateId);
+      assert.equal(deferred.reasonCode,'edition_or_cover_unverified');
+      assert.equal(b.isbn13,read('primary-edition-facts.json').books.find(f=>f.candidateId===b.candidateId).isbn13);
+    }
     assert.equal(b.runtimeBindingAccepted,false);assert.equal(b.importApproved,false);assert.equal(b.hostedAccepted,false);
     assert.ok(b.evidence.length);
     assert.ok(b.authors.every(a=>a.role==='author'&&!a.name.includes(' / ')&&!a.authorityAccepted));

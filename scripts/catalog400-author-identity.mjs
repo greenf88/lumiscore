@@ -1,6 +1,7 @@
 import {safePublicSource} from '../lib/books/stored-presentation.ts';
 import {reviewedCoauthors} from '../lib/catalog/reviewed-coauthors.ts';
 import {reviewedCoauthorSearchKeys} from '../lib/books/catalog-search.ts';
+import {isDeepStrictEqual} from 'node:util';
 
 // The current sample importer writes one primary-author binding. A reviewed
 // coauthor list must not be silently reduced to its first name. Non-author
@@ -70,4 +71,34 @@ export function selectedReviewedPrimaryAuthor(candidate, fact, name) {
   && [a.name,...(Array.isArray(a.aliases)?a.aliases:[])].some(n=>typeof n==='string'&&normalize(n)===key));
  if(matches.length!==1)throw Error('Ambiguous or missing reviewed primary author');
  return matches[0];
+}
+
+// Test-only, manually reviewed reuse of an existing shared fixture author.
+// A same-name match is never sufficient. Exact authority/corpus evidence and
+// every matching row are bound; no existing author is renamed or consolidated.
+export function reviewedExistingTestAuthor({target,batch,book,sourceId,matches,corpora,review}) {
+ if(!review)return null;
+ const sorted=rows=>[...rows].sort((a,b)=>a.id-b.id);
+ const fail=()=>{throw Error('Stale or incomplete reviewed test author binding');};
+ if(target!=='hlvujbrmfdlrfxdjwsmb'||batch!=='catalog400-presentation-sample-014'
+  ||review.target!==target||review.batch!==batch||review.reviewed!==true
+  ||review.sourceId!==sourceId||!review.candidateIds?.includes(book.candidateId)
+  ||!review.evidence?.length||!review.evidence.every(safePublicSource)
+  ||!isDeepStrictEqual(sorted(matches),sorted(review.matchedAuthors??[])))fail();
+ const chosen=matches.find(a=>a.id===review.selectedAuthor?.id);
+ if(!chosen||!isDeepStrictEqual(chosen,review.selectedAuthor))fail();
+ const ids=new Set(matches.map(a=>a.id)),rows=corpora.filter(w=>ids.has(w.author_id));
+ if(!rows.length||!isDeepStrictEqual(sorted(rows),sorted(review.corpusRows??[])))fail();
+ const anchor=rows.find(w=>w.id===review.anchor?.workId&&w.author_id===chosen.id);
+ if(!anchor||anchor.open_library_id!==review.anchor.sourceWorkId
+  ||review.anchor.sourceUrl!=='https://openlibrary.org/works/'+anchor.open_library_id+'.json'
+  ||!/^[a-f0-9]{64}$/.test(review.anchor.sourceRecordSha256??'')
+  ||!review.anchor.providerAuthors?.includes(review.anchor.verifiedSourceAuthorId))fail();
+ if(review.anchor.verifiedSourceAuthorId!==sourceId){
+  const equivalent=review.authorityEquivalence;
+  if(equivalent?.reviewed!==true||equivalent.from!==review.anchor.verifiedSourceAuthorId
+   ||equivalent.to!==sourceId||!equivalent.reason||!equivalent.evidence?.length
+   ||!equivalent.evidence.every(safePublicSource))fail();
+ }
+ return chosen;
 }

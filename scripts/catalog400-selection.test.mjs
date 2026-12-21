@@ -32,6 +32,21 @@ test('duplicate and chained decisions fail closed', () => {
   assert.throws(() => activeResearchDrafts([...drafts, drafts[0]], []));
 });
 
+test('an unresolved edition or cover can be replaced without weakening replacement acceptance', () => {
+  const replacement = { ...decision, reasonCode: 'edition_or_cover_unverified',
+    excludedReviewFingerprint: 'a'.repeat(64), reviewedAt: '2026-12-10',
+    unresolvedGates: ['unresolved_cover_quality'] };
+  const before = structuredClone(drafts);
+  const result = activeResearchDrafts(drafts, [replacement]);
+  assert.deepEqual(result.map(b => b.candidateId), ['new', 'other']);
+  assert.equal(result[0].approved, false);
+  assert.deepEqual(drafts, before);
+  for (const patch of [{ unresolvedGates: [] }, { unresolvedGates: ['search'] },
+    { excludedReviewFingerprint: undefined }, { reviewedAt: undefined }]) {
+    assert.throws(() => activeResearchDrafts(drafts, [{ ...replacement, ...patch }]), /fingerprint-bound/);
+  }
+});
+
 test('a cohort duplicate can be replaced only while its separate reviewed counterpart is retained', () => {
   const all = [...drafts, { candidateId: 'retained', group: 'nl' }];
   const replacement = { ...decision, reasonCode: 'cohort_duplicate', retainedCandidateId: 'retained' };

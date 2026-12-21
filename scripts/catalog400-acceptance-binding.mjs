@@ -89,17 +89,26 @@ export function applyBoundReview(book, review) {
   // An explicit source-bound DB relationship is distinct from merely noticing
   // a series title in a library record. Unknown chronology stays null.
   const series = book.series, binding = series?.catalogBinding;
+  const numberedSeries = binding?.collectionType === 'series'
+    && Number.isSafeInteger(series?.position) && series.position > 0
+    && binding.sequenceNumber === series.position && binding.publicationOrder === null
+    && binding.orderMeaning === 'source_numbered_main_series';
+  // Reuse the existing universe model. Publication order is optional and is
+  // never converted into a required narrative sequence or a main-series count.
+  const sharedUniverse = binding?.collectionType === 'universe'
+    && series?.relationship === 'shared_universe' && series.position === null
+    && binding.sequenceNumber === null
+    && (binding.publicationOrder === null
+      || Number.isSafeInteger(binding.publicationOrder) && binding.publicationOrder > 0)
+    && binding.publicationOrder === series.publicationOrder
+    && binding.orderMeaning === 'source_shared_universe';
   if (review.seriesDecision === 'reviewed_additive_collection_membership'
     && binding?.reviewed === true && !series.conflict
     && safePublicSource(series.source) && binding.evidence?.includes(series.source)
     && binding.evidence.every(safePublicSource)
     && binding.candidateId === book.candidateId && binding.isbn13 === book.edition?.isbn13
-    && binding.sourceName === series.name && binding.collectionType === 'series'
+    && binding.sourceName === series.name && (numberedSeries || sharedUniverse)
     && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(binding.slug ?? '')
-    && Number.isSafeInteger(series.position) && series.position > 0
-    && binding.sequenceNumber === series.position
-    && binding.publicationOrder === null
-    && binding.orderMeaning === 'source_numbered_main_series'
     && binding.reason?.trim()
     && review.seriesEvidence?.includes(series.source)
     && review.seriesEvidence.every(safePublicSource)) result.seriesReviewed = true;

@@ -12,6 +12,7 @@ import { collectionPageJsonLd } from '@/lib/seo/collection-json-ld';
 import { breadcrumbJsonLd } from '@/lib/seo/breadcrumb-json-ld';
 import { collectionLanguageAlternates } from '@/lib/seo/collection-locales';
 import { loadCollectionIndexableLocales } from '@/lib/supabase/collection-locales';
+import { reviewedDutchCollectionIntro } from '@/lib/collections/reviewed-descriptions';
 
 type CollectionPageProps = { params: Promise<{ slug: string }> };
 
@@ -29,22 +30,23 @@ const load = cache(async (slug: string,locale:'nl'|'en') => {
   if (!data) return null;
   const indexableLocales = await loadCollectionIndexableLocales(data.collection.slug,
     (data.progressBooks ?? data.books).flatMap(item => item.book.workId ? [item.book.workId] : []));
-  return { ...data, indexableLocales };
+  return { data, indexableLocales, reviewedIntro: reviewedDutchCollectionIntro(data.collection, locale) };
 });
 
 export async function generateMetadata({ params }: CollectionPageProps): Promise<Metadata> {
   const { slug } = await params;
   const { locale } = await resolveRequestLocale();
-  const data = await load(slug,locale);
-  if (!data) notFound();
+  const result = await load(slug,locale);
+  if (!result) notFound();
+  const { data, indexableLocales, reviewedIntro } = result;
   const guide = getLandingGuide('/collection/' + data.collection.slug, locale);
   return createLocalizedPageMetadata({
     title: guide?.seo_title ?? collectionMetadataTitle(data.collection, locale),
-    description: guide?.meta_description ?? collectionMetadataDescription(data.collection, locale),
+    description: guide?.meta_description ?? reviewedIntro?.snippet ?? collectionMetadataDescription(data.collection, locale),
     canonicalPath: `/collection/${data.collection.slug}`,
-    noIndex: !data.indexableLocales.includes(locale),
-    includeCanonical: data.indexableLocales.includes(locale),
-    alternatePaths: collectionLanguageAlternates(data.collection.slug, data.indexableLocales),
+    noIndex: !indexableLocales.includes(locale),
+    includeCanonical: indexableLocales.includes(locale),
+    alternatePaths: collectionLanguageAlternates(data.collection.slug, indexableLocales),
     ...(guide ? {image:'/images/editorial/suzanne-vermeer-nl.png'} : {}),
   });
 }
@@ -52,14 +54,20 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
 export default async function CollectionPage({ params }: CollectionPageProps) {
   const { slug } = await params;
   const { locale } = await resolveRequestLocale();
-  const data = await load(slug,locale);
-  if (!data) notFound();
+  const result = await load(slug,locale);
+  if (!result) notFound();
+  const { data } = result;
   const guide = getLandingGuide('/collection/' + data.collection.slug, locale);
+  const reviewedIntro = guide ? null : result.reviewedIntro;
+  const description = reviewedIntro?.description ?? (locale === 'nl'
+    ? `Ontdek de boeken van ${data.collection.name} en houd je leesvoortgang bij.`
+    : data.collection.description);
+  const collectionData = { ...data, collection: { ...data.collection, description } };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbJsonLd(catalogBreadcrumbs('collection', guide?.h1 ?? data.collection.name, `/collection/${data.collection.slug}`, locale),locale)).replaceAll('<','\\u003c')}}/>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(collectionPageJsonLd(data.collection, data.books, locale, guide?.h1)).replaceAll('<','\\u003c')}}/>
-      <LumiScoreCollectionPage data={locale === 'nl' ? { ...data, collection: { ...data.collection, description: `Ontdek de boeken van ${data.collection.name} en houd je leesvoortgang bij.` } } : data} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(collectionPageJsonLd(data.collection, data.books, locale, guide?.h1, reviewedIntro?.description)).replaceAll('<','\\u003c')}}/>
+      <LumiScoreCollectionPage data={collectionData} introSources={reviewedIntro?.sources} />
     </>
   );
 }

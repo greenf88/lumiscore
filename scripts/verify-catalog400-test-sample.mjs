@@ -7,13 +7,13 @@ import taxonomy from '../lib/catalog/categories.json' with { type: 'json' };
 const root = 'outputs/catalog-400-20261130/';
 const read = p => JSON.parse(fs.readFileSync(root + p, 'utf8'));
 const sample = process.argv[2] ?? '001';
-if (!['001','002','003','004','005','006','007','008','009','010','011','012','013'].includes(sample)) throw Error('Unreviewed sample');
+if (!['001','002','003','004','005','006','007','008','009','010','011','012','013','014'].includes(sample)) throw Error('Unreviewed sample');
 const folder = 'test-sample-' + sample + '/';
-const count = { '001':5, '002':6, '003':20, '004':40, '005':40, '006':37, '007':11, '008':14, '009':3, '010':13, '011':3, '012':3, '013':2 }[sample];
+const count = { '001':5, '002':6, '003':20, '004':40, '005':40, '006':37, '007':11, '008':14, '009':3, '010':13, '011':3, '012':3, '013':2, '014':200 }[sample];
 const plan = read(folder + 'plan.json'), before = read(sample === '001' ? 'first-six-test-preflight.json' : 'test-sample-'+sample+'-preflight.json');
 if (plan.summary.target !== 'hlvujbrmfdlrfxdjwsmb' || plan.summary.books !== count) throw Error('Wrong sample target');
 const db = new PGlite();
-const seriesSample=['012','013'].includes(sample);
+const seriesSample=['012','013','014'].includes(sample);
 const renderOptions={indexed:true,reviewedCollections:seriesSample};
 try {
   await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;
@@ -30,7 +30,7 @@ try {
   let unrelatedCollections=[];
   if(seriesSample){
     // Reuse the repository's existing public series schema locally. No Auth or
-    // user-state tables and no hosted DDL. This sample creates one new series.
+    // user-state tables and no hosted DDL. Existing unrelated collections remain.
     assert.deepEqual(plan.collectionBindings,[]);
     const ddl=fs.readFileSync('supabase/migrations/20260916071439_collections_v1.sql','utf8');
     await db.exec(ddl.slice(0,ddl.indexOf('create table public.user_book_status')));
@@ -84,14 +84,21 @@ try {
   let seriesEvidence=null;
   if(seriesSample){
     const relations=(await db.query('select c.slug,c.expected_main_series_total,m.* from collection_books m join collections c on c.id=m.collection_id')).rows;
-    assert.equal(relations.length,1);assert.equal(relations[0].slug,sample==='012'?'serpentwar-saga':'krondors-sons');
-    assert.equal(relations[0].sequence_number,sample==='012'?1:2);assert.equal(relations[0].publication_order,null);assert.equal(relations[0].expected_main_series_total,sample==='012'?4:2);
+    const plannedMembers=plan.actions.filter(a=>a.relation==='collection_books');
+    assert.equal(relations.length,plannedMembers.length);
+    if(sample!=='014'){
+     assert.equal(relations.length,1);assert.equal(relations[0].slug,sample==='012'?'serpentwar-saga':'krondors-sons');
+     assert.equal(relations[0].sequence_number,sample==='012'?1:2);assert.equal(relations[0].publication_order,null);assert.equal(relations[0].expected_main_series_total,sample==='012'?4:2);
+    }else{
+     assert.equal(plannedMembers.length,129);
+     for(const a of plannedMembers){const key=Object.fromEntries(Object.entries(a.key).map(([k,v])=>[k,typeof v==='string'&&v.startsWith('@')?refs.get(v.slice(1)):v]));const actual=relations.find(r=>r.collection_id===key.collection_id&&r.work_id===key.work_id);assert.ok(actual);assert.equal(actual.sequence_number,a.after.sequence_number);assert.equal(actual.publication_order,a.after.publication_order);}
+    }
     const child=relations[0];
-    await db.query('insert into collection_books(collection_id,work_id,sequence_number) values($1,$2,4)',[child.collection_id,before.corpora[0].id]);
+    await db.query('insert into collection_books(collection_id,work_id,sequence_number) values($1,$2,null)',[child.collection_id,before.corpora[0].id]);
     await assert.rejects(db.exec(renderRollback(plan,renderOptions)),/Later dependency/);await db.exec('rollback');
-    assert.equal((await db.query('select count(*)::int n from collection_books')).rows[0].n,2);
+    assert.equal((await db.query('select count(*)::int n from collection_books')).rows[0].n,relations.length+1);
     await db.query('delete from collection_books where collection_id=$1 and work_id=$2',[child.collection_id,before.corpora[0].id]);
-    seriesEvidence={exactMembership:true,sequenceNumber:relations[0].sequence_number,publicationOrder:null,expectedMainSeriesTotal:relations[0].expected_main_series_total,laterCascadeChildBlocksAtomicRestore:true};
+    seriesEvidence={exactMembership:true,memberships:relations.length,...(sample!=='014'?{sequenceNumber:relations[0].sequence_number,publicationOrder:null,expectedMainSeriesTotal:relations[0].expected_main_series_total}:{}),laterCascadeChildBlocksAtomicRestore:true};
   }
   await db.exec(renderRollback(plan, renderOptions));
   await db.exec(renderRollback(plan, renderOptions));

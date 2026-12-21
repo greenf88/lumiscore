@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { publicCatalogIndex, reviewCandidate } from './catalog400-review-register.mjs';
+import { attachReviewedEditionSources } from './catalog400-edition-sources.mjs';
 const root = 'outputs/catalog-400-20261130/';
 const cache = 'C:/Users/rickg/Documents/Codex/2026-09-18/ga-x20/work/lumiscore-nl-expansion-scale-20261102/.research-cache/nl-scale-20261102/';
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
@@ -44,6 +45,8 @@ for (const [workKey, editions] of Object.entries(enEditions)) {
     previous.source.sourceAuthorFacts = [...(previous.source.sourceAuthorFacts ?? []), ...authorFacts];
   }
 }
+const additionsPath='catalog/catalog-400-20261130/supplemental-edition-sources.json';
+if(fs.existsSync(additionsPath))attachReviewedEditionSources(combined,read(additionsPath).books);
 for (const c of combined.values()) {
   if (!c.source) continue;
   c.source.editionCandidates = [...new Map((c.source.editionCandidates ?? []).map(e => [e.record?.key ?? JSON.stringify(e), e])).values()];

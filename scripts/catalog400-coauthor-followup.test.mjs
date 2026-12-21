@@ -49,6 +49,14 @@ test('source-reviewed import dossiers use one real primary author and retain eve
  assert.equal(proof.changes.length,12);
  for(const r of proof.changes){
   const b=cohort.find(b=>b.candidateId===r.candidateId),f=facts.find(f=>f.candidateId===r.candidateId);
+  if(!b){
+   const deferred=read('selection-exclusions.json').exclusions.find(e=>e.candidateId===r.candidateId);
+   assert.equal(deferred.reasonCode,'edition_or_cover_unverified');
+   assert.equal(f.author,r.proposed.primary.name);
+   assert.equal(bookAuthorByline({author:f.author,isbn13:f.isbn13},'nl'),r.proposed.byline);
+   assert.ok(f.editionIdentityHold || f.coverReviewHold || !f.format);
+   continue;
+  }
   assert.equal(f.author,r.proposed.primary.name);assert.equal(b.author,f.author);
   assert.ok(!b.remaining.includes('author_roles'));
   assert.equal(bookAuthorByline({author:b.author,isbn13:b.isbn13},b.locale),r.proposed.byline);

@@ -41,7 +41,19 @@ test('failed visual cover reviews cannot be mistaken for accepted response bodie
  assert.equal(proof.counts.hostedAccepted,0);
  for(const id of ['ol:OL265465W','ol:OL29230228W','ol:OL3065418W']){
   assert.ok(proof.rows.filter(r=>r.candidateId===id).every(r=>!r.sourceQualityAccepted));
-  assert.ok(cohort.find(b=>b.candidateId===id).remaining.includes('unresolved_cover_quality'));
+  const current=cohort.find(b=>b.candidateId===id);
+  if(id==='ol:OL29230228W'){
+   const later=read('cover-layout-review-20261210.json').rows.find(r=>r.candidateId===id);
+   assert.equal(later.status,'local_readability_observed');assert.equal(later.hostedAccepted,false);
+   assert.ok(current.remaining.includes('actual_browser_cover_variants'));
+   assert.equal(current.fullyAcceptedOnTest,false);
+  }else {
+   const excluded=read('selection-exclusions.json').exclusions.find(b=>b.candidateId===id);
+   assert.equal(current,undefined);
+   assert.equal(excluded.reasonCode,'edition_or_cover_unverified');
+   assert.ok(excluded.unresolvedGates.includes('unresolved_cover_quality'));
+   assert.ok(read('primary-edition-facts.json').books.find(b=>b.candidateId===id).coverReviewHold);
+  }
  }
 });
 

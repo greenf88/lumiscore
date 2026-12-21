@@ -7,6 +7,7 @@ import { publicCatalogIndex, reviewCandidate } from './catalog400-review-registe
 import { applyBoundReview, bindHostedProof } from './catalog400-acceptance-binding.mjs';
 import { activeResearchDrafts } from './catalog400-selection.mjs';
 import { reviewedAuthorSource } from './catalog400-author-identity.mjs';
+import { reviewedEditionLanguage } from './catalog400-edition-sources.mjs';
 const root = 'outputs/catalog-400-20261130/';
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -44,7 +45,7 @@ const books = selection.map(text => {
   const fact = facts.get(c.candidateId);
   const identitySource = reviewedAuthorSource(c.source, fact);
   const expectedIsbn = fact?.isbn13 ?? text.edition?.isbn13 ?? text.isbn13;
-  const chosen = c.source.editionCandidates.find(e => singleEditionLanguage((e.record.languages ?? []).map(l => l.key?.split('/').at(-1) ?? '')) === singleEditionLanguage([text.group]) && (!expectedIsbn || editionIsbns(e.record, expectedIsbn).isbn13 === expectedIsbn) && (!fact?.editionSourceId || e.record.key?.split('/').at(-1) === fact.editionSourceId));
+  const chosen = c.source.editionCandidates.find(e => reviewedEditionLanguage(e.record, fact) === singleEditionLanguage([text.group]) && (!expectedIsbn || editionIsbns(e.record, expectedIsbn).isbn13 === expectedIsbn) && (!fact?.editionSourceId || e.record.key?.split('/').at(-1) === fact.editionSourceId));
   if (!chosen) throw Error('No matching exact edition in assigned group: ' + c.candidateId);
   const record = chosen.record;
   const coverId = reviewedSourceCoverId(record, fact);
@@ -88,7 +89,7 @@ const books = selection.map(text => {
     unresolvedTitleVariantSignals: [...new Set([...(c.matchReasons.titleVariantAdvisories ?? []), ...correctedIdentity.matchReasons.titleVariantAdvisories])],
     firstPublicationYear: reviewedFirstPublicationYear(fact),
     yearPolicy: 'Do not copy an OL Work first_publish_date or an edition date as the first Work year without independent review.',
-    edition: { sourceId: record.key?.split('/').at(-1), ...isbn, title: fact?.title ?? text.title ?? record.title, language: text.group === 'nl' ? 'dut' : 'eng', publisher: fact?.publisher ?? text.edition?.publisher ?? record.publishers?.[0] ?? null, format: reviewedEditionField(fact, 'format', text.edition?.format ?? record.physical_format ?? null), editionPublished: reviewedEditionField(fact, 'editionPublished', text.edition?.publicationYear ? String(text.edition.publicationYear) : record.publish_date ?? null), independentlyCorroborated: !!fact && !!fact.format, sourceRecordSha256: chosen.source?.recordSha256 ?? null, sourceConflictUnresolved: sourceLanguageConflict || !!fact?.editionIdentityHold },
+    edition: { sourceId: record.key?.split('/').at(-1), ...isbn, title: fact?.title ?? text.title ?? record.title, language: text.group === 'nl' ? 'dut' : 'eng', publisher: fact?.publisher ?? text.edition?.publisher ?? record.publishers?.[0] ?? null, format: reviewedEditionField(fact, 'format', text.edition?.format ?? record.physical_format ?? null), editionPublished: reviewedEditionField(fact, 'editionPublished', text.edition?.publicationYear ? String(text.edition.publicationYear) : record.publish_date ?? null), independentlyCorroborated: !!fact && !!fact.format, sourceRecordSha256: chosen.source?.recordSha256 ?? null, ...((record.languages??[]).length===0 && fact?.languageReview ? { languageReviewSha256: hash(JSON.stringify(fact.languageReview)) } : {}), sourceConflictUnresolved: sourceLanguageConflict || !!fact?.editionIdentityHold },
     bibliographicCorroboration: { independentEditionEvidence: fact ?? null, kbRecords: corroboratingRecords.map(e => e.book), kbLanguages: languages, lcRecords, lcLanguages, sourceLanguageConflict },
     category: fact?.category ?? text.category ?? null, categoryReviewed: !!fact?.category,
     series: fact?.seriesEvidence ?? null, seriesReviewed: false,
