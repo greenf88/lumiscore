@@ -7,7 +7,9 @@ import {
   isCatalogSearchQuery,
   normalizeCatalogSearchQuery,
   rankCatalogSearchResults,
+  reviewedAuthorSearchKeys,
 } from './catalog-search.ts';
+import { REVIEWED_AUTHOR_SEARCH_ALIASES } from '../catalog/reviewed-author-search-aliases.ts';
 
 const fixture = (
   id: string,
@@ -214,4 +216,31 @@ test('alias normalization handles punctuation, case, and Unicode without affecti
     rankCatalogSearchResults(catalog, 'hob').map(({ workId }) => workId),
     ['2'],
   );
+});
+
+test('finds the five editions by the publisher author names without changing stored credits', () => {
+  const books = REVIEWED_AUTHOR_SEARCH_ALIASES.map((alias, index) => ({
+    ...fixture(String(100 + index), alias.title, alias.storedAuthor),
+    isbn13: alias.isbn,
+  }));
+  for (const [query, expected] of [['  SARAH LARK ', books.slice(0, 1)], ['Iain M Banks', books.slice(1)]] as const) {
+    const { editionIsbns } = reviewedAuthorSearchKeys(query);
+    assert.deepEqual(editionIsbns, expected.map(book => book.isbn13));
+    const hits = rankCatalogSearchResults(books, query);
+    assert.deepEqual(new Set(hits), new Set(expected));
+  }
+  for (const book of books) {
+    assert.equal(rankCatalogSearchResults(books, book.title)[0], book);
+    assert.ok(rankCatalogSearchResults(books, book.author).includes(book));
+  }
+  assert.deepEqual(reviewedAuthorSearchKeys('The Player of Games'), { workIds: [], editionIsbns: [] });
+  assert.deepEqual(reviewedAuthorSearchKeys('Alex Khan'), { workIds: [], editionIsbns: ['9789049213343'] });
+});
+
+test('the edition-bound author alias rejects a mismatched ISBN, title or author', () => {
+  const book = { ...fixture('99', 'Het land van belofte', 'Christiane Gohl'), isbn13: '9789032513443' };
+  assert.deepEqual(rankCatalogSearchResults([book], 'Sarah Lark'), [book]);
+  for (const mismatch of [{ isbn13: '9789026180446' }, { title: 'Een ander boek' }, { author: 'Andere auteur' }]) {
+    assert.deepEqual(rankCatalogSearchResults([{ ...book, ...mismatch }], 'Sarah Lark'), []);
+  }
 });
