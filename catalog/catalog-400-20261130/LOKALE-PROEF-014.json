@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-10T09:12:51.341Z",
+  "status": "local_test_pass_hosted_execution_pending",
+  "target": "hlvujbrmfdlrfxdjwsmb",
+  "batch": "catalog400-presentation-sample-014",
+  "books": 200,
+  "nl": 77,
+  "en": 123,
+  "actions": 1316,
+  "productionAllowed": false,
+  "manifestSha256": "e09f66363ed51cf1010eaefdd86e39e550fd5a8d0dc75e62ec07042e9d67d8dc",
+  "files": {
+    "outputs/catalog-400-20261130/test-sample-014/manifest.json": "e09f66363ed51cf1010eaefdd86e39e550fd5a8d0dc75e62ec07042e9d67d8dc",
+    "outputs/catalog-400-20261130/test-sample-014/plan.json": "d6d38cc40fcbf683c2f59462b39fb884e3110751a91f0c315c6bf51020716660",
+    "outputs/catalog-400-20261130/test-sample-014/apply.sql": "10078a129a2981830f1bc8a043036e6a56c655b5b96c3fd30dd7d70bf25d1a7c",
+    "outputs/catalog-400-20261130/test-sample-014/dry-run.sql": "f94388f76721d33a0acbd4f0fb26266a02a05cb8ba89618d2719cb64f5fd666b",
+    "outputs/catalog-400-20261130/test-sample-014/restore.sql": "df33717612e9fb21f29e8a6e385205a1687ffa266e0efa93b9b4e4d0d419398d",
+    "outputs/catalog-400-20261130/test-sample-014/local-proof.json": "e8112d5135046302bc42d7a7a40f025dcabc8aaec40ee543ec24b2a088783d4c",
+    "outputs/catalog-400-20261130/test-sample-014/local-first-commit-receipt.json": "4b56a2b38b7fed2a75932cd5c9f09c9f1f0ddcafb5fb8da9b8ffe500ab818660",
+    "outputs/catalog-400-20261130/test-sample-014/local-action-readback.json": "4bd6148866dc329413ab966d74664fa2d7791bd3b794573da4ccac86ebdb7a99",
+    "outputs/catalog-400-20261130/test-sample-014/local-readback.json": "3e6d815c9a18922774865fe488415685306c2e9708200faf93a67960b5d4bfef",
+    "catalog/catalog-400-20261130/test-sample-014-selection.json": "56ac05b08b448d8894e29926ad21f815f2ce6452d16666147da6ea4fe64b403e",
+    "catalog/catalog-400-20261130/test-sample-014-author-bindings.json": "638031b0acbe089111ad8e665e334a7941f4169b57c609dc1585088dcfb68c64",
+    "catalog/catalog-400-20261130/primary-author-review-20261210.json": "c8df55b9800d494bfd3b4f308f7e190dc8eced21bb264609e161da1f5e35895e",
+    "catalog/catalog-400-20261130/primary-edition-facts.json": "8a580619fd9e2862fefcc47d24fda85a6f7cf7eb259c2193d907cf4c92516f76",
+    "catalog/catalog-400-20261130/review-decisions.json": "fad7f2c91ccf3070445930842cd2d232dceba7ed9f87d18c6c72876874f8fb86",
+    "catalog/catalog-400-20261130/contributor-review.json": "1dcd69c91ac2d20fca54f27625393d2a4ad9508858804a05f3dbdc90fe34f0a7",
+    "catalog/catalog-400-20261130/NEXT-200-REVIEW.json": "2df27df349fa9d5982555ed1b95074c1c5a8bf9c74031a3e083554ca5fc6f074",
+    "outputs/catalog-400-20261130/test-sample-014-preflight.json": "17625452ad260817be8dc83658d074eb1f9a1a10a57cf9263242fadc096f9281",
+    "outputs/catalog-400-20261130/production-next200-preflight-20261210.json": "9da95f4e56b6fcf0d9cd2fa5afedf3b89c336fda1aa4ff070241d99f4c99e900",
+    "outputs/catalog-priority-20261209/catalog400-tests-next200-20261210.log": "7a29340769907f2ab85b50da76c3a24af72e0aec1416745520cf80b5c37480b6"
+  },
+  "localProof": {
+    "at": "2026-12-10T09:11:18.648Z",
+    "environment": "Local PGlite; actual proposed bibliographic/description records, selected existing public test author corpora only; no private data",
+    "books": 200,
+    "committedActions": 1316,
+    "exactActionReadback": 1316,
+    "replayChanges": 0,
+    "committedRestore": true,
+    "repeatRestore": true,
+    "stopsOnLaterDependency": true,
+    "stopsOnLaterRowChange": true,
+    "existingPublicRowsPreserved": true,
+    "ordinaryIdentityGeneration": true,
+    "sequenceReset": false,
+    "hostedAccepted": false,
+    "productionWrites": 0,
+    "seriesEvidence": {
+      "exactMembership": true,
+      "memberships": 129,
+      "laterCascadeChildBlocksAtomicRestore": true
+    },
+    "unrelatedLocalCollectionPreserved": true
+  },
+  "tests": {
+    "passed": 548,
+    "failed": 0,
+    "log": "outputs/catalog-priority-20261209/catalog400-tests-next200-20261210.log"
+  },
+  "readOnlyPreflight": {
+    "testAt": "2026-12-10T09:05:55.262966+00:00",
+    "productionAt": "2026-12-10T09:06:05.358124+00:00",
+    "existingCollisions": 0,
+    "productionCounts": {
+      "works": 10465,
+      "authors": 5770,
+      "editions": 11321
+    },
+    "existingTestAuthorsPreserved": 70,
+    "existingTestPublicWorksPreserved": 187
+  },
+  "scopes": {
+    "newWorks": 200,
+    "newEditions": 200,
+    "newAuthorsOnTest": 76,
+    "reviewedDescriptions": 200,
+    "editionMetadata": 200,
+    "categories": 200,
+    "aliases": 2,
+    "newCollections": 109,
+    "memberships": 129
+  },
+  "sequence": [
+    "Verify fresh hashes and sample011 full-row CAS. Stop on changes or external dependencies.",
+    "Official test confirmation: restore only sample01118 own rows with its unchanged first-receipt wrapper. Read back the original baseline.",
+    "Apply exact sample014 only to test. Preserve first full committed receipt before replay. Read all1316 actions; replay must produce0.",
+    "On exact app Preview, accept all200 actual book identities, covers, search, sourceHTML,scorestatus,SEO,book/collection schema and representative320px/desktop,Paper/Ink flows. Review109collection landings independently.",
+    "Fresh CAS/dependency check; use sample014 first receipt for targeted committed restore. Preserve all shared parents and never reset sequences."
+  ],
+  "limitations": [
+    "Local tests do not count as hosted or release acceptance.",
+    "No automatic indexed-hub approval:109new collections remain explicitly subject to hosted content/locale/navigation/schema review.",
+    "189previously fully accepted books excluded;3sample011restorepending and8held dossiers remain separate.",
+    "No production SQL/import,merge,publication,indexing or social action.",
+    "New local review/helper changes are not covered by the old GitHub CI head; version and CI must be refreshed before release review."
+  ]
+}

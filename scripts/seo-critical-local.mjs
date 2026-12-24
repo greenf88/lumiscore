@@ -49,6 +49,30 @@ if(process.argv.includes('--real-book-read-faults')){
  delete modules['lib/supabase/books.ts'];
  modules['lib/supabase/client.ts']=`export const supabase={from(table){let id='',ids=[];const q={select(){return q},eq(k,v){if(k==='id')id=String(v);return q},in(k,v){ids=v;return q},order(){return q},abortSignal(){return q},async maybeSingle(){if(id==='6')return {data:null,error:{message:'Synthetic Work DB outage'}};if(id==='7')return {data:null,error:null};if(id==='10')throw Error('Synthetic transport outage');return {data:{id:Number(id),title:'Synthetic verified '+id,author_id:1,authors:{id:1,name:'Synthetic author'},open_library_id:null,first_publish_year:2000},error:null}},async range(){if(table==='editions'&&ids.includes('8'))return {data:null,error:{message:'Synthetic edition DB outage'}};if(table==='editions')return {data:ids.flatMap(w=>['eng','nld'].map((language,i)=>({id:Number(w)*2+i,work_id:Number(w),title:'Synthetic verified '+w,language,isbn_13:null,open_library_edition_id:null,publisher:null}))),error:null};return {data:[],error:null}},limit(){return q},then(ok,fail){return Promise.resolve({data:null,error:{message:'Synthetic optional storage outage'}}).then(ok,fail)}};return q}}`;
 }
+if (process.argv.includes('--dutch-series-review')) {
+  const reviewed = JSON.parse(await readFile(root + 'lib/collections/reviewed-dutch-series-descriptions.json', 'utf8'));
+  const collections = reviewed.map((entry, index) => ({
+    id: String(100 + index), slug: entry.slug, name: entry.name, collectionType: entry.collectionType,
+    description: entry.original, expectedMainSeriesTotal: null,
+  }));
+  const collectionLoader = modules['lib/supabase/collections.ts'];
+  const entryPoint = "loadCollectionPageData(slug,locale='en'){";
+  if (!collectionLoader.includes(entryPoint)) throw Error('Dutch-series SSR fixture adapter changed');
+  modules['lib/supabase/collections.ts'] = collectionLoader.replace(entryPoint, entryPoint + `
+    const reviewed = ${JSON.stringify(collections)}.find(entry => entry.slug === slug);
+    if (reviewed) {
+      const book = { ...books[1], strictEditionLanguage: 'nl', editionAvailable: true, editionLanguage: 'nld' };
+      const members = [{ book, workId: book.workId, sequenceNumber: reviewed.collectionType === 'series' ? 1 : null, publicationOrder: null, subgroup: null }];
+      return { collection: reviewed, books: locale === 'nl' ? members : [], progressBooks: members,
+        authenticated: false, statuses: {}, ratedWorkIds: [], userRatings: {},
+        progress: { read: 0, cataloguedTotal: 1, total: 1, percentage: 0 }, highlightedUnreadWorkId: null };
+    }`);
+  modules['lib/supabase/client.ts'] += `
+    for (const { id, slug } of ${JSON.stringify(collections)}) {
+      rows.collections.push({ id: Number(id), slug });
+      rows.collection_books.push({ collection_id: Number(id), work_id: 2 });
+    }`;
+}
 const server = await createServer({ root, configFile:false, envFile:false, cacheDir:root+'outputs/node_modules/.vite-seo-critical-'+port,
   css:{postcss:{plugins:[tailwindcss()]}}, resolve:{alias:{'@':root}},
   // Fault sensitivity only: the exact pre-PR69 empty config, never a production option.

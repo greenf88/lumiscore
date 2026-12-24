@@ -7,6 +7,7 @@ import { LUMISCORE_WEBSITE_ID } from './site-identity.ts';
 
 export function collectionPageJsonLd(
   collection: CollectionSummary, books: readonly CollectionBook[], locale: Locale, name = collection.name,
+  reviewedDescription?: string,
 ) {
   const url = absoluteLumiScoreUrl(localizedHref('/collection/' + collection.slug, locale));
   const listId = url + '#books';
@@ -29,6 +30,7 @@ export function collectionPageJsonLd(
       {
         '@type': 'CollectionPage', '@id': url + '#webpage', url, name, inLanguage: locale,
         isPartOf: { '@id': LUMISCORE_WEBSITE_ID },
+        ...(reviewedDescription ? { description: reviewedDescription } : {}),
         ...(visible.length ? { mainEntity: { '@id': listId } } : {}),
         ...(collection.collectionType === 'series' && seriesParts.length ? { about: { '@id': url + '#series' } } : {}),
       },
@@ -40,6 +42,7 @@ export function collectionPageJsonLd(
       }] : []),
       ...(collection.collectionType === 'series' && seriesParts.length ? [{
         '@type': 'BookSeries', '@id': url + '#series', name: collection.name, url,
+        ...(reviewedDescription ? { description: reviewedDescription } : {}),
         hasPart: seriesParts.map(entry => entry.work),
       }] : []),
     ],

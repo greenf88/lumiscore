@@ -1,0 +1,93 @@
+{
+  "at": "2026-12-03T15:34:29.302Z",
+  "status": "local_pass; hosted_import_not_started; fresh_preflight_required_before_hosted",
+  "manifest": {
+    "target": "hlvujbrmfdlrfxdjwsmb",
+    "batch": "catalog400-presentation-sample-013",
+    "scope": "Two exact books:1NL/1EN. Offline preparation only; no further hosted import before sample011 has been restored. Localized collection page and membership still need hosted acceptance.",
+    "authorsInserted": 0,
+    "existingAuthorsPreserved": 2,
+    "actions": 12,
+    "selected": [
+      {
+        "candidateId": "ol:OL554691W",
+        "fingerprint": "6b337335adc01dd42752d3f98c8bf6f07ffc83e0265c6d4acdbe33f81fb982fe",
+        "isbn": "9789022559000",
+        "locale": "nl"
+      },
+      {
+        "candidateId": "ol:OL77775W",
+        "fingerprint": "a61ebb2a394ec5eea91082f2ce79f69b45695c4defcc304fc3e1ed379d888678",
+        "isbn": "9780735265233",
+        "locale": "en"
+      }
+    ],
+    "files": {
+      "plan.json": "e00e61e5dfc783b178802baf20ebdd405182a20d49f559cd1761ef232ed866fc",
+      "apply.sql": "a862588fdb7f55416a2532f0d8aec7f6b1ce7fbfe899cfa95f26921d91465097",
+      "dry-run.sql": "52504602dd9976a0622081d3b0e71acbdf317c8a3960f1675af6361fba40af17",
+      "restore.sql": "df3bd8a84aba6fa80c71e6d427f460444276d0ed1b70c51faf0b419399bccd20"
+    }
+  },
+  "manifestSha256": "a92432f97ae608f08bf95e5d5a468fbd9d2cf7eb6ccc778d77314b86551fff5c",
+  "localProof": {
+    "at": "2026-12-03T15:33:35.973Z",
+    "environment": "Local PGlite; actual proposed bibliographic/description records, selected existing public test author corpora only; no private data",
+    "books": 2,
+    "committedActions": 12,
+    "exactActionReadback": 12,
+    "replayChanges": 0,
+    "committedRestore": true,
+    "repeatRestore": true,
+    "stopsOnLaterDependency": true,
+    "stopsOnLaterRowChange": true,
+    "existingPublicRowsPreserved": true,
+    "ordinaryIdentityGeneration": true,
+    "sequenceReset": false,
+    "hostedAccepted": false,
+    "productionWrites": 0,
+    "seriesEvidence": {
+      "exactMembership": true,
+      "sequenceNumber": 2,
+      "publicationOrder": null,
+      "expectedMainSeriesTotal": 2,
+      "laterCascadeChildBlocksAtomicRestore": true
+    },
+    "unrelatedLocalCollectionPreserved": true
+  },
+  "artifacts": [
+    {
+      "path": "test-sample-013/manifest.json",
+      "sha256": "a92432f97ae608f08bf95e5d5a468fbd9d2cf7eb6ccc778d77314b86551fff5c"
+    },
+    {
+      "path": "test-sample-013/plan.json",
+      "sha256": "e00e61e5dfc783b178802baf20ebdd405182a20d49f559cd1761ef232ed866fc"
+    },
+    {
+      "path": "test-sample-013/apply.sql",
+      "sha256": "a862588fdb7f55416a2532f0d8aec7f6b1ce7fbfe899cfa95f26921d91465097"
+    },
+    {
+      "path": "test-sample-013/dry-run.sql",
+      "sha256": "52504602dd9976a0622081d3b0e71acbdf317c8a3960f1675af6361fba40af17"
+    },
+    {
+      "path": "test-sample-013/restore.sql",
+      "sha256": "df3bd8a84aba6fa80c71e6d427f460444276d0ed1b70c51faf0b419399bccd20"
+    },
+    {
+      "path": "test-sample-013/local-proof.json",
+      "sha256": "150f574a7070aad8ea74b73bd010ceb431abfd95d14d1db49e14efb936d8abaf"
+    },
+    {
+      "path": "test-sample-013/local-first-commit-receipt.json",
+      "sha256": "746b5c9ae2d4918ee10c18df3292424cec20dccc0baf89388ba8a3036e458eb2"
+    },
+    {
+      "path": "test-sample-013/local-action-readback.json",
+      "sha256": "05fa69279de20b30ddc4f111d0b1122b693ee479380e783b8593b6a1c90540e9"
+    }
+  ],
+  "productionWrites": 0
+}

@@ -1,4 +1,6 @@
 import type { Locale } from '../i18n/config.ts';
+import type { CollectionSummary } from './model.ts';
+import dutchSeriesDescriptions from './reviewed-dutch-series-descriptions.json' with { type: 'json' };
 
 // Reviewed publisher context, not translated edition/availability evidence.
 // Bind to the reviewed stored description so later editorial changes win.
@@ -24,4 +26,21 @@ export function reviewedCollectionDescription(
   if (locale !== 'en' || row.collection_type !== 'series') return row.description;
   const match = reviewed.find(item => item.slug === row.slug && item.name === row.name && item.original === row.description);
   return match?.en ?? row.description;
+}
+
+const dutchSeriesBySlug = new Map(dutchSeriesDescriptions.map(entry => [entry.slug, entry]));
+
+export type CollectionIntroSource = { url: string; title: string; book?: string };
+
+export function reviewedDutchCollectionIntro(
+  collection: Pick<CollectionSummary, 'slug' | 'name' | 'collectionType' | 'description'>,
+  locale: Locale,
+) {
+  if (locale !== 'nl') return null;
+  const entry = dutchSeriesBySlug.get(collection.slug);
+  // The text was reviewed against this stored series definition. A different
+  // collection or a later editorial edit needs its own review.
+  if (!entry || entry.name !== collection.name || entry.collectionType !== collection.collectionType
+    || entry.original !== collection.description) return null;
+  return { description: entry.intro, snippet: entry.snippet, sources: entry.sources };
 }

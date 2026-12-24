@@ -1,0 +1,32 @@
+VOORTGANG 064 — CATALOGUS 400 — 3 DECEMBER 2026
+
+PR #167 blijft Draft. Er zijn 173 van de 400 boeken volledig op test geaccepteerd: 105 NL en 68 EN. De selectie blijft 200 NL + 200 andere EN. Productie is ongewijzigd.
+
+Afgerond
+- Proef 007: de 63 eigen rijen zijn met het eerste receipt en het gehashte herstelbestand hersteld. De uitgangsstaat is teruggelezen op 3 december om 08:40:31.705172 UTC. Bestaande auteurs en Works zijn behouden. De elf eerder geteste boeken tellen nu volledig mee.
+- Proef 008: veertien boeken (12 NL, 2 EN), 76 acties op hlvujbrmfdlrfxdjwsmb. Alle rijen exact teruggelezen; herhaalimport nul wijzigingen.
+- 42 controles van oorspronkelijke HTML (desktop, mobiel en gesimuleerde Googlebot) en 42 zoekcontroles (titel, auteur, ISBN) geslaagd. Correcte canonical, applicatie-indexbeleid, Book-schema en BreadcrumbList. Alle veertien boeken in de gewone testsitemap van de juiste taal; geen ongeschikte andere taalvariant. Preview-noindex is afzonderlijk vastgelegd.
+- Alle veertien echte kaart- en detailcovers geladen. Alle 112 aangeboden coverresponses gemeten, gedecodeerd en visueel vergeleken; maximaal 66.225 bytes. Op 320 px passen alle titels, met één H1 en zichtbare bron. NL/EN, Paper/Ink, desktop, herladen en terugnavigatie representatief gecontroleerd. Geen fysieke telefooncontrole of echte Googlecrawl.
+- Proef 008 daarna gecommitteerd hersteld. Uitgangsstaat teruggelezen om 09:01:53.812264 UTC: alle 76 eigen rijen weg; acht gedeelde auteurs en 31 bestaande Works behouden. Vooraf geen externe verwijzingen vanuit de 23 gecontroleerde relaties. Automatische nummering niet teruggezet.
+- Proef 009 lokaal voorbereid: De doge-ring van Venetië, Ik ben de regen en Pluto. Achttien acties; twee nieuwe auteurs en één bestaande auteur. Teruglezen, herhaling zonder wijzigingen, gecommitteerd/herhaald herstel en afbreken bij latere wijzigingen geslaagd. Nog niet hosted geïmporteerd. Twaalf andere kandidaten blijven aangehouden vanwege gedeelde auteuridentiteit of naamweergave op test.
+
+Validatie
+619 gerichte regressietests geslaagd. Typecheck, lint voor gewijzigde scripts, secretscan en diffcontrole geslaagd. Applicatiebestanden en sources/ ongewijzigd.
+Geteste applicatie: b93263dec8a9e9afe15f91145be61880e3342849.
+Main bij voorcontrole: 975b9dc749862f0f8e441e934ce805eb8743184e.
+Ready Preview: https://lumiscore-h66fsall4-rgkgroeneveld-9102.vercel.app
+deployment: dpl_8gpMNkdmNcuPhyfGY8ozFHXTaAK6
+Groene CI geteste head: https://github.com/greenf88/lumiscore/actions/runs/46937840435
+De nieuwe bewijscommit krijgt afzonderlijke CI. De eigen testboeken zijn na acceptatie hersteld; hun tijdelijke ID's zijn geen blijvende Preview- of productieboeklinks.
+
+Hashbinding proef 008
+Manifest: 017794932cad9d69c05078b20c57d802522de44d26f4736ca40e15b26ef634ca
+Apply: 4a2ce2f721bb418521a74679f0230edfbf5be6dbb057a037da2bb56059cd62a5
+Eerste receipt: 821cc612214b8bb63d61c5d79125bc1549161e42fcb5c39dea117119be4de620
+Restore: 8c177b251f1a521df278246858ce7911d9b80c90560786dd61d348dbd891c6d9
+Receiptgebonden wrapper: 4e41418e94e9ef21a4d6573fc19c5b01ae8e55050caf14e77284cc7c93dde7fd
+Volledige SQL, receipts, HTML, coverresponses en readbacks staan in outputs/catalog-400-20261130/test-sample-007 en test-sample-008. HOSTED-PROEF007/008.json bevatten gehashte verwijzingen.
+
+Resterend
+227 boeken hebben nog geen volledige hosted acceptatie. Er staan 132 reeksbeoordelingen, 46 editieconflicten, 15 aanvullende editiecontroles, 28 covervragen, drie auteursrollen en twee bronvermeldingen open; deze categorieën overlappen. Het oorspronkelijke werkjaar blijft onbekend zonder betrouwbare bron; editiegegevens blijven behouden. De Credence-cover heeft een origineel van 250 pixels breed: juiste identiteit bevestigd, geen hoge-resolutieclaim.
+Proef 009 vereist een verse voorcontrole vóór de officiële testimport. Geen productie-installatie, merge, publicatie, GSC, social, PR166-, account-, rating-, voortgangs- of rechtenwijzigingen. Dit is geen vrijgave van alle 400 boeken en geen claim over Google-indexering of GEO-winst.

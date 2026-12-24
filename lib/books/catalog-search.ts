@@ -1,6 +1,7 @@
 import type { Book } from '@/app/data/books';
 import { REVIEWED_WORK_TITLE_ALIASES } from './reviewed-title-aliases.ts';
 import { REVIEWED_COAUTHORS, reviewedCoauthors } from '../catalog/reviewed-coauthors.ts';
+import { REVIEWED_AUTHOR_SEARCH_ALIASES } from '../catalog/reviewed-author-search-aliases.ts';
 
 export const CATALOG_SEARCH_MIN_LENGTH = 2;
 export const CATALOG_SEARCH_SUGGESTION_LIMIT = 18;
@@ -62,6 +63,15 @@ export function reviewedCoauthorSearchKeys(query: string) {
   return { workIds: [...new Set(workIds)], editionIsbns: [...new Set(editionIsbns)] };
 }
 
+export function reviewedAuthorSearchKeys(query: string) {
+  const { workIds, editionIsbns } = reviewedCoauthorSearchKeys(query);
+  const normalized = normalizeCatalogSearchText(query);
+  const aliasIsbns = REVIEWED_AUTHOR_SEARCH_ALIASES
+    .filter(alias => aliasMatchesQuery(alias.name, normalized))
+    .map(alias => alias.isbn);
+  return { workIds, editionIsbns: [...new Set([...editionIsbns, ...aliasIsbns])] };
+}
+
 function textScore(
   value: string,
   query: string,
@@ -89,7 +99,10 @@ function resultScore(
     ),
   );
   const coauthors = reviewedCoauthors(book);
+  const authorAlias = REVIEWED_AUTHOR_SEARCH_ALIASES.find(alias => alias.isbn === book.isbn13
+    && alias.title === book.title && alias.storedAuthor === book.author);
   const authorScore = Math.min(textScore(book.author, query, 3, 4, 5),
+    authorAlias ? textScore(authorAlias.name, query, 3, 4, 5) : Number.POSITIVE_INFINITY,
     ...coauthors.map(credit => textScore(credit.name, query, 3, 4, 5)));
 
   return Math.min(titleScore, aliasScore, authorScore);

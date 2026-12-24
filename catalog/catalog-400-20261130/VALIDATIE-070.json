@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-03T15:40:19.3627070Z",
+  "scope": "Local validation of catalogue research/import tooling. No runtime or production changes.",
+  "tests": {
+    "includes": "400 lifecycle/schema/Breadcrumb projections and guarded series import/restore",
+    "passed": 533,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint": "pass",
+  "typecheck": "pass",
+  "localActualBooks": 5,
+  "localActualActions": 30,
+  "localReplayChanges": 0,
+  "localCommittedRestore": true,
+  "localRestoreStopsOnLaterChangesAndDependencies": true,
+  "hosted011Restore": "official confirmation expired without execution",
+  "ownTestRowsRemaining": 18,
+  "earlierNonseriesGeneratedSql": {
+    "base": "1b1faa1eff6cfd26da9f89c16afba67ea05ea03c",
+    "byteIdentical": true,
+    "checks": 20
+  },
+  "artifacts": [
+    {
+      "path": "outputs/catalog-400-20261130/targeted-tests-070-final.log",
+      "sha256": "dbfb95c0fd51273e96a1d42bc966e4f1f2d57e787e16118dc9ad4207e55c36f9"
+    },
+    {
+      "path": "outputs/catalog-400-20261130/lint-070.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/catalog-400-20261130/typecheck-070-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/catalog-400-20261130/test-sample-012/local-proof.json",
+      "sha256": "eddfb635055dc116818c11843d7832535999df49de5842352c0f2809acd50026"
+    },
+    {
+      "path": "outputs/catalog-400-20261130/test-sample-013/local-proof.json",
+      "sha256": "150f574a7070aad8ea74b73bd010ceb431abfd95d14d1db49e14efb936d8abaf"
+    },
+    {
+      "path": "outputs/catalog-400-20261130/existing-import-byte-compatibility067.json",
+      "sha256": "436079af09d64ee455f6ecaedf75624fc8599f5235fd97574f7a59f239a35795"
+    },
+    {
+      "path": "outputs/catalog-400-20261130/test-sample-011/RESTORE-ATTEMPT-070.json",
+      "sha256": "30f3f44695d0003075294c3ea6cbbf9ebcc5d68c6bcabe68044788d881421704"
+    }
+  ],
+  "ci": "Required on new head; previous application head CI remains valid for unchanged runtime",
+  "productionWrites": 0
+}
