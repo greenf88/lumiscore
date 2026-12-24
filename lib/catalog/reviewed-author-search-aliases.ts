@@ -36,4 +36,11 @@ export const REVIEWED_AUTHOR_SEARCH_ALIASES = [
     name: 'Iain M. Banks',
     source: 'https://www.hachettebookgroup.com/titles/iain-m-banks/excession/9780316595063/',
   },
+  {
+    isbn: '9789044641769',
+    title: 'DealersDochter',
+    storedAuthor: 'Astrid Roemer',
+    name: 'Astrid H. Roemer',
+    source: 'https://uitgeverijprometheus.nl/boeken/dealersdochter-paperback/',
+  },
 ] as const;
