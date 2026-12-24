@@ -218,12 +218,18 @@ test('alias normalization handles punctuation, case, and Unicode without affecti
   );
 });
 
-test('finds the five editions by the publisher author names without changing stored credits', () => {
+test('finds verified editions by their publisher author names without changing stored credits', () => {
   const books = REVIEWED_AUTHOR_SEARCH_ALIASES.map((alias, index) => ({
     ...fixture(String(100 + index), alias.title, alias.storedAuthor),
     isbn13: alias.isbn,
   }));
-  for (const [query, expected] of [['  SARAH LARK ', books.slice(0, 1)], ['Iain M Banks', books.slice(1)]] as const) {
+  for (const [query, name] of [
+    ['  SARAH LARK ', 'Sarah Lark'],
+    ['Iain M Banks', 'Iain M. Banks'],
+    ['Astrid H Roemer', 'Astrid H. Roemer'],
+  ] as const) {
+    const expected = books.filter(book => REVIEWED_AUTHOR_SEARCH_ALIASES.some(alias => alias.isbn === book.isbn13 && alias.name === name));
+    assert.ok(expected.length);
     const { editionIsbns } = reviewedAuthorSearchKeys(query);
     assert.deepEqual(editionIsbns, expected.map(book => book.isbn13));
     const hits = rankCatalogSearchResults(books, query);
