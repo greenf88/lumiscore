@@ -34,3 +34,24 @@ test('the publishing organisation is not described as a person', () => {
   const graph = bookPageJsonLd({ ...book, author: 'Routledge', workId: '6644', isbn13: '9780415191326' }, 'en')['@graph'];
   assert.equal(graph.find(node => node.name === 'Routledge')?.['@type'], 'Organization');
 });
+
+test('Taalkracht credits editors in search, byline and Book schema for the reviewed edition', () => {
+  const taalkracht: Book = { ...book, title: 'Taalkracht', editionTitle: 'Taalkracht',
+    author: 'Christien Brinkgreve', isbn13: '9789492538727', editionLanguage: 'nld', strictEditionLanguage: 'nl' };
+  assert.equal(bookAuthorByline(taalkracht, 'nl'), 'Christien Brinkgreve, Eric Koenen en Sanne Bloemink');
+  for (const name of ['Eric Koenen', 'Sanne Bloemink']) {
+    assert.ok(reviewedCoauthorSearchKeys(name).editionIsbns.includes(taalkracht.isbn13!));
+    assert.deepEqual(rankCatalogSearchResults([book, taalkracht], name), [taalkracht]);
+  }
+  const graph = bookPageJsonLd(taalkracht, 'nl')['@graph'];
+  for (const node of graph.filter(node => node['@type'] === 'Book')) {
+    assert.equal(node.author, undefined);
+    const editors = node.editor as { '@id': string }[];
+    assert.deepEqual(editors.map(editor => graph.find(person => person['@id'] === editor['@id'])?.name),
+      ['Christien Brinkgreve', 'Eric Koenen', 'Sanne Bloemink']);
+  }
+  const differentEdition = { ...taalkracht, isbn13: '9789024418596', title: 'De winst van verschil' };
+  const bookNodes = bookPageJsonLd(differentEdition, 'nl')['@graph'].filter(node => node['@type'] === 'Book');
+  assert.equal(bookAuthorByline(differentEdition, 'nl'), 'Christien Brinkgreve en Eric Koenen');
+  assert.ok(bookNodes.every(node => !node.editor && Array.isArray(node.author) && node.author.length === 2));
+});

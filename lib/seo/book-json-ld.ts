@@ -7,7 +7,7 @@ import { breadcrumbJsonLd } from './breadcrumb-json-ld.ts';
 import { catalogBreadcrumbs } from './breadcrumbs.ts';
 import { LUMISCORE_WEBSITE_ID } from './site-identity.ts';
 import { absoluteLumiScoreUrl } from './site-origin.ts';
-import { reviewedCoauthors } from '../catalog/reviewed-coauthors.ts';
+import { bookCreditRole, reviewedCoauthors } from '../catalog/reviewed-coauthors.ts';
 
 export function bookPageJsonLd(book: Book, locale: Locale) {
   const path = `/book/${book.workId}`;
@@ -25,8 +25,8 @@ export function bookPageJsonLd(book: Book, locale: Locale) {
   const coauthors = reviewedCoauthors(book).map(credit => ({
     ...credit, id: absoluteLumiScoreUrl(`/#author-credit-${credit.slug}`),
   }));
-  const author = authorId
-    ? { author: coauthors.length ? [{ '@id': authorId }, ...coauthors.map(credit => ({ '@id': credit.id }))] : { '@id': authorId } }
+  const credits = authorId
+    ? { [bookCreditRole(book)]: coauthors.length ? [{ '@id': authorId }, ...coauthors.map(credit => ({ '@id': credit.id }))] : { '@id': authorId } }
     : {};
   const { itemListElement } = breadcrumbJsonLd(catalogBreadcrumbs('book', book.title, path, locale), locale);
   const breadcrumbId = `${url}#breadcrumb`;
@@ -38,7 +38,7 @@ export function bookPageJsonLd(book: Book, locale: Locale) {
     breadcrumb: { '@id': breadcrumbId },
   };
   const work = {
-    '@type': 'Book', '@id': workId, ...author,
+    '@type': 'Book', '@id': workId, ...credits,
     // Avoid giving one shared Work ID different translated names or unseen text.
     ...(book.workTitle === book.title || !editionId ? { name: book.title } : {}),
     ...(book.firstPublishYear ? { datePublished: String(book.firstPublishYear) } : {}),
@@ -50,7 +50,7 @@ export function bookPageJsonLd(book: Book, locale: Locale) {
     const cover = book.coverUrls?.[0];
     graph.push({
       '@type': 'Book', '@id': editionId, url, name: book.title, inLanguage: locale,
-      exampleOfWork: { '@id': workId }, ...author,
+      exampleOfWork: { '@id': workId }, ...credits,
       ...(isbn ? { isbn } : {}),
       ...(cover && /^https?:\/\//i.test(cover) ? { image: getBookCoverImageSource(cover, 'detail').src } : {}),
     });

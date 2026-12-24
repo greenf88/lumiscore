@@ -9,6 +9,7 @@ type ReviewedCoauthor = {
   name: string;
   slug: string;
   source: string;
+  role?: 'editor';
 };
 
 export const REVIEWED_COAUTHORS: readonly ReviewedCoauthor[] = [
@@ -77,6 +78,21 @@ export const REVIEWED_COAUTHORS: readonly ReviewedCoauthor[] = [
     primaryAuthor: 'Christien Brinkgreve', isbn: '9789462983861',
     name: 'Eric Koenen', slug: 'eric-koenen',
     source: 'https://metadata.isbn.nl/861879/weten-vraagt-meer-dan-meten.html',
+  },
+  {
+    primaryAuthor: 'Christien Brinkgreve', isbn: '9789492538727',
+    name: 'Eric Koenen', slug: 'eric-koenen', role: 'editor',
+    source: 'https://metadata.isbn.nl/1299659/taalkracht.html',
+  },
+  {
+    primaryAuthor: 'Christien Brinkgreve', isbn: '9789492538727',
+    name: 'Sanne Bloemink', slug: 'sanne-bloemink', role: 'editor',
+    source: 'https://metadata.isbn.nl/1299659/taalkracht.html',
+  },
+  {
+    primaryAuthor: 'Christien Brinkgreve', isbn: '9789024418596',
+    name: 'Eric Koenen', slug: 'eric-koenen',
+    source: 'https://www.boom.nl/management/leiderschap/100-6102_De-winst-van-verschil',
   },
   {
     primaryAuthor: 'Richard H. Thaler', isbn: '9780143137009',
@@ -415,7 +431,12 @@ export function reviewedCoauthors(book: WorkCreditIdentity) {
 
 /** Compatibility for callers that only need the first additional credit. */
 export function reviewedCoauthor(book: WorkCreditIdentity) {
-  return reviewedCoauthors(book)[0];
+  return reviewedCoauthors(book).find(credit => credit.role !== 'editor');
+}
+
+// For reviewed edited collections, the catalog's primary person is also an editor.
+export function bookCreditRole(book: WorkCreditIdentity) {
+  return reviewedCoauthors(book).some(credit => credit.role === 'editor') ? 'editor' : 'author';
 }
 
 export function bookAuthorByline(book: WorkCreditIdentity, locale: Locale) {

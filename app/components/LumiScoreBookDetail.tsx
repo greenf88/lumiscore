@@ -2,7 +2,7 @@
 
 import { LocaleLink } from './LumiScoreLocale';
 import { localizedHref } from '@/lib/i18n/paths';
-import { bookAuthorByline } from '@/lib/catalog/reviewed-coauthors';
+import { bookAuthorByline, bookCreditRole } from '@/lib/catalog/reviewed-coauthors';
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
@@ -295,7 +295,7 @@ export function LumiScoreBookDetail({
         </div>
         <div className="detail-heading">
           <h1>{book.title}</h1><EditionPresentationLabel book={book} showAlternatives/>
-          <p className="detail-author">{t('detail.by', { author: bookAuthorByline(book, locale) })}</p>
+          <p className="detail-author">{t(bookCreditRole(book) === 'editor' ? 'detail.editedBy' : 'detail.by', { author: bookAuthorByline(book, locale) })}</p>
           <p className="detail-year">{book.firstPublishYear ? t('common.firstPublished', { year: book.firstPublishYear }) : t('common.publicationUnavailable')}</p>
           <div className="detail-primary-actions">
             {book.workId && (ratingState.authenticated ? <LumiScoreReadingStatus workId={book.workId} status={readingStatus} authenticated returnTo={detailPath} onStatusChange={setReadingStatus} primarySave /> : <GuestWantToRead book={book} />)}
@@ -401,7 +401,7 @@ export function LumiScoreBookDetail({
           <section className="detail-information" aria-labelledby="book-information-heading">
             <h2 id="book-information-heading">{t('detail.information')}</h2>
             <dl>
-              <div><dt>{t('detail.author')}</dt><dd>{book.authorId && /^[1-9]\d*$/.test(book.authorId) && Number.isSafeInteger(Number(book.authorId))
+              <div><dt>{t(bookCreditRole(book) === 'editor' ? 'detail.editors' : 'detail.author')}</dt><dd>{book.authorId && /^[1-9]\d*$/.test(book.authorId) && Number.isSafeInteger(Number(book.authorId))
                 ? <LocaleLink className="detail-author-link" href={'/browse?author=' + book.authorId}>{book.author}</LocaleLink>
                 : book.author}{bookAuthorByline(book, locale).slice(book.author.length)}</dd></div>
               <div><dt>{t('detail.firstPublishedLabel')}</dt><dd>{book.firstPublishYear ?? t('common.unknown')}</dd></div>
